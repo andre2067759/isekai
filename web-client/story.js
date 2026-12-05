@@ -1,0 +1,241 @@
+(() => {
+"use strict";
+const core=window.EclissiCore,game=window.EclissiCampaign;
+if(!core||!game)return;
+const state=core.state;
+function ensure(){
+ state.storyChoices=state.storyChoices||{};
+ state.storyTraits=state.storyTraits||{};
+ state.relationships=state.relationships||{};
+ state.storyFlags=Array.isArray(state.storyFlags)?state.storyFlags:[];
+ state.storyJournal=Array.isArray(state.storyJournal)?state.storyJournal:[];
+}
+ensure();
+let pending=null;
+
+/* One irreversible turning point per chapter: three authored paths each. */
+const D=[
+["Il primo segreto","Il marchio si è acceso. Leon vuole conoscere il sogno, Elena teme che la verità attiri il pericolo. A chi affidi il segreto?",[
+["leon","Racconta tutto a Leon","Mostri il marchio e racconti la voce del tempio. Leon promette di cercare una lega capace di proteggerlo.","truth|bond","Leon","leon-knows-mark"],
+["elena","Chiedi consiglio a Elena","Le racconti ciò che ti spaventa. Elena ti insegna a distinguere il richiamo del marchio dalla tua volontà.","mercy|trust","Elena","elena-guides-mark"],
+["silence","Nascondi il sogno","Copri il marchio e tieni per te la voce. Il segreto resta al sicuro, ma impari quanto sia difficile portarlo da solo.","secrecy|resolve","","mark-kept-secret"]]],
+["Il cristallo della nebbia","Il cristallo contiene i ricordi dei viandanti scomparsi. La sua energia minaccia Lyth, ma distruggerlo cancellerebbe quelle memorie.",[
+["cleanse","Purificalo","Ascolti le voci e separi la paura dalla corruzione. Il bosco conserva la sua memoria.","mercy|nature","Sera","mist-cleansed"],
+["break","Distruggilo","Spezzi il nucleo prima che la bruma raggiunga le case. La minaccia cessa, ma una parte della memoria va perduta.","resolve|protection","","mist-shattered"],
+["contain","Conservalo per studiarlo","Lo isoli con una cornice di ferro. Potrebbe svelare il marchio, ma la nebbia resta imprevedibile.","truth|power","Leon","mist-contained"]]],
+["La pagina cancellata","Mira trova una pagina del Codice rimossa deliberatamente. Pubblicarla potrebbe cambiare la storia dei regni.",[
+["publish","Rendila pubblica","La conoscenza non apparterrà a un solo archivio. I sovrani si adireranno, ma i cittadini potranno giudicare da sé.","truth|freedom","Mira","aster-page-public"],
+["seal","Sigilla l'archivio","Nascondi la pagina finché non sarà verificata. Eviti il panico, ma lasci ai potenti il controllo della storia.","secrecy|protection","Mira","aster-page-sealed"],
+["share","Condividila con gli abitanti","Affidi copie a persone diverse. Nessuno avrà tutta la verità, ma nessuno potrà cancellarla da solo.","unity|trust","Mira","aster-copies-shared"]]],
+["La settima campana","Auralis teme un attacco. Kael può riparare la campana in segreto o avvisare tutti i quartieri, rischiando il panico.",[
+["alarm","Suona l'allarme","Avvisi ogni quartiere. La città si prepara, ma la paura rischia di diventare sospetto.","resolve|protection","Kael","auralis-alert"],
+["quiet","Riparala in segreto","Eviti il panico e lavori con pochi fidati. Se fallirai, nessuno sarà pronto.","secrecy|wisdom","Kael","auralis-secret-repair"],
+["people","Coinvolgi i cittadini","Chiedi a ogni quartiere di contribuire. La riparazione sarà lenta, ma la campana apparterrà di nuovo alla città.","unity|trust","Kael","auralis-community"]]],
+["Il patto dell'acqua","Una sorgente può guarire il sigillo, ma il suo uso priverebbe un villaggio della propria acqua per una stagione.",[
+["spare","Risparmia la sorgente","Cerchi un'altra soluzione e lasci che il villaggio mantenga la sua acqua.","mercy|trust","Liora","spring-spared"],
+["use","Usala per salvare il regno","Accetti un sacrificio temporaneo e prometti di ripristinare la sorgente. La fiducia dovrà essere riconquistata.","resolve|sacrifice","","spring-used"],
+["share","Dividi il rischio","Chiedi ai villaggi di condividere le riserve e stabilisci un limite per il cristallo.","unity|wisdom","Liora","spring-shared"]]],
+["Il seme che ricorda","Il seme antico può guarire Sylvar oppure aiutare a comprendere il marchio. Nyra ti chiede di decidere a chi appartiene.",[
+["return","Restituiscilo alla foresta","Il marchio dovrà aspettare, ma Sylvar potrà guarire. Nyra ricorderà che hai scelto di non prendere ciò che non ti appartiene.","nature|mercy","Nyra","sylvar-seed-returned"],
+["study","Studialo prima","Cerchi di capire il legame con il marchio. Nyra accetta solo se ogni esperimento sarà reversibile.","truth|wisdom","Nyra","sylvar-seed-studied"],
+["divide","Dividilo tra foresta e villaggi","Una parte torna alle radici, una agli studiosi e una agli abitanti. Nessuno avrà tutto, ma tutti avranno una responsabilità.","unity|balance","Nyra","sylvar-seed-divided"]]],
+["Il cuore della miniera","Il conduttore sottrae energia ai minatori. Spegnerlo fermerà il problema, ma Bronzacava perderà una risorsa preziosa.",[
+["free","Libera i minatori","Spegni il conduttore e restituisci il controllo alle squadre. Bronzacava dovrà trovare un'altra fonte di energia.","mercy|freedom","Tarek","miners-freed"],
+["repair","Ripara il sistema","Riduci il consumo e mantieni la miniera attiva. Tarek supervisionerà ogni cambiamento.","wisdom|unity","Tarek","conductor-repaired"],
+["claim","Assumi il controllo del nucleo","Usi la sua energia per rafforzare il marchio. La miniera sarà più sicura solo se riuscirai a governarla.","power|resolve","","conductor-claimed"]]],
+["La rotta del vento","Eris deve scegliere tra salvare un messaggero disperso e mantenere stabile la torre. Le correnti non permettono entrambe le cose.",[
+["messenger","Salva il messaggero","Rischi di perdere la torre, ma nessuna informazione vale una persona abbandonata.","mercy|trust","Eris","aerth-messenger-saved"],
+["tower","Metti in sicurezza la torre","La torre proteggerà le rotte future. Il messaggero dovrà trovare una via di ritorno.","resolve|protection","","aerth-tower-secured"],
+["route","Apri una rotta alternativa","Usi il vento laterale per tentare entrambe le cose. Potresti cambiare il modo in cui Aerth viaggia.","freedom|wisdom","Eris","aerth-new-route"]]],
+["Il prezzo della lente","La lente solare appartiene a una città cancellata dai registri. Un mercante offre una ricompensa enorme per portargliela.",[
+["expose","Mostrala al pubblico","La città sepolta tornerà nei racconti. I mercanti perderanno il monopolio sulle mappe.","truth|freedom","Samir","sahr-lens-exposed"],
+["sell","Vendi la lente","Accetti una ricompensa utile per il viaggio. Samir non approva, ma la mappa potrà essere copiata.","power|resolve","","sahr-lens-sold"],
+["return","Restituiscila alle rovine","La lente appartiene al luogo che l'ha custodita. La città potrebbe rivelarsi senza diventare merce.","mercy|memory","Samir","sahr-lens-returned"]]],
+["La biblioteca delle versioni","Mira prova che il Codice fu modificato dopo la scomparsa di Asterion. Pubblicarlo potrebbe rovesciare le storie ufficiali.",[
+["open","Apri la biblioteca a tutti","Le pagine saranno accessibili a chiunque. Alcuni regni perderanno il controllo della propria storia.","truth|freedom","Mira","orthea-open-archive"],
+["hidden","Conserva un archivio nascosto","Proteggi le pagine finché non avrai trovato tutte le prove. Il sapere resterà nelle mani di pochi.","secrecy|protection","Mira","orthea-hidden-archive"],
+["voices","Aggiungi le testimonianze","Affianchi al Codice i racconti di chi ne è stato escluso. La storia diventa più complessa e più completa.","unity|memory","Mira","orthea-voices"]]],
+["La luna che manca","Il frammento lunare può riparare l'orbita oppure mostrare un ricordo del Primo. Ayla ti chiede quale rischio accettare.",[
+["orbit","Ripara l'orbita","Restituisci stabilità alla luna. Alcuni segreti resteranno nascosti ancora per un po'.","protection|unity","Ayla","valedorn-orbit-restored"],
+["memory","Cerca il ricordo","Vuoi capire il passato prima di intervenire. Il cielo resterà instabile mentre osservi.","truth|memory","Ayla","valedorn-memory-opened"],
+["share","Dividi il frammento","Affidi una parte all'osservatorio e una ai villaggi. Tutti potranno contribuire a ripararlo.","unity|freedom","Ayla","valedorn-fragment-shared"]]],
+["Le isole che si allontanano","Neris può inseguire la bussola rubata o deviare la nave per soccorrere un'imbarcazione in difficoltà.",[
+["crew","Soccorri l'equipaggio","Perdi la pista della bussola, ma nessuno verrà lasciato tra le correnti.","mercy|trust","Neris","pelagia-crew-saved"],
+["compass","Insegui la bussola","La rotta verso l'isola centrale resta aperta. Neris si fida della tua decisione, ma ricorda il rischio.","resolve|truth","Neris","pelagia-compass-chased"],
+["charts","Condividi le carte nautiche","Distribuisci le mappe alle navi vicine. Insieme potranno trovare sia i dispersi sia la bussola.","unity|freedom","","pelagia-charts-shared"]]],
+["Il confine dei sette","Le prove mostrano che un regno ha sabotato i sigilli. Rivelarle ora potrebbe fermare il complotto o far esplodere il conflitto.",[
+["reveal","Rendi pubbliche le prove","La verità non sarà più negoziabile. I responsabili dovranno rispondere davanti ai regni.","truth|resolve","Kael","treaty-evidence-public"],
+["mediate","Cerca un accordo privato","Offri una via per fermare il sabotaggio senza umiliare un regno intero.","unity|mercy","Nyra","treaty-private-mediation"],
+["hold","Conserva le prove","Aspetti di capire chi altro è coinvolto. Potrai agire con precisione, ma il rischio resta.","secrecy|wisdom","","treaty-evidence-held"]]],
+["Le lanterne di Noctis","Vesper ti mostra i ricordi contenuti nelle lanterne. Alcuni abitanti non vogliono che il proprio passato venga riaperto.",[
+["rekindle","Riaccendi tutte le lanterne","La città ritroverà la memoria collettiva. Alcuni ricordi dolorosi torneranno, ma nessuno verrà cancellato.","memory|mercy","Vesper","noctis-lanterns-lit"],
+["ask","Chiedi il consenso","Ogni persona sceglierà cosa condividere. Il risveglio sarà lento, ma rispettoso.","trust|unity","Vesper","noctis-consent"],
+["seal","Sigilla i ricordi","Proteggi gli abitanti dal ritorno improvviso del passato. La città resterà in silenzio finché non sarà pronta.","secrecy|protection","","noctis-memories-sealed"]]],
+["Il respiro del drago","Il drago è intrappolato da un vincolo antico. Rukh teme che liberarlo possa destabilizzare il vulcano.",[
+["soothe","Calma il drago","Ti avvicini al vincolo senza combatterlo. Rukh ti aiuta a trovare il ritmo del suo respiro.","mercy|nature","Rukh","dragon-soothed"],
+["banish","Allontanalo dalla montagna","Lo conduci lontano dal vulcano. La regione sarà più sicura, ma il drago perderà la propria tana.","resolve|protection","Rukh","dragon-banished"],
+["scale","Chiedi la scaglia","La scaglia potrebbe rafforzare il marchio. Chiedi al drago il permesso prima di prenderla.","power|truth","","dragon-scale-requested"]]],
+["La prova dei maestri","I maestri vogliono che la prova abbia un vincitore. Leon ti ricorda che il controllo non si misura soltanto con la vittoria.",[
+["team","Supera la prova insieme","Proponi una prova cooperativa. I maestri dovranno cambiare le regole, ma tutti impareranno qualcosa.","unity|mercy","Leon","eidon-team-trial"],
+["win","Accetta la sfida","Affronti la prova alle condizioni stabilite. Dimostrerai quanto hai imparato, senza sapere cosa costerà.","resolve|power","","eidon-solo-trial"],
+["reframe","Rifiuta la classifica","Chiedi ai maestri di valutare il controllo, non il vincitore. Alcuni non saranno d'accordo.","freedom|wisdom","Elena","eidon-trial-reframed"]]],
+["Il nome del Primo","La memoria di Asterion rivela che cancellò una parte del giuramento per proteggere qualcuno. Vuoi ascoltare la testimonianza completa?",[
+["listen","Ascolta tutta la memoria","Accetti una verità che potrebbe cambiare la tua idea del Primo e del marchio.","truth|memory","","asterion-memory-heard"],
+["question","Metti Asterion alla prova","Chiedi prove e non accetti una memoria come verità assoluta.","resolve|wisdom","","asterion-questioned"],
+["forgive","Accetta il suo errore","Riconosci che proteggere qualcuno può portare a scelte sbagliate, ma non per questo prive di significato.","mercy|trust","","asterion-forgiven"]]],
+["La capitale divisa","I sette pilastri si stanno spegnendo. Devi scegliere tra difendere il centro, evacuare i quartieri o inseguire l'Araldo.",[
+["center","Difendi il centro","Mantieni attivo il cuore della capitale. I quartieri esterni dovranno organizzarsi da soli.","resolve|protection","","capital-center-defended"],
+["districts","Evacua i quartieri","Metti in salvo più persone possibile. L'Araldo guadagnerà terreno, ma la capitale non verrà abbandonata.","mercy|unity","","capital-evacuated"],
+["herald","Insegui l'Araldo","Provi a fermare la minaccia alla fonte. La difesa passerà agli alleati che si sono fidati di te.","resolve|truth","","capital-herald-pursued"]]],
+["La soglia del Vuoto","Il Vuoto usa i tuoi ricordi per confonderti. La voce del sigillo offre una via sicura, ma chiede di rinunciare a una parte della memoria.",[
+["remember","Conserva i ricordi","Accetti di affrontare il passato senza cancellare nulla.","memory|truth","","void-memories-kept"],
+["release","Lascia andare il peso","Non permetti al passato di governare ogni scelta. Una parte dei ricordi verrà affidata al sigillo.","freedom|mercy","","void-memories-released"],
+["share","Condividi il ricordo","Nessuno dovrà portarlo da solo. La memoria diventa una responsabilità comune.","unity|trust","","void-memory-shared"]]],
+["Il destino che resta","L'Eclissi si ferma. Il marchio offre tre possibilità, ma soltanto una può diventare il futuro di Eldoria.",[
+["share","Condividi il potere","Dividi i sigilli tra i regni e rinunci al controllo assoluto. Eldoria resterà fragile, ma nessuno potrà governarla da solo.","unity|mercy","","ending-shared"],
+["bear","Porta il sigillo con te","Diventi il custode delle due lune. I regni sono protetti, ma il peso della scelta resta tuo.","sacrifice|resolve","","ending-guardian"],
+["release","Libera Eldoria dai sigilli","Rinunci alla magia che ha retto i regni per secoli. Il mondo dovrà costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]]
+];
+
+const microNames=[
+"Pane per il vicolo|Il messaggio di Leon|La lanterna di Elena|Tracce dietro la fucina|Il coraggio di Sera",
+"Il nastro sul ponte|Erbe contro la bruma|Una voce nella nebbia|Le impronte spezzate|Il passo silenzioso",
+"La carta ingiallita|Polvere di meridiana|Il nome sul muro|La stanza laterale|Una nota per Mira",
+"Una campana da lucidare|Il filo del battaglio|La voce del portinaio|Il tetto più alto|Il ritmo dei passi",
+"Una brocca per Liora|Acqua per i mulini|Il pescatore stanco|La chiusa minore|Il respiro della corrente",
+"Un seme per Nyra|La corteccia chiara|Il canto del guardaboschi|La radura nascosta|Il ritmo delle radici",
+"Il turno di Tarek|Scaglie di minerale|La mensa dei minatori|Il binario dimenticato|Il colpo preciso",
+"La lettera di Eris|Piume per la vela|Il pilota disperso|La terrazza alta|L'equilibrio in volo",
+"Una borraccia per Samir|Il vetro blu|Il mercante stanco|L'ombra della duna|Il riflesso perfetto",
+"La pagina mancante|Inchiostro di quarzo|La voce dell'archivista|La scala segreta|La memoria esatta",
+"Il vetro di Ayla|Polvere lunare|L'osservatore anziano|Il crinale freddo|Il battito della luna",
+"La cima di Neris|Conchiglie sonore|Il mozzo disperso|La scogliera mobile|Il ritmo delle onde",
+"Una lettera tra i regni|Il sigillo di cera|Il messaggero stanco|L'avamposto orientale|La guardia comune",
+"Una luce per Vesper|Olio per lanterne|Il custode del portico|La piazza senza alba|Il passo nel buio",
+"Acqua per Rukh|Scaglie di basalto|Il sentiero caldo|La grotta laterale|Il respiro controllato",
+"La benda di Leon|Cristalli per Elena|L'allievo in attesa|Il cortile orientale|La forma perfetta",
+"La frase scolpita|La polvere del tempio|La voce dell'eco|La sala senza ombra|Il taglio invisibile",
+"Un messaggio alla capitale|Le schegge dei pilastri|Il rifugiato stanco|Il quartiere alto|La guardia coordinata",
+"Un ricordo per il sigillo|Frammenti astrali|La voce del compagno|Il ponte sospeso|Il controllo del vuoto",
+"L'ultima lettera|La reliquia smarrita|Il testimone silenzioso|La terrazza delle lune|Il gesto definitivo"
+];
+const microTypes=[
+{type:"gather",label:"RAPIDA · RACCOLTA",target:2,reward:14,duration:"~7 MIN"},
+{type:"hunt",label:"RAPIDA · CACCIA",target:2,reward:16,duration:"~7 MIN"},
+{type:"talk",label:"RAPIDA · INCONTRO",target:1,reward:12,duration:"~5 MIN"},
+{type:"explore",label:"RAPIDA · SCOPERTA",target:1,reward:14,duration:"~6 MIN"},
+{type:"technique",label:"RAPIDA · PRATICA",target:3,reward:15,duration:"~7 MIN"}
+];
+const routeNames={
+mercy:["La mano tesa a Lyth","Il viandante da ritrovare","La voce dei discendenti","Un tetto per i quartieri","La sorgente per tutti"],
+truth:["Il diario mai aperto","La traccia fuori mappa","La firma cancellata","Il registro delle campane","Il nome sotto la sabbia"],
+unity:["Un messaggio per ogni casa","La ronda condivisa","Le copie del Codice","Il patto tra vicoli","La rotta comune"],
+secrecy:["La porta senza insegna","Il sentiero coperto","La stanza che nessuno visita","La consegna notturna","Il sigillo nascosto"],
+resolve:["La prova del sentiero","Il custode secondario","La sfida dell'archivio","La difesa del quartiere","Il duello d'addestramento"]
+};
+const routeDescriptions={
+mercy:"Aiuta una persona della regione e scopri quale scelta può cambiare il suo destino.",
+truth:"Segui una traccia dimenticata e porta alla luce un fatto che la storia ufficiale non racconta.",
+unity:"Metti in contatto due gruppi della regione e costruisci un accordo che duri oltre il capitolo.",
+secrecy:"Trova un passaggio nascosto e raccogli una prova senza attirare l'attenzione.",
+resolve:"Affronta una prova facoltativa e dimostra di saper usare la forza con controllo."
+};
+function key(n){return "c"+n;}
+function score(t){return Number(state.storyTraits[t]||0);}
+function dominant(){
+ const order=["unity","mercy","truth","freedom","resolve","secrecy","power","memory","nature","wisdom","sacrifice"];
+ return order.reduce((best,t)=>score(t)>score(best)?t:best,"unity");
+}
+function save(){core.saveState(false);}
+function extraQuests(chapter){
+ const region=game.chapters[chapter-1],names=microNames[chapter-1].split("|");
+ const descriptions=[
+ "Raccogli due risorse utili nei pressi di "+region.region+".",
+ "Sconfiggi due "+region.enemy+" senza allontanarti dal sentiero.",
+ "Parla con "+region.guide+" e consegna un breve messaggio.",
+ "Raggiungi un punto d'interesse nascosto a "+region.region+".",
+ "Usa tre volte una tecnica per allenare il controllo."
+ ];
+ const quick=names.map((name,i)=>Object.assign({id:"c"+chapter+"-m"+(i+1),chapter,name,desc:descriptions[i],kind:"quick"},microTypes[i]));
+ const route=dominant(),idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4,power:4,freedom:2,memory:1,nature:0,wisdom:1,sacrifice:0})[route]??2;
+ const type=["talk","explore","talk","explore","hunt"][idx];
+ return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[route][(chapter-1)%5],type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[route],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
+}
+function prompt(chapter,after){
+ if(state.storyChoices[key(chapter)]){if(after)after();return;}
+ pending={chapter,after:after||null};game.openPanel("decision");
+}
+function choose(optionId){
+ if(!pending)return;
+ const d=D[pending.chapter-1],o=d&&d[2].find(x=>x[0]===optionId);if(!o)return;
+ const k=key(pending.chapter);if(state.storyChoices[k]){pending=null;return;}
+ const traits=o[3].split("|").filter(Boolean);
+ traits.forEach(t=>state.storyTraits[t]=(state.storyTraits[t]||0)+1);
+ if(o[4])state.relationships[o[4]]=(state.relationships[o[4]]||0)+1;
+ if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
+ state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
+ state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
+ const callback=pending.after;pending=null;save();
+ core.showDialogue([o[2],"La decisione è stata annotata nel Diario delle Scelte. I suoi effetti potranno riemergere molti capitoli dopo."],"SCELTA DI ANDREA",()=>{
+  game.closePanel();if(callback)callback();
+ });
+}
+function renderDecision(target){
+ if(!pending){target.innerHTML='<p class="empty-note">Non ci sono decisioni in attesa.</p>';return;}
+ const d=D[pending.chapter-1];
+ target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · legame con "+esc(o[4]):"")+'</small></button>').join("")+'</div>';
+}
+function renderChoices(target){
+ const rows=[];
+ for(let n=1;n<=20;n++){
+  const d=D[n-1],selected=state.storyChoices[key(n)];
+  rows.push('<article class="choice-history '+(selected?"chosen":"pending")+'"><div class="choice-history-head"><span>CAP. '+String(n).padStart(2,"0")+' · BIVIO</span><b>'+(selected?"DECISA":"NON ANCORA DECISA")+'</b></div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'+(selected?'<div class="chosen-answer"><strong>'+esc(selected.title)+'</strong><small>'+esc(selected.body)+'</small></div>':'<small>La decisione apparirà durante il capitolo.</small>')+'</article>');
+ }
+ const traits=Object.entries(state.storyTraits).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const relations=Object.entries(state.relationships).sort((a,b)=>b[1]-a[1]);
+ target.innerHTML='<div class="campaign-summary"><b>'+Object.keys(state.storyChoices).length+'/20</b><span>decisioni narrative registrate</span><p>Non esiste un percorso perfetto: ogni scelta protegge qualcosa e mette altre cose a rischio. Alcune conseguenze si vedranno solo diversi capitoli dopo.</p></div><div class="story-status-grid"><article class="info-card"><h3>TRATTI DEL PERCORSO</h3>'+(traits.length?traits.map(x=>'<p><b>'+esc(x[0].toUpperCase())+'</b> · '+x[1]+'</p>').join(""):'<small>Il tuo cammino deve ancora prendere forma.</small>')+'</article><article class="info-card"><h3>LEGAMI</h3>'+(relations.length?relations.map(x=>'<p><b>'+esc(x[0])+'</b> · fiducia '+x[1]+'</p>').join(""):'<small>Gli alleati ricorderanno come li hai trattati.</small>')+'</article></div><h3 class="subheading">CRONACA DELLE DECISIONI</h3><div class="choice-history-list">'+rows.join("")+'</div>';
+}
+function echo(chapter){
+ const lines=[],has=f=>state.storyFlags.includes(f);
+ if(score("mercy")>=2)lines.push("Le persone che hai aiutato parlano di te. In questa regione alcuni ti offriranno fiducia prima ancora di conoscere il tuo nome.");
+ if(score("truth")>=2)lines.push("Le testimonianze raccolte nei capitoli precedenti hanno lasciato copie e contatti: una verità nascosta potrebbe essere più vicina.");
+ if(score("unity")>=2)lines.push("I legami costruiti tra i regni hanno creato una rete di messaggeri. Non tutti i problemi dovranno essere affrontati da solo.");
+ if(score("secrecy")>=2)lines.push("Le decisioni prese lontano dagli sguardi hanno lasciato una rete di passaggi e persone che preferiscono restare anonime.");
+ if(chapter===10){
+  if(has("orthea-open-archive")||score("truth")>=3)lines.push("A Orthea ti attende l'Archivio delle Voci, con pagine assenti dalla storia ufficiale.");
+  else if(has("orthea-hidden-archive")||score("secrecy")>=3)lines.push("A Orthea si è aperto un corridoio riservato. Il suo contenuto non apparirà nell'atlante pubblico.");
+ }
+ if(chapter===13){
+  if(score("unity")>=3)lines.push("Le delegazioni arrivano disposte a trattare: la rete di fiducia ha cambiato l'equilibrio del confine.");
+  else if(score("resolve")>=3)lines.push("I comandanti si aspettano una risposta forte. Alcuni regni hanno preparato una catena di comando.");
+  else lines.push("Il confine è fragile: ogni regno vuole una garanzia prima di firmare il patto.");
+ }
+ if(chapter===18){
+  const friends=Object.entries(state.relationships).filter(x=>x[1]>0).map(x=>x[0]);
+  lines.push(friends.length>=4?"Molti alleati hanno risposto alla chiamata: "+friends.slice(0,5).join(", ")+".":"Solo alcuni alleati hanno confermato il proprio aiuto. Dovrai proteggere la capitale con le forze che hai.");
+ }
+ if(chapter===20)lines.push("Il destino finale dipenderà dalle promesse mantenute, dalle verità rivelate e dalle persone che hanno scelto di restare al tuo fianco.");
+ return lines;
+}
+function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
+function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il tuo cammino è iniziato. Le scelte restano nel diario.");});}
+function beforeChapterFinish(after){prompt(game.currentChapter,after);}
+function onResume(chapter,mainReady){if(!state.storyChoices[key(chapter)])prompt(chapter);else if(mainReady&&!pending)prompt(chapter,()=>{});}
+function ending(chapter){
+ if(chapter.id!==20)return chapter.ending;
+ const final=state.storyChoices["c20"];
+ if(final?.optionId==="share")return "L'Eredità Condivisa. I sigilli vengono affidati ai sette regni e nessuno possiede più il potere assoluto. Gli alleati restano custodi di un patto che dovrà essere rinnovato da ogni generazione.";
+ if(final?.optionId==="bear")return "Il Custode delle Due Lune. Andrea porta il marchio oltre il trono e veglia sull'equilibrio. Eldoria è protetta, ma il suo futuro dipenderà da chi saprà mantenere viva la memoria.";
+ if(final?.optionId==="release")return "Un'Alba Senza Sigilli. La magia che teneva uniti i regni si dissolve. Le persone dovranno ricostruire il proprio equilibrio, senza attendere un eroe eterno.";
+ if(score("unity")>=6&&score("mercy")>=4)return "Il Patto Vivente. I regni condividono il potere e le comunità diventano la difesa più forte di Eldoria.";
+ if(score("truth")>=6)return "La Cronaca Ritrovata. La storia di Asterion viene raccontata per intero e il marchio perde il suo potere di nascondere il passato.";
+ if(score("secrecy")>=5)return "Il Sigillo Silenzioso. La minaccia viene contenuta lontano dagli occhi del mondo. La pace arriva, ma alcune verità restano affidate a pochi custodi.";
+ return "Il Terzo Equilibrio. Andrea rifiuta il trono e costruisce un patto imperfetto ma libero.";
+}
+function handleClick(e){
+ const b=e.target.closest("[data-story-choice]");if(b){choose(b.dataset.storyChoice);return true;}return false;
+}
+function onNewGame(){pending=null;state.storyChoices={};state.storyTraits={};state.relationships={};state.storyFlags=[];state.storyJournal=[];}
+const api={initialize:ensure,extraQuests,onChapterStart,onPrologueComplete,beforeChapterFinish,onResume,getChapterEnding:ending,chapterEcho:echo,renderDecision,renderChoices,handleClick,onNewGame,getBranchSummary(){return {choices:Object.keys(state.storyChoices).length,traits:state.storyTraits,relationships:state.relationships,flags:state.storyFlags};}};
+game.registerNarrative(api);
+})();
