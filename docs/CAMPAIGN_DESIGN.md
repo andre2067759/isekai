@@ -6,7 +6,7 @@ La campagna è progettata come RPG fantasy single-player per desktop e smartphon
 
 Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **20 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
 
-## Obiettivo di durata: 108 ore
+## Obiettivo di durata: circa 123 ore
 
 La stima di progetto è:
 
@@ -14,11 +14,13 @@ La stima di progetto è:
 |---|---:|---:|
 | Missioni principali | 20 × 2,4 ore | 48 ore |
 | Missioni secondarie | 120 × 30 minuti | 60 ore |
-| **Totale obiettivo** | **140 missioni** | **108 ore** |
+| Commissioni rapide | 100 × 7 minuti | 11 h 40 min |
+| Missioni di percorso | 20 × 10 minuti | 3 h 20 min |
+| **Totale obiettivo** | **260 incarichi in un percorso** | **circa 123 ore** |
 
-Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 20 capitoli: 120 in totale.
+Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 20 capitoli: 120 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 240 incarichi facoltativi oltre alle 20 missioni principali.
 
-**Trasparenza:** 108 ore è una stima di progettazione, non una durata verificata con un playtest completo. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe e dungeon unici, test di durata e revisione della ripetitività. Non bisogna confondere una stima con 100 ore già collaudate.
+**Trasparenza:** 123 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 100 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe e dungeon unici, test di durata e revisione della ripetitività. Non bisogna confondere una stima con 100 ore già collaudate.
 
 ## Sistemi previsti nella build web
 
@@ -26,9 +28,10 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Movimento da tastiera e comandi touch.
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
-- Mission board con missione principale e incarichi secondari accettabili.
-- Sei categorie secondarie: caccia, raccolta, legami, esplorazione, artigianato e allenamento.
-- Nelle regioni dei capitoli 1–20 (dopo il prologo anche per Lyth): tre ondate, tre dispositivi del sigillo e un custode finale.
+- Motore di storia ramificata con 20 decisioni permanenti e tre esiti possibili per capitolo (60 esiti scritti).
+- Mission board con 120 secondarie, 100 commissioni rapide, 20 missioni di percorso per run e sei categorie di obiettivi.
+- Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, i dialoghi dei capitoli 10, 13 e 18, il tipo di missione di percorso e il finale del capitolo 20.
+- Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
 - Diario, inventario, abilità, pannello capitoli e impostazioni.
 - Atlante dei sette regni, diario, compagni, inventario ed equipaggiamento con bonus ad attacco/difesa/magia.
