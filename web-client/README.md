@@ -4,12 +4,12 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 ## Campagna
 
-- 20 capitoli attraverso i sette regni di Eldoria.
-- 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
-- 20 decisioni narrative permanenti, tre alternative ciascuna, con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
-- 120 missioni secondarie, 100 commissioni rapide, 20 missioni di percorso e 60 incarichi nei dungeon: 300 incarichi facoltativi oltre alle 20 missioni principali.
+- 24 capitoli attraverso i sette regni di Eldoria, con quattro capitoli di epilogo giocabile.
+- 24 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
+- 24 decisioni narrative permanenti, tre alternative ciascuna (72 alternative scritte), con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
+- 144 missioni secondarie, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 360 incarichi facoltativi oltre alle 24 missioni principali.
 - Le 100 commissioni rapide hanno titoli e descrizioni regionali distinti; le missioni di percorso cambiano in base al tratto dominante, con fino a 100 combinazioni tra regioni e percorsi.
-- Obiettivo di durata di progetto: circa 123 ore (48 ore principali + 75 ore facoltative). Le scelte rendono inoltre le partite successive differenti.
+- Obiettivo di durata di progetto: circa 148 ore per trama principale, secondarie, commissioni rapide e missioni di percorso; i dungeon restano fuori da questa stima. Le scelte rendono inoltre le partite successive differenti.
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe overworld dedicate, quest narrative ancora più approfondite, bilanciamento e playtest restano necessari. I nuovi dungeon ampliano il contenuto, ma il loro tempo non è ancora incluso nella stima di 123 ore.
 
 ## Sistemi presenti
@@ -17,7 +17,7 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 - Esplorazione 2D pixel art con palette, landmark, props regionali con collisioni e minimappa.
 - Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e attacchi a distanza.
 - Mission board, commissioni rapide, missioni di percorso ramificate, Diario delle Scelte, inventario, abilità, compagni, atlante dei sette regni e pannello capitoli.
-- 20 bivi narrativi salvati in modo permanente, con 60 possibili esiti, legami con i personaggi e conseguenze a distanza negli obiettivi e nei dialoghi dei capitoli 2–20, nei legami e nell'epilogo.
+- 24 bivi narrativi salvati in modo permanente, con 72 possibili esiti, legami con i personaggi e conseguenze a distanza negli obiettivi e nei dialoghi dei capitoli 2–20, nei legami e nell'epilogo.
 - Incarichi secondari e commissioni rapide con progressione, XP e ricompense.
 - Raccolta di materiali e creazione di equipaggiamento.
 - Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
@@ -42,18 +42,18 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 
 ## Documentazione
 
-- [Piano dei 20 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
+- [Piano dei 24 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
 - [Sistema di storia ramificata e decisioni](../docs/STORY_BRANCHING.md)
 - [Guida del Capitolo I](../docs/CHAPTER_I_GUIDE.md)
 
 ## Nota di sviluppo
 
-Questa è una build di sviluppo estesa. Le 123 ore sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
+Questa è una build di sviluppo estesa. Le circa 148 ore sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
 
 
 ## Dungeon regionali e avventure ramificate
 
-La build include ora un modulo dedicato a **20 dungeon narrativi**, uno per capitolo, con:
+La build include ora un modulo dedicato a **24 dungeon narrativi**, uno per capitolo, con:
 - ambientazione, palette, nome e struttura di sala distinti;
 - un personaggio secondario originale per dungeon, con dialogo e ruolo regionale;
 - creature regionali e un boss nominativo con statistiche e silhouette variabili;
