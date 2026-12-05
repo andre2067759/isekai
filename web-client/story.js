@@ -264,7 +264,7 @@ function choose(optionId){
  if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
  state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
  state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
- const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/28";
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/32";
  const callback=pending.after;pending=null;save();
  core.showDialogue([o[2],"La decisione è stata annotata nel Diario delle Scelte. I suoi effetti potranno riemergere molti capitoli dopo."],"SCELTA DI ANDREA",()=>{
   game.closePanel();if(callback)callback();
