@@ -422,7 +422,7 @@ function render(type){
    return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1&&!state.chaptersCompleted.includes(1)?'<span class="status-active">DOPO IL PROLOGO</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
   }).join("")+'</div>';
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
-  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, ondate, dispositivi, custode, incarichi ed esplorazione. Stima di progetto, da verificare con test di gioco.</p>';
+  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5,4 ore tra trama (2,4 h), sei incarichi secondari (3 h), ondate, dispositivi, custode ed esplorazione. Stima di progetto, da verificare con test di gioco.</p>';
  }else if(type==="chapters"){
   header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: 100+ ore con trama, missioni secondarie ed esplorazione.</p></div><div class="chapter-grid">'+chapters.map(c=>{
