@@ -519,7 +519,7 @@ function drawWisp(e){
   const pulse=Math.sin(e.phase)*(e.isBoss?2:3),x=e.x,y=e.y+pulse,scale=e.isBoss?(p?.bossScale||1.8):1;
   ctx.fillStyle="#16263099";ctx.fillRect(x-13*scale,y-3,26*scale,5);
   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  const body=e.flash>0?"#f5f3dd":(e.isBoss?"#ac89df":(p?.enemy||"#5c9db1"));
+  const body=e.flash>0?"#f5f3dd":(e.isBoss?(p?.accent||e.bodyColor||"#ac89df"):(p?.enemy||"#5c9db1"));
   ctx.fillStyle=body;
   ctx.fillRect(-9,-25,18,19);ctx.fillRect(-14,-19,28,10);
   if(e.isBoss){
