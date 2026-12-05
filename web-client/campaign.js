@@ -249,6 +249,10 @@ function finishChapter(){
  if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
  state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(20,finished.id+1));
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
+ state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
+ const slot=["weapon","armor","accessory"][(finished.id-1)%3];
+ const gearLabel={weapon:"Lama",armor:"Armatura",accessory:"Talismano"}[slot]+" di "+finished.region;
+ state.equipment[slot]=gearLabel;state.inventory.push(gearLabel);
  state.companions=state.companions||[];
  if(finished.guide!=="Tutti gli alleati"&&!state.companions.includes(finished.guide))state.companions.push(finished.guide);
  state.skill=state.skill||[];
