@@ -227,7 +227,7 @@ function equipItem(index){
  const slot=slotForItem(item);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  state.equipmentStats=state.equipmentStats||{attack:0,defense:0,magic:0};
- const tier=Math.min(28,Math.max(current,Math.floor(Number(index)/3)+1));
+ const tier=Math.min(32,Math.max(current,Math.floor(Number(index)/3)+1));
  state.equipment[slot]=item;
  if(slot==="weapon")state.equipmentStats.attack=4+tier*2;
  if(slot==="armor")state.equipmentStats.defense=Math.min(.35,.05+tier*.012);
@@ -257,7 +257,7 @@ function acceptSide(id){
 }
 function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
 function onContinueGame(){
- current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(32,Number(state.campaignChapter)||1));
  if((current>1&&!state.chaptersCompleted.includes(current))||(current===1&&state.chaptersCompleted.includes(1))){
   mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
   normalCleared=!!state.campaignNormalCleared;waveNo=Number(state.campaignWaveNo)||1;waveSize=Math.ceil(ch().count/3);
@@ -598,7 +598,7 @@ function bind(){
 }
 function boot(){
  if(state.quest>=7&&!state.chaptersCompleted.includes(1))onChapterOneComplete();
- current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(32,Number(state.campaignChapter)||1));
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
