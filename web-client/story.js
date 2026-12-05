@@ -514,8 +514,13 @@ function chapterVariant(chapter){
 
  return v;
 }
-function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
-function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il tuo cammino è iniziato. Le scelte restano nel diario.");});}
+function onChapterStart(chapter){
+ const names={29:"Neris e Liora · Thalassar",30:"Sera e Mira · Vespera",31:"Leon e Tarek · Asterforge",32:"Tutti gli alleati · Oltre le Lune"};
+ const style=({29:0,30:1,31:2,32:7})[chapter]??((chapter+2)%8);
+ const scene=()=>core.playCinematic?.({title:names[chapter]||game.chapters[chapter-1].region,subtitle:"SCENA NARRATIVA · CAPITOLO "+String(chapter).padStart(2,"0"),style});
+ if(!state.storyChoices[key(chapter)])prompt(chapter,scene);else scene();
+}
+function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.playCinematic?.({title:"Villaggio di Lyth",subtitle:"IL VIAGGIO DI ANDREA COMINCIA",style:0});core.toast("Il tuo cammino è iniziato. Le scelte restano nel diario.");});}
 function beforeChapterFinish(after){prompt(game.currentChapter,after);}
 function onResume(chapter,mainReady){if(!state.storyChoices[key(chapter)])prompt(chapter);else if(mainReady&&!pending)prompt(chapter,()=>{});}
 function ending(chapter){
