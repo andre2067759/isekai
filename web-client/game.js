@@ -274,7 +274,7 @@ function startAttack(){
     } else toast("Sei troppo lontano o stai guardando dalla parte sbagliata.");
   } else if(state.map==="forest"){
     const enemy=enemies.find(e=>e.alive && Math.hypot(e.x-hero.x,e.y-hero.y)<88 && Math.sign(e.x-hero.x||1)===hero.face);
-    if(enemy){damageEnemy(enemy,26);}
+    if(enemy){damageEnemy(enemy,26+state.skill.length*2);}
     else toast("Il colpo non raggiunge nessun bersaglio.");
   } else toast("La spada da allenamento è pronta. Cerca il bersaglio nel cortile.");
 }
@@ -367,7 +367,7 @@ function updateEnemies(dt){
   for(let i=projectiles.length-1;i>=0;i--){
     const p=projectiles[i];p.x+=p.vx*dt;p.life-=dt;
     const target=enemies.find(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<22);
-    if(target){damageEnemy(target,38);p.life=0;}
+    if(target){damageEnemy(target,40+state.skill.length*2);p.life=0;}
     if(p.life<=0||p.x<0||p.x>MAP_W*TILE)projectiles.splice(i,1);
   }
   state.mp=Math.min(state.maxMp,state.mp+4*dt);
