@@ -59,7 +59,7 @@ Ogni capitolo offre:
 - 5 commissioni rapide, circa 5–7 minuti ciascuna;
 - 1 missione di percorso di circa 10 minuti, scelta in base al tratto dominante.
 
-In una partita sono quindi disponibili 12 incarichi facoltativi per capitolo: 240 in tutto, a cui si aggiungono 60 incarichi nei 20 dungeon regionali (300 facoltativi complessivi). Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
+In una partita sono quindi disponibili 15 incarichi facoltativi per capitolo: 360 in tutto, di cui 72 nei 24 dungeon regionali. Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
 
 ## Obiettivo di durata
 
@@ -80,7 +80,7 @@ Prima di una release definitiva occorre provare ogni decisione in una partita re
 
 
 ## Conseguenze nei dungeon regionali
-I 20 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
+I 24 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
 
 
 ## Capitoli XXI–XXIV: conseguenze dopo l'Eclissi
