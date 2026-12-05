@@ -112,6 +112,15 @@ const types=[
  {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
 ];
 const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
+const regionalThemes=[
+ [392,494,587,494,440,587,659,587,392,494,587,784,659,587,494,440],
+ [440,523,659,523,494,659,698,659,440,523,659,880,698,659,523,494],
+ [330,392,494,392,370,494,523,494,330,392,494,659,523,494,392,370],
+ [349,440,523,440,415,523,587,523,349,440,523,698,587,523,440,415],
+ [294,370,440,370,349,440,494,440,294,370,440,587,494,440,370,349],
+ [415,523,622,523,466,622,698,622,415,523,622,831,698,622,523,466],
+ [370,466,554,466,440,554,622,554,370,466,554,740,622,554,466,440]
+];
 const chapterSkills=[
  "Scintilla arcana","Passo nella Nebbia","Lettura della Meridiana","Risonanza delle Campane",
  "Marea Curativa","Radice di Sylvar","Pelle di Bronzacava","Scatto del Vento",
@@ -508,6 +517,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
 boot();
 })();
