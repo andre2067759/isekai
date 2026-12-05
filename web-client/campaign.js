@@ -83,7 +83,7 @@ function save(){
 }
 function active(qid){return state.activeSideQuests.find(q=>q.id===qid);}
 function progress(type,n=1){
- state.activeSideQuests.forEach(q=>{if(q.type===type&&!q.done){q.progress=Math.min(q.target,q.progress+n);if(q.progress>=q.target)completeSide(q);}});
+ state.activeSideQuests.forEach(q=>{if(q.chapter===current&&q.type===type&&!q.done){q.progress=Math.min(q.target,q.progress+n);if(q.progress>=q.target)completeSide(q);}});
  refresh();
 }
 function completeSide(q){
@@ -129,7 +129,7 @@ function spawnBoss(){
 }
 function startChapter(id){
  const n=Number(id);if(!Number.isInteger(n)||n<2||n>20||n>Number(state.unlockedChapter||1))return;
- current=n;state.campaignChapter=n;state.map="forest";state.quest=7;state.activeSideQuests=[];
+ current=n;state.campaignChapter=n;state.map="forest";state.quest=7;
  mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
  core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;core.hero.face=1;
@@ -271,7 +271,7 @@ function header(type,title,kicker){$("panelTitle").textContent=title;$("panelKic
 function render(type){
  panel=type;const target=$("campaignPanelContent");if(!target)return;
  if(type==="missions"){
-  const c=ch(),all=quests(current),completed=state.sideCompleted||[],active=state.activeSideQuests||[];
+  const c=ch(),all=quests(current),completed=state.sideCompleted||[],active=(state.activeSideQuests||[]).filter(q=>q.chapter===current);
   const main='<article class="main-mission-card"><div class="mission-top"><span class="mission-kind">MISSIONE PRINCIPALE</span><span class="mission-hours">~2,4 ORE</span></div><h3>'+esc(c.title)+': '+esc(c.mission)+'</h3><p>'+esc(c.intro)+'</p><div class="mission-progress"><i style="width:'+(state.chaptersCompleted.includes(current)?100:mainReady?95:0)+'%"></i></div><small>'+(state.chaptersCompleted.includes(current)?"Completata":mainReady?"Sigillo pronto: raggiungi l'altare":"Esplora la regione, segui la guida e sconfiggi il custode")+'</small></article>';
   const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
   const list='<h3 class="subheading">INCARICHI SECONDARI · 6 PER CAPITOLO</h3><div class="side-list">'+all.map(q=>{
