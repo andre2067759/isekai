@@ -54,6 +54,55 @@ const deviceNames=[
  ["Sigillo della spada","Sigillo dello spirito","Trono delle due lune"]
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
+const guideDialogue=[
+ ["Leon ti parla senza distogliere lo sguardo dalla lama. «La forza inizia da un gesto semplice ripetuto con attenzione».","«Non devi dimostrare nulla a nessuno, Andrea. Impara a proteggere e a scegliere quando fermarti»."],
+ ["Sera abbassa la voce. «La nebbia conserva i suoni di chi ha attraversato il ponte. Alcuni non sono mai tornati».","«Non inseguire ogni luce. Cerca quella che resta ferma quando il vento cambia»."],
+ ["Mira apre il suo taccuino. «Aster non era una città di guerrieri, ma di osservatori. Il suo segreto è scritto nella meridiana».","«Leggi le ombre come leggeresti una mappa. Il tempo è una parte dell'enigma»."],
+ ["Kael indica le campane. «Ogni quartiere ha una nota diversa. Quando una manca, gli altri finiscono per dimenticare il ritmo».","«Ascolta prima di intervenire. Una risposta affrettata può spezzare un accordo»."],
+ ["Liora sfiora l'acqua. «La sorgente ricorda ogni promessa fatta sulle sue rive. Il patto non è un ordine: è uno scambio».","«Riaprire le chiuse sarà solo il primo passo. Dovrai restituire fiducia alla gente»."],
+ ["Nyra posa un seme nel terreno. «La foresta non dimentica chi ha cura di lei. Ricorda anche chi passa senza ascoltare».","«Il cuore di Sylvar non si trova con una bussola. Ti riconoscerà quando avrai imparato ad attendere»."],
+ ["Tarek batte il manico del piccone sulla roccia. «Il tuono segue le vene del minerale, ma qualcuno lo sta forzando».","«Non rompere ciò che non comprendi. Trova prima il punto in cui il flusso perde equilibrio»."],
+ ["Eris guarda le nubi sotto il ponte. «Il vento non ha una sola direzione. La torre prova chi sa cambiare rotta».","«Le vele devono essere allineate, non dominate. Fidati del ritmo delle correnti»."],
+ ["Samir stende la mappa sulla sabbia. «Le dune spostano i confini. La città sepolta compare solo quando la luce colpisce la lente giusta».","«Segna ogni punto e non affidarti alla memoria. Qui anche il paesaggio cambia idea»."],
+ ["Mira sfoglia le pagine rovinate. «Questa biblioteca archivia anche le domande che nessuno ha avuto il coraggio di porre».","«Non cercare una sola versione della storia. Il Codice si ricompone mettendo a confronto le differenze»."],
+ ["Ayla indica la luna. «La sua luce non è scomparsa: è stata divisa in riflessi che non combaciano».","«Riallinea l'osservatorio e guarda il cielo senza cercare una risposta già pronta»."],
+ ["Neris controlla la bussola. «Le isole seguono correnti che non appaiono sulle carte. Una rotta sicura è una promessa da mantenere».","«La nave non appartiene al capitano. Tutti a bordo devono poter tornare a casa»."],
+ ["Kael e Nyra si scambiano uno sguardo. «I regni non si fidano più l'uno dell'altro, ma i sigilli non riconoscono le bandiere».","«Trova le prove e lascia che siano i fatti a parlare. Una nuova alleanza deve essere scelta»."],
+ ["Vesper accende una lanterna. «Noctis non è privo di alba. Ha dimenticato come riconoscerla».","«Ogni luce custodisce un ricordo. Riaccendile senza cancellare ciò che le persone hanno vissuto»."],
+ ["Rukh osserva il cratere. «Il drago non è il nemico della montagna. Qualcosa lo sta costringendo a respirare cenere».","«Non cercare una vittoria. Trova la causa del dolore e proteggi il sentiero»."],
+ ["Leon ed Elena ti accompagnano all'ingresso del santuario. «La prova non riguarda soltanto quanto sei diventato forte».","«Lama, mana e giudizio devono muoversi insieme. Se una parte domina le altre, il sigillo non si aprirà»."],
+ ["La memoria di Asterion parla con voce quieta. «Il Primo Spadaccino non lasciò un trono. Lasciò una promessa incompiuta».","«Scopri perché il Fendente Invisibile fu creato. La tecnica è una responsabilità, non un trofeo»."],
+ ["Gli alleati si riuniscono nella piazza. «I sette pilastri rispondono a persone diverse, ma nessuno può riaccenderli da solo».","«La capitale ha bisogno di coordinazione. Proteggi i quartieri e lascia che ogni regno faccia la propria parte»."],
+ ["La voce del sigillo risuona tra i frammenti. «Il Vuoto si nutre di ricordi lasciati soli».","«Non combattere ciò che sei stato. Ricomponi i legami che ti hanno portato fin qui»."],
+ ["Tutti gli alleati ti salutano prima della soglia. «Non sei arrivato fin qui da solo, Andrea».","«Quando le due lune si uniranno, scegli ciò che vuoi lasciare a Eldoria. Il potere non deciderà al posto tuo»."]
+];
+const bossIntros=[
+ "Una scintilla si raccoglie sopra l'altare. Il Custode della Nebbia emerge dal velo e cerca di proteggere il cristallo che lo tiene legato al bosco.",
+ "Il Custode della Nebbia compare tra i tronchi. La sua forma cambia con ogni folata, come se il sentiero stesso avesse preso vita.",
+ "Il Guardiano della Meridiana si solleva dalla pietra. Le sue ombre si muovono in ritardo rispetto al corpo.",
+ "L'Araldo delle Campane scende dal campanile. Ogni suo movimento fa vibrare l'aria con una nota dissonante.",
+ "La Sentinella dell'Abisso Chiaro emerge dai canali. L'acqua si raccoglie attorno a lei come uno scudo.",
+ "Il Cuore di Radice si anima. Le radici si intrecciano in una figura che protegge il seme più antico.",
+ "Il Colosso del Fulmine si accende nel tunnel. Le rune sul suo corpo assorbono l'energia della miniera.",
+ "Il Falco delle Quattro Vele apre le ali sopra la torre. Le correnti girano attorno al suo corpo come lame d'aria.",
+ "Il Miraggio del Sole si separa dal riflesso della lente. La sua forma scintilla come vetro sotto il sole.",
+ "Il Bibliotecario Senza Volto chiude il tomo. Le pagine si sollevano e formano un cerchio attorno all'archivio.",
+ "Il Riflesso della Luna scende dall'osservatorio. Due immagini si sovrappongono, ma solo una proietta un'ombra.",
+ "Il Leviatano delle Nebbie emerge tra le isole. Le correnti si fermano per un istante attorno alla sua sagoma.",
+ "Il Maestro delle Catene stringe i trattati spezzati. Le catene si tendono tra i pilastri del confine.",
+ "Il Cavaliere dell'Alba Perduta attraversa la piazza. La sua lanterna è spenta, ma conserva una luce che non riconosci.",
+ "Il Drago delle Ceneri apre gli occhi nel cratere. La montagna pulsa sotto le sue zampe.",
+ "Il Maestro delle Tre Lame compare nel cortile. Tre spade ruotano intorno a lui, ognuna legata a una disciplina.",
+ "L'Ombra di Asterion si stacca dalla parete del tempio. La sua lama non cerca un avversario: cerca una risposta.",
+ "L'Araldo dell'Eclissi si manifesta sopra la capitale. Le ombre dei sette regni si raccolgono dietro di lui.",
+ "Il Vuoto Insonne assume una forma davanti alla soglia astrale. I ricordi che hai ricomposto tremano attorno al suo nucleo.",
+ "L'Eclissi Vivente appare tra le due lune. I venti sigilli brillano, pronti a sostenere la scelta finale di Andrea."
+];
+chapters.forEach((c,i)=>{
+ c.guideDialogue=guideDialogue[i];
+ c.bossIntro=bossIntros[i];
+ c.deviceScenes=c.devices.map((name,j)=>"Le incisioni di "+name+" si accendono. Un ricordo di "+c.region+" attraversa il marchio: "+(j===0?"il primo legame viene riconosciuto":j===1?"la memoria del luogo viene riallineata":"il cuore del sigillo ritrova il proprio ritmo")+".");
+});
 const types=[
  {type:"hunt",label:"CACCIA",desc:"Sconfiggi {n} avversari nella regione.",target:4},
  {type:"gather",label:"RACCOLTA",desc:"Raccogli {n} materiali dai punti luminosi.",target:4},
@@ -165,6 +214,7 @@ function spawnBoss(){
  core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss,
   speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46});
  bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
+ core.showDialogue([ch().bossIntro,"Osserva i suoi movimenti, alterna spada e magia e attendi il momento giusto per colpire."],"NARRATORE");
 }
 function startChapter(id){
  const n=Number(id);if(!Number.isInteger(n)||n<2||n>20||n>Number(state.unlockedChapter||1))return;
@@ -271,7 +321,7 @@ function handleInteract(){
   core.toast("Raccolto: "+node.kind+". Torna al campo artigianale.");save();return true;
  }
  if(dist(284,445)<90){
-  if(!guideTalked){guideTalked=true;progress("talk",1);core.gainXP(12);core.showDialogue(["«Non sei qui soltanto per combattere», dice "+ch().guide+". «Ascolta le persone e capisci cosa minaccia questo luogo».","La guida indica il sigillo oltre la radura. «Quando avrai liberato il passaggio, potrai attivarlo»."],ch().guide);}
+  if(!guideTalked){guideTalked=true;progress("talk",1);core.gainXP(12);core.showDialogue(ch().guideDialogue,ch().guide);}
   else core.showDialogue(["«Il cammino è ancora lungo. Il sigillo è il tuo prossimo obiettivo», ricorda "+ch().guide+"."],ch().guide);
   save();return true;
  }
@@ -292,7 +342,7 @@ function handleInteract(){
  if(device&&normalCleared&&dist(device.x,device.y)<75){
   device.active=false;core.gainXP(12);core.sfx("magic");
   const remaining=mainDevices.filter(d=>d.active).length;
-  core.showDialogue(["Hai riallineato: "+device.name+".","Dispositivi ancora da attivare: "+remaining+"."],"SIGILLO",()=>{
+  core.showDialogue([ch().deviceScenes[device.id],"Dispositivi ancora da attivare: "+remaining+"."],"SIGILLO",()=>{
    if(remaining===0)spawnBoss();save();
   });
   save();return true;
