@@ -333,13 +333,13 @@ function updateEnemies(dt){
   enemies.forEach(e=>{
     if(!e.alive)return;
     const d=Math.hypot(hero.x-e.x,hero.y-e.y);
-    if(d<255 && d>30){
-      const vx=(hero.x-e.x)/d,vy=(hero.y-e.y)/d;
-      e.x+=vx*27*dt;e.y+=vy*27*dt;
+    if(d<(e.alertRange||255) && d>30){
+      const vx=(hero.x-e.x)/d,vy=(hero.y-e.y)/d,speed=e.speed||27;
+      e.x+=vx*speed*dt;e.y+=vy*speed*dt;
     }
-    e.phase+=dt*4;e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
-    if(d<34 && e.cool<=0 && hero.invuln<=0){
-      const incoming=8*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");
+    e.phase+=dt*(e.isBoss?2.2:4);e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
+    if(d<(e.contactRange||34) && e.cool<=0 && hero.invuln<=0){
+      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
       if(state.hp===0){
@@ -435,16 +435,21 @@ function drawDummy(){
   ctx.fillStyle="#191622";ctx.fillRect(x-25,y-88,50,5);ctx.fillStyle="#d77e7e";ctx.fillRect(x-24,y-87,48*dummy.hp/dummy.max,3);
 }
 function drawWisp(e){
-  const pulse=Math.sin(e.phase)*3;
-  const x=e.x,y=e.y+pulse;
-  ctx.fillStyle="#16263099";ctx.fillRect(x-13,y-3,26,6);
   const p=window.EclissiCampaign?.getPalette?.();
-  ctx.fillStyle=e.flash>0?"#f5f3dd":(e.isBoss?"#ac89df":(p?.enemy||"#5c9db1"));
-  ctx.fillRect(x-9,y-25,18,19);ctx.fillRect(x-14,y-19,28,10);
-  ctx.fillStyle=p?.enemyLight||"#a9e9ea";ctx.fillRect(x-5,y-20,4,4);ctx.fillRect(x+3,y-20,4,4);
-  ctx.fillStyle="#d2f3e8";ctx.fillRect(x-3,y-9,6,5);
-  ctx.fillStyle="#162c45";ctx.fillRect(x-5,y-2,4,5);ctx.fillRect(x+2,y-2,4,5);
-  ctx.fillStyle="#f0ead4";ctx.fillRect(x-22,y-42,44,4);ctx.fillStyle="#d77e7e";ctx.fillRect(x-21,y-41,42*e.hp/e.max,2);
+  const pulse=Math.sin(e.phase)*(e.isBoss?2:3),x=e.x,y=e.y+pulse,scale=e.isBoss?(p?.bossScale||1.8):1;
+  ctx.fillStyle="#16263099";ctx.fillRect(x-13*scale,y-3,26*scale,5);
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  const body=e.flash>0?"#f5f3dd":(e.isBoss?"#ac89df":(p?.enemy||"#5c9db1"));
+  ctx.fillStyle=body;
+  ctx.fillRect(-9,-25,18,19);ctx.fillRect(-14,-19,28,10);
+  if(e.isBoss){ctx.fillRect(-19,-29,8,17);ctx.fillRect(11,-29,8,17);ctx.fillRect(-5,-38,10,14);ctx.fillRect(-25,-8,7,16);ctx.fillRect(18,-8,7,16);}
+  ctx.fillStyle=p?.enemyLight||"#a9e9ea";ctx.fillRect(-5,-20,4,4);ctx.fillRect(3,-20,4,4);
+  ctx.fillStyle="#d2f3e8";ctx.fillRect(-3,-9,6,5);
+  ctx.fillStyle="#162c45";ctx.fillRect(-5,-2,4,5);ctx.fillRect(2,-2,4,5);
+  ctx.restore();
+  const barW=e.isBoss?76:44;
+  ctx.fillStyle="#f0ead4";ctx.fillRect(x-barW/2,y-(e.isBoss?60:42),barW,4);
+  ctx.fillStyle=e.isBoss?"#b48de0":"#d77e7e";ctx.fillRect(x-barW/2+1,y-(e.isBoss?59:41),(barW-2)*e.hp/e.max,2);
 }
 function drawAltar(){
   const x=1110,y=350;
