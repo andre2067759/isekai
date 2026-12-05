@@ -59,7 +59,7 @@ Ogni capitolo offre:
 - 5 commissioni rapide, circa 5–7 minuti ciascuna;
 - 1 missione di percorso di circa 10 minuti, scelta in base al tratto dominante.
 
-In una partita sono quindi disponibili 12 incarichi facoltativi per capitolo: 240 in tutto. Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
+In una partita sono quindi disponibili 12 incarichi facoltativi per capitolo: 240 in tutto, a cui si aggiungono 60 incarichi nei 20 dungeon regionali (300 facoltativi complessivi). Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
 
 ## Obiettivo di durata
 
@@ -69,10 +69,15 @@ In una partita sono quindi disponibili 12 incarichi facoltativi per capitolo: 24
 | Secondarie | 120 | 60 ore |
 | Commissioni rapide | 100 | 11 h 40 min |
 | Missioni di percorso | 20 | 3 h 20 min |
-| **Totale obiettivo** | **260 incarichi** | **circa 123 ore** |
+| Incarichi facoltativi nei dungeon | 60 | non ancora stimato |
+| **Totale contenuti** | **320 incarichi** | **123 ore per il piano originario + dungeon non stimati** |
 
 Le 123 ore sono una stima di progettazione, non un tempo dimostrato da un playtest completo. Il sistema di bivi, gli obiettivi alternativi e le missioni di percorso aumentano anche la rigiocabilità, che non è inclusa nel totale.
 
 ## Test da completare
 
 Prima di una release definitiva occorre provare ogni decisione in una partita reale, verificare tutti i rami e i salvataggi su desktop e smartphone, misurare la durata effettiva delle missioni e bilanciare i premi. Le decisioni persistenti non devono essere presentate come scelte decorative: ogni percorso va testato fino alle sue conseguenze successive.
+
+
+## Conseguenze nei dungeon regionali
+I 20 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
