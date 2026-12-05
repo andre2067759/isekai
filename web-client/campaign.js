@@ -112,6 +112,13 @@ const types=[
  {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
 ];
 const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
+const chapterSkills=[
+ "Scintilla arcana","Passo nella Nebbia","Lettura della Meridiana","Risonanza delle Campane",
+ "Marea Curativa","Radice di Sylvar","Pelle di Bronzacava","Scatto del Vento",
+ "Lente Solare","Memoria Arcana","Velo Lunare","Corrente di Pelagia",
+ "Patto dei Sette","Lanterna dell'Alba","Respiro delle Ceneri","Equilibrio delle Tre Lame",
+ "Giuramento di Asterion","Sincronia dei Sigilli","Fendente Invisibile","Rebirth: Unione dei Sigilli"
+];
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
 {ground1:"#293e57",ground2:"#38536b",grass:"#54748a",path:"#9c8468",treeDark:"#263b50",tree:"#385e70",treeLight:"#6f91a0",enemy:"#8d9fc6",enemyLight:"#c9d8ef"},
@@ -244,6 +251,14 @@ function finishChapter(){
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
  state.companions=state.companions||[];
  if(finished.guide!=="Tutti gli alleati"&&!state.companions.includes(finished.guide))state.companions.push(finished.guide);
+ state.skill=state.skill||[];
+ const unlockedSkill=chapterSkills[finished.id-1];
+ if(unlockedSkill && !state.skill.includes(unlockedSkill))state.skill.push(unlockedSkill);
+ state.maxHp+=8;state.maxMp+=5;state.hp=state.maxHp;state.mp=state.maxMp;
+ if(finished.id===19){
+  state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
+  core.showDialogue(["Il marchio si apre come una linea di luce. Il Fendente Invisibile non nasce dalla velocità, ma dalla perfetta armonia tra intenzione, lama e mana.","Hai appreso il Fendente Invisibile. Premi X per usarlo: consuma 40 MP e ha un tempo di ricarica."],"VOCE DEL PRIMO");
+ }
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
  const last=finished.id===20;
