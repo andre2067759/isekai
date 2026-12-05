@@ -112,6 +112,11 @@ const D=[
 ["share","Affida il potere ai sette regni","I sigilli saranno custoditi insieme. Nessun regno potrà imporre da solo il proprio volere.","unity|mercy","","ending-shared"],
 ["bear","Diventa il custode delle Due Lune","Porti il marchio e sorvegli l'equilibrio. Accetti una responsabilità enorme, ma gli alleati potranno consigliarti.","sacrifice|resolve","","ending-guardian"],
 ["release","Libera Eldoria dai sigilli","La magia che ha retto i regni si dissolve. Le comunità dovranno costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]]
+
+["Le maschere di Veyra","A Veyra le testimonianze si contraddicono. Quale verità vuoi proteggere quando ogni quartiere ricorda una storia diversa?",[["public","Apri il Teatro degli Specchi","Rendi accessibili le testimonianze e lascia che gli abitanti confrontino le versioni.","truth|freedom","Mira","veyra-records-public"],["private","Proteggi le testimonianze","Conservi le voci finché chi le ha raccontate non decide cosa condividere.","mercy|secrecy","Samir","veyra-records-protected"],["weave","Crea una cronaca comune","Affianchi le versioni senza costringerle a diventare identiche.","unity|memory","Mira","veyra-records-woven"]]],
+["La carta del cielo","Le stelle indicano rotte diverse. Ayla vuole seguirne una, Eris propone di mantenere aperte più possibilità.",[["fixed","Stabilisci una rotta","Scegli una via stabile per i viaggiatori e rinunci alle rotte più imprevedibili.","resolve|protection","Ayla","caelora-route-fixed"],["explore","Segui la stella errante","Esplori la rotta nuova prima di renderla accessibile a tutti.","freedom|truth","Eris","caelora-route-explored"],["shared","Condividi le mappe","Distribuisci le carte e lascia che ogni comunità scelga il proprio percorso.","unity|wisdom","Eris","caelora-maps-shared"]]],
+["La ferrovia ritrovata","Il convoglio può collegare i villaggi, ma il suo controllo darebbe grande influenza a chi gestisce i binari.",[["public","Affida la ferrovia alle comunità","Le stazioni vengono gestite insieme dai villaggi collegati.","unity|freedom","Neris","meridia-rail-public"],["guild","Affidala ai tecnici","Tarek coordina la manutenzione con regole trasparenti e verificabili.","wisdom|resolve","Tarek","meridia-rail-guild"],["pause","Rimanda l'apertura","Metti in sicurezza il percorso prima di permettere il passaggio dei passeggeri.","protection|mercy","Tarek","meridia-rail-paused"]]],
+["Il nome di ogni persona","Il Notaio Eterno offre di cancellare ogni conflitto assegnando a tutti un'identità immutabile. Come difendi il diritto di cambiare?",[["choice","Restituisci a tutti la scelta","Ogni persona decide come essere chiamata e cosa registrare.","freedom|mercy","Elena","origins-names-free"],["archive","Apri il registro originario","Rendi pubbliche le prove e permetti a chiunque di correggere gli archivi.","truth|memory","Mira","origins-register-open"],["guard","Crea custodi condivisi","Affidi il registro a gruppi diversi, con controlli reciproci.","unity|wisdom","Leon","origins-guardians-shared"]]]
 ];
 
 const microNames=[
@@ -268,7 +273,11 @@ function echo(chapter){
  if(chapter===21)lines.push("Mira e Sera hanno bisogno di testimonianze diverse: il modo in cui hai trattato gli alleati cambierà ciò che ciascuno sarà disposto a raccontare.");
  if(chapter===22)lines.push("Liora e Neris non sono d'accordo su quale rotta salvare per prima. Le scelte precedenti sui patti e sulle sorgenti peseranno sulle trattative.");
  if(chapter===23)lines.push("Nyra riconosce le decisioni prese a Sylvar; Rukh ricorda ciò che hai scelto ad Ashkar. Il giardino risponderà a entrambi.");
- if(chapter===24)lines.push("Il finale terrà conto dei legami, delle promesse e delle cronache raccolte durante il viaggio.");
+ if(chapter===24)lines.push("Il patto dei Sette è soltanto l'inizio: nuove comunità custodiscono indizi sull'origine dei nomi.");
+ if(chapter===25)lines.push("Mira e Samir conoscono versioni diverse della stessa giornata a Veyra.");
+ if(chapter===26)lines.push("Ayla ed Eris leggono il cielo in modo diverso: le tue scelte definiranno le rotte.");
+ if(chapter===27)lines.push("Tarek e Neris vogliono che la ferrovia resti una via sicura e accessibile.");
+ if(chapter===28)lines.push("Leon ed Elena ti accompagnano alla fonte del primo giuramento: questa è la conclusione della campagna.");
  return lines;
 }
 function chapterVariant(chapter){
