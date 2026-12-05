@@ -443,6 +443,11 @@ function handleInteract(){
   save();return true;
  }
  if(dist(805,455)<92){
+  state.campaignCraftedRegions=state.campaignCraftedRegions||{};
+  if(state.campaignCraftedRegions[current]){
+   core.showDialogue(["In questa regione hai già preparato l'equipaggiamento da spedizione.","Puoi usare gli altri materiali per completare incarichi e scoprire reliquie."],"CAMPO ARTIGIANALE");
+   return true;
+  }
   const m=state.materials,total=(m.legno||0)+(m.minerale||0)+(m.erbe||0)+(m.cristalli||0);
   if(total<3)core.showDialogue(["Il campo artigianale è pronto. Per creare un oggetto servono tre materiali qualsiasi.","Cerca i frammenti luminosi nella regione e torna qui."],"CAMPO ARTIGIANALE");
   else{
@@ -450,6 +455,7 @@ function handleInteract(){
    const item="Equipaggiamento da spedizione · "+ch().region;state.inventory.push(item);
    state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
    state.equipment.accessory=item;state.maxHp+=8;state.hp=Math.min(state.maxHp,state.hp+8);
+   state.campaignCraftedRegions[current]=true;
    progress("craft",1);core.gainXP(20);
    core.showDialogue(["Hai creato: "+item+".","Ogni regione offre materiali diversi; completa gli incarichi per trovare reliquie migliori."],"ARTIGIANATO");save();
   }
