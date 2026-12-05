@@ -498,7 +498,7 @@ function render(type){
   header(type,"Dungeon · Capitolo "+current,ch().region.toUpperCase());
   target.innerHTML=dungeonSystem?dungeonSystem.panelHTML(current):"<p class=empty-note>Il sistema dei dungeon non è disponibile.</p>";
  }else if(type==="chapters"){
-  header(type,"Viaggio nei sette regni","28 CAPITOLI · CAMPAGNA COMPLETA");
+  header(type,"Viaggio nei sette regni","32 CAPITOLI · CAMPAGNA COMPLETA");
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/32</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/32*100+'%"></i></div><p>Durata obiettivo: circa 148 ore tra trama, secondarie, commissioni e percorsi; i dungeon sono esclusi. Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
    const done=state.chaptersCompleted.includes(c.id),unlocked=c.id<=Number(state.unlockedChapter||1),currentHere=c.id===current;
    const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
