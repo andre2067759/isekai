@@ -528,7 +528,7 @@ function onQuestComplete(q){
   "companion-forge-31":["Leon posa la lama sull'incudine. «Non è la forma che la rende tua, ma il modo in cui scegli di usarla».","Tarek aggiunge il marchio della forgia: «La lega reggerà perché nessuno ha lavorato da solo»."],
   "companion-allies-32":["I compagni dispongono le proprie mappe intorno al cerchio. Le rotte non coincidono, ma nessuno chiede di cancellarle.","Asterion osserva il gruppo: «Questo è il giuramento che mancava: restare diversi e scegliere di collaborare»."]
  };
- core.showDialogue(scenes[q.id]||["La missione personale è completa. Il vostro legame è cambiato e questa scena resterà nel Diario delle Scelte."],q.companion||"COMPAGNI");
+ core.showDialogue(scenes[q.id]||["La missione personale è completa. Il vostro legame è cambiato e questa scena resterà nel Diario delle Scelte."],q.companion||"COMPAGNI",()=>core.playCinematic?.({title:q.name,subtitle:"LEGAME RAFFORZATO · SCENA PERSONALE",style:(q.chapter+2)%8}));
  save();
 }
 function onChapterStart(chapter){
