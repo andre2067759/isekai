@@ -533,6 +533,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel:close,renderPanel:render,acceptSide,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
 boot();
 })();
