@@ -147,8 +147,11 @@ function continueGame(){
   sfx("confirm"); setPlaying(); toast("Bentornato a Eldoria.");
 }
 function changeMap(name,save){
-  state.map=name; hero.x=name==="forest"?90:hero.x; hero.y=name==="forest"?465:hero.y;
+  const entering = state.map !== name;
+  state.map=name;
   if(name==="forest"){
+    if(entering){hero.x=90;hero.y=465;}
+    if(state.quest===4) state.quest=5;
     enemies=[
       {x:360,y:445,hp:42,max:42,alive:true,cool:0,phase:0},
       {x:690,y:500,hp:42,max:42,alive:true,cool:0,phase:1},
