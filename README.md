@@ -1,41 +1,36 @@
-# ISEKAI
+# ECLISSI — Rebirth of the Sword
 
-Mod fantasy-RPG per Minecraft Java 1.20.1 / Forge 47.4.28.
+**ECLISSI** è un RPG fantasy single-player in 2D pixel art, giocabile nel browser su PC e dispositivi mobili. Segui Andrea nel mondo di Eldoria, sviluppa il Marchio del Primo Spadaccino e affronta una campagna narrativa con scelte persistenti.
 
-## Stato dello sviluppo
+## Avvia il gioco
 
-Il branch `isekai-full-rework` ospita la ricostruzione progressiva dei sistemi di gioco. Il branch `main` resta la base stabile.
+Apri la cartella [web-client](web-client/) e segui le istruzioni nel suo [README](web-client/README.md).
 
-### Contenuti della base
+- Per una prova locale: servi la cartella `web-client` con un server statico locale e apri la pagina nel browser.
+- Per l'installazione come app: pubblica prima il sito tramite GitHub Pages (workflow manuale) e apri l'indirizzo HTTPS.
+- Su PC sono supportati i browser moderni; su Android è consigliato Chrome.
 
-- Materiali e minerali Aether, blocchi e strumenti.
-- Equipaggiamento Aether, Solare e Lunare.
-- Sentinella dell'Aether con modello, renderer e spawn naturale.
-- Ricette, loot table e advancement dedicati.
+## Contenuti attuali
 
-### Sistemi RPG implementati nel branch di sviluppo
+- **32 capitoli** principali e **32 decisioni narrative**, con tre alternative ciascuna.
+- **32 dungeon**, **26 profili regionali** e boss con archetipi e seconda fase.
+- Missioni principali, secondarie, commissioni, missioni di percorso e missioni personali dei compagni.
+- Esplorazione in tempo reale, combattimento con spada, magia, scatto e Fendente Invisibile.
+- Diario delle scelte, legami, inventario, abilità, equipaggiamento, atlante e salvataggi locali.
+- PWA installabile, con cache offline dei file principali dopo il primo caricamento online.
 
-- Progressione persistente dal livello 1 al 100.
-- Esperienza per l'uccisione della Sentinella dell'Aether.
-- Un punto statistica per ogni livello guadagnato.
-- Forza, Vitalità, Agilità, Intelligenza e Spirito.
-- Riserva di mana persistente, capacità aumentata da Intelligenza e rigenerazione migliorata da Spirito.
-- Primo incantesimo utilizzabile: Dardo di Aether, con costo mana, danno magico, portata e ricarica.
-- Identità del personaggio: scelta persistente di razza e classe, con tratti passivi applicati realmente al personaggio.
-- Tratti razziali: Umano (+1 fortuna), Elfo (+velocità), Nano (+2 armatura), Demone (+1 danno).
-- Tratti di classe: Guerriero (+1,5 danno e +4 salute), Mago (+velocità), Arciere (+velocità e velocità d'attacco).
-- Tre abilità attive vincolate alla classe: Fendente del Guerriero, Impulso Arcano del Mago e Raffica dell'Arciere, con mana, bersagli e ricarica.
-- Missione iniziale con obiettivo automatico, ricompensa in PE e valuta persistente.
-- Portafoglio con monete e prima abilità ad area, Esplosione di Aether.
-- Modificatori reali a danno, salute massima e velocità.
-- Comandi `/isekai status`, `/isekai mana`, `/isekai allocate <stat> <punti>`, `/isekai cast aether_bolt`, `/isekai profile`, `/isekai quest`, `/isekai wallet` e `/isekai skill`, più `/isekai skill use warrior_cleave`, `/isekai skill use arcane_pulse` e `/isekai skill use ranger_volley`.
-- Conservazione dei dati al login e alla rinascita del personaggio.
+I conteggi descrivono i contenuti registrati nei dati di gioco. La durata, il bilanciamento e tutti i percorsi narrativi richiedono ancora playtest completi.
 
-Le statistiche Intelligenza e Spirito sono già salvate e pronte per essere collegate ai futuri sistemi di mana, magia e coltivazione spirituale.
+## Struttura del repository
 
-## Ambiente di compilazione
+- `web-client/` — gioco, interfaccia, sistemi, PWA e guida all'avvio.
+- `docs/` — design della campagna, guida al capitolo iniziale, combattimento, progressione e storia ramificata.
+- `.github/workflows/eclissi-pages.yml` — pubblicazione manuale su GitHub Pages.
 
-- Java 17
-- Minecraft 1.20.1
-- Forge 47.4.28
-- Gradle 8.8
+## Pubblicazione
+
+Il workflow **Deploy ECLISSI web demo** è manuale e pubblica soltanto `web-client/`. Non parte automaticamente a ogni commit. Per usarlo, abilita GitHub Pages nelle impostazioni del repository con sorgente **GitHub Actions**, poi avvia il workflow dalla scheda Actions.
+
+## Stato
+
+Progetto in sviluppo. I controlli statici e la compilazione degli script non sostituiscono il collaudo nel browser su dispositivi reali. Non è ancora una release definitiva.

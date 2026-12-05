@@ -1,19 +1,27 @@
-# ECLISSI — Hybrid Combat Prototype
+# ECLISSI — Combattimento in tempo reale
 
-## Current prototype
-- 2D real-time training arena drawn with Canvas.
-- Desktop keyboard movement: A/D or left/right arrows.
-- Sword attack: Space or J. Effective at close range and when facing the target.
-- Arcane bolt: E or K. Costs 20 mana and restores mana gradually.
-- Quick dash: Shift or L.
-- Touch controls for movement, sword, magic and dash.
-- Training target has a simple stamina bar; sword and magic have different impact values.
+## Sistema attuale
 
-## Next implementation milestones
-1. Replace the training target with a basic enemy AI and telegraphed actions.
-2. Add collision, dodge timing, health and recovery loops.
-3. Connect combat rewards to the character progression and story save.
-4. Add sprite animation states and scene transitions.
-5. Add settings for touch layout, key remapping and accessibility.
+Il client usa Canvas 2D per l'esplorazione e il combattimento in tempo reale. Andrea può combinare attacchi ravvicinati, magia, schivate e tecniche speciali.
 
-This is a non-violent training prototype using an abstract practice dummy. It is not yet a complete combat system.
+| Azione | Tastiera | Touch |
+|---|---|---|
+| Muovi | WASD / frecce | D-pad |
+| Interagisci | E | PARLA |
+| Spada | Spazio / J | SPADA |
+| Magia | Q / K | MAGIA |
+| Scatto | Shift / L | SCATTO |
+| Fendente Invisibile | X, dopo lo sblocco | FENDENTE |
+
+## Nemici e boss
+
+- I nemici e i boss usano proiettili, attacchi e tempi di recupero.
+- I boss sono organizzati in archetipi di comportamento riutilizzati, con silhouette e palette differenti.
+- Sotto metà salute il boss può passare a una seconda fase, con ritmo e pressione maggiori.
+- Le entrate dei boss e alcune transizioni narrative usano brevi scene cinematiche.
+
+Gli archetipi non corrispondono a 32 intelligenze artificiali indipendenti. Il comportamento, i danni e la difficoltà richiedono un passaggio di bilanciamento e playtest.
+
+## Limiti da completare
+
+Sono ancora da collaudare in modo esteso: collisioni in tutte le aree, telemetria di danno e invulnerabilità, difficoltà dei boss, leggibilità dei segnali d'attacco, controlli touch su schermi diversi e accessibilità.
