@@ -194,7 +194,7 @@ function dominant(){
 function save(){core.saveState(false);}
 function extraQuests(chapter){
  const region=game.chapters[chapter-1];
- const bonusNames={21:"Le lettere di Mira|Il nastro di Sera|La voce di Leon|Le pagine disperse|Una storia da condividere",22:"Le reti di Liora|La bussola di Neris|Il porto silenzioso|Le boe del ritorno|Passi sulle onde",23:"Il seme di Nyra|La scaglia di Rukh|La radice nascosta|Il giardino perduto|Il ritmo della terra",24:"Il messaggio di Elena|La lama di Leon|Le sette promesse|La piazza delle lune|L'ultimo allenamento"};
+ const bonusNames={21:"Le lettere di Mira|Il nastro di Sera|La voce di Leon|Le pagine disperse|Una storia da condividere",22:"Le reti di Liora|La bussola di Neris|Il porto silenzioso|Le boe del ritorno|Passi sulle onde",23:"Il seme di Nyra|La scaglia di Rukh|La radice nascosta|Il giardino perduto|Il ritmo della terra",24:"Il messaggio di Elena|La lama di Leon|Le sette promesse|La piazza delle lune|L'ultimo allenamento",25:"Le maschere di Veyra|I vetri del teatro|La memoria di Mira|I vicoli specchiati|Una voce senza volto",26:"Lenti per Caelora|Polvere di stelle|Le carte di Ayla|La terrazza orbitale|Rotta delle stelle",27:"Bulloni per Tarek|Provviste del treno|Il diario di Neris|Le stazioni perdute|Scorta ai vagoni",28:"Inchiostro per Elena|I nomi smarriti|Il registro di Leon|I villaggi della piana|La promessa originaria"};
  const bonusDescriptions={
  21:["Raccogli due diari e riportali a Mira per il confronto delle testimonianze.","Sconfiggi due echi che custodiscono pagine del Codice.","Chiedi a Sera quale ricordo desidera raccontare per prima.","Esplora tre sale della Cittadella del Patto e trova le pagine mancanti.","Usa tre volte spada, magia o scatto per allenarti con gli alleati."],
  22:["Raccogli due reti riparabili lungo il molo.","Allontana due predoni del riflusso dalle boe.","Parla con Liora e Neris per confrontare le rotte.","Esplora tre boe sommerse e registra i segnali.","Esegui tre azioni di combattimento senza interrompere il movimento."],
@@ -228,7 +228,7 @@ function choose(optionId){
  if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
  state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
  state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
- const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/24";
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/28";
  const callback=pending.after;pending=null;save();
  core.showDialogue([o[2],"La decisione è stata annotata nel Diario delle Scelte. I suoi effetti potranno riemergere molti capitoli dopo."],"SCELTA DI ANDREA",()=>{
   game.closePanel();if(callback)callback();
@@ -242,7 +242,7 @@ function renderDecision(target){
 function renderChoices(target){
  const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/24";
  const rows=[];
- for(let n=1;n<=24;n++){
+ for(let n=1;n<=28;n++){
   const d=D[n-1],selected=state.storyChoices[key(n)];
   rows.push('<article class="choice-history '+(selected?"chosen":"pending")+'"><div class="choice-history-head"><span>CAP. '+String(n).padStart(2,"0")+' · BIVIO</span><b>'+(selected?"DECISA":"NON ANCORA DECISA")+'</b></div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'+(selected?'<div class="chosen-answer"><strong>'+esc(selected.title)+'</strong><small>'+esc(selected.body)+'</small></div>':'<small>La decisione apparirà durante il capitolo.</small>')+'</article>');
  }
@@ -470,8 +470,8 @@ function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il 
 function beforeChapterFinish(after){prompt(game.currentChapter,after);}
 function onResume(chapter,mainReady){if(!state.storyChoices[key(chapter)])prompt(chapter);else if(mainReady&&!pending)prompt(chapter,()=>{});}
 function ending(chapter){
- if(chapter.id!==24)return chapter.ending;
- const final=state.storyChoices["c24"];
+ if(chapter.id!==28)return chapter.ending;
+ const final=state.storyChoices["c28"];
  if(final?.optionId==="share")return "L'Eredità Condivisa. I sigilli vengono affidati ai sette regni e nessuno possiede più il potere assoluto. Gli alleati restano custodi di un patto che dovrà essere rinnovato da ogni generazione.";
  if(final?.optionId==="bear")return "Il Custode delle Due Lune. Andrea porta il marchio oltre il trono e veglia sull'equilibrio. Eldoria è protetta, ma il suo futuro dipenderà da chi saprà mantenere viva la memoria.";
  if(final?.optionId==="release")return "Un'Alba Senza Sigilli. La magia che teneva uniti i regni si dissolve. Le persone dovranno ricostruire il proprio equilibrio, senza attendere un eroe eterno.";
