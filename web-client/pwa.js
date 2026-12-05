@@ -62,9 +62,10 @@
 
   function saveBeforeLeaving() {
     const core = window.EclissiCore;
-    if (core?.mode === "game" && core.state?.settings?.autosave !== false) {
-      core.saveState(false);
-    }
+    if (!core || (core.mode !== "game" && core.mode !== "ending") || core.state?.settings?.autosave === false) return;
+    // Flush campaign counters, enemy positions and dungeon progress before the browser suspends the page.
+    if (typeof window.EclissiCampaign?.saveState === "function") window.EclissiCampaign.saveState();
+    else core.saveState(false);
   }
   window.addEventListener("pagehide", saveBeforeLeaving);
   document.addEventListener("visibilitychange", () => {
