@@ -233,3 +233,44 @@ footer b{color:var(--gold)}
 .outer-realms p{font-size:9px;line-height:1.6;color:#b8adca}
 .outer-realms small{font-size:8px;color:#b6bfd1}
 @media(max-width:700px){.atlas-grid{grid-template-columns:1fr}.realm-card p{min-height:0}}
+
+
+/* Branching narrative, irreversible decisions and fast side jobs */
+.decision-intro{padding:16px;margin-bottom:12px;background:linear-gradient(145deg,#302d46,#202a3d);border:1px solid #a48bc8;box-shadow:3px 3px #0e121c}
+.decision-kicker{font-size:8px;letter-spacing:1.6px;color:#d9bd8f}
+.decision-intro h3{margin:8px 0;color:#f4e8d1;font-size:16px}
+.decision-intro p{margin:0 0 10px;color:#d0c9d9;font-size:10px;line-height:1.7}
+.decision-intro small{color:#b4a4c7;font-size:8px;line-height:1.6}
+.decision-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.decision-option{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:13px;text-align:left;background:linear-gradient(160deg,#2c354d,#1c2638);border:1px solid #71819a;box-shadow:3px 3px #0c111b;color:#eee8dd;font-family:"Courier New",monospace;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.decision-option:hover,.decision-option:focus-visible{transform:translateY(-2px);border-color:#e8c98c;background:linear-gradient(160deg,#3b3a56,#252f45);outline:none}
+.decision-number{font-size:7px;letter-spacing:1.4px;color:#dfc18d}
+.decision-option b{font-size:12px;color:#fff0d3;line-height:1.4}
+.decision-option p{margin:0;color:#c3cada;font-size:9px;line-height:1.65}
+.decision-option small{margin-top:auto;color:#b39dce;font-size:7px;letter-spacing:.5px;line-height:1.5}
+.choice-history-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice-history{padding:11px;background:#202a3d;border:1px solid #4d5b73;min-width:0}
+.choice-history.pending{opacity:.78;border-style:dashed}
+.choice-history.chosen{border-color:#8f79b1;background:#29263d}
+.choice-history-head{display:flex;justify-content:space-between;gap:8px;color:#c5b18c;font-size:7px;letter-spacing:1px}
+.choice-history-head b{color:#a7d6ac}
+.choice-history.pending .choice-history-head b{color:#bbaed0}
+.choice-history h3{margin:7px 0 5px;color:#eee4d0;font-size:10px}
+.choice-history p{margin:0 0 8px;color:#aeb9ca;font-size:8px;line-height:1.55}
+.choice-history>small{font-size:7px;color:#a4aabe}
+.chosen-answer{padding:8px;background:#171e2b;border-left:2px solid #a68cc9}
+.chosen-answer strong{display:block;color:#ecd5a5;font-size:8px}
+.chosen-answer small{display:block;margin-top:5px;color:#c1cada;font-size:8px;line-height:1.5}
+.story-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.story-status-grid .info-card p{margin:4px 0;padding:4px 0;border-bottom:1px solid #3c465d}
+.story-status-grid .info-card p b{font-size:8px;color:#e3c88f}
+.route-quest{border-color:#9c80c7;background:linear-gradient(125deg,#2d2941,#202a3d)}
+.route-quest .mission-kind{color:#d3b6ef}
+#choiceBadge{background:#5b496e}
+@media(max-width:700px){
+ .decision-options{grid-template-columns:1fr}
+ .decision-option{padding:11px}
+ .decision-option b{font-size:11px}
+ .choice-history-list{grid-template-columns:1fr}
+ .story-status-grid{grid-template-columns:1fr}
+}
