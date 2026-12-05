@@ -174,7 +174,7 @@ function quests(c){
 }
 function save(){
  state.settings=state.settings||defaults;
- if(current>1){
+ if(current>1||state.chaptersCompleted.includes(1)){
   state.campaignMainKills=mainKills;state.campaignMainReady=mainReady;state.campaignBossSpawned=bossSpawned;
   state.campaignNodes=nodes.map(n=>Object.assign({},n));state.campaignDevices=mainDevices.map(n=>Object.assign({},n));state.campaignNormalCleared=normalCleared;state.campaignWaveNo=waveNo;
   state.campaignVisited=[...visited];state.campaignGuideTalked=guideTalked;
@@ -222,7 +222,7 @@ function acceptSide(id){
 function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
 function onContinueGame(){
  current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
- if(current>1&&!state.chaptersCompleted.includes(current)){
+ if((current>1&&!state.chaptersCompleted.includes(current))||(current===1&&state.chaptersCompleted.includes(1))){
   mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
   normalCleared=!!state.campaignNormalCleared;waveNo=Number(state.campaignWaveNo)||1;waveSize=Math.ceil(ch().count/3);
   nodes=Array.isArray(state.campaignNodes)?state.campaignNodes.map(n=>Object.assign({},n)):[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
@@ -251,7 +251,8 @@ function spawnBoss(){
  core.showDialogue([ch().bossIntro,"Osserva i suoi movimenti, alterna spada e magia e attendi il momento giusto per colpire."],"NARRATORE");
 }
 function startChapter(id){
- const n=Number(id);if(!Number.isInteger(n)||n<2||n>20||n>Number(state.unlockedChapter||1))return;
+ const n=Number(id);
+ if(!Number.isInteger(n)||n<1||n>20||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
  current=n;state.campaignChapter=n;state.map="forest";state.quest=7;
  mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
@@ -298,7 +299,7 @@ function finishChapter(){
  });
 }
 function onEnemyDefeated(enemy){
- if(current<=1)return;
+ if(current<=1&&!state.chaptersCompleted.includes(1))return;
  if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
  else{
   mainKills++;progress("hunt",1);
@@ -316,7 +317,7 @@ function onEnemyDefeated(enemy){
  save();
 }
 function drawWorldOverlay(cameraX,cameraY){
- if(current<=1||state.map!=="forest")return;
+ if((current<=1&&!state.chaptersCompleted.includes(1))||state.map!=="forest")return;
  const ctx=$("gameCanvas").getContext("2d");
  ctx.fillStyle=colors[current-1]||"rgba(100,100,140,.12)";ctx.fillRect(cameraX,cameraY,960,540);
  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
@@ -356,7 +357,7 @@ function drawWorldOverlay(cameraX,cameraY){
  if(state.settings.particles){for(let i=0;i<8;i++){const x=cameraX+((i*137+Math.floor(performance.now()/90))%900),y=cameraY+65+((i*71)%410);rect(x,y,2,2,"#e8d8a8aa");}}
 }
 function handleInteract(){
- if(current<=1)return false;
+ if(current<=1&&!state.chaptersCompleted.includes(1))return false;
  const h=core.hero,dist=(x,y)=>Math.hypot(h.x-x,h.y-y);
  const node=nodes.filter(n=>n.active).sort((a,b)=>dist(a.x,a.y)-dist(b.x,b.y))[0];
  if(node&&dist(node.x,node.y)<65){
@@ -401,7 +402,7 @@ function handleInteract(){
 function onAction(action){if(current>1&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
 function tick(dt){
  state.playSeconds=(state.playSeconds||0)+dt;
- if(current>1){
+ if(current>1||state.chaptersCompleted.includes(1)){
   const h=core.hero,points=[[145,520],[640,245],[1000,610]];
   points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
  }
@@ -418,7 +419,7 @@ function render(type){
   const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
   const list='<h3 class="subheading">INCARICHI SECONDARI · 6 PER CAPITOLO</h3><div class="side-list">'+all.map(q=>{
    const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id);
-   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1?'<span class="status-active">DAL CAPITOLO II</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
+   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1&&!state.chaptersCompleted.includes(1)?'<span class="status-active">DOPO IL PROLOGO</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
   }).join("")+'</div>';
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
   target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, ondate, dispositivi, custode, incarichi ed esplorazione. Stima di progetto, da verificare con test di gioco.</p>';
@@ -427,7 +428,7 @@ function render(type){
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: 100+ ore con trama, missioni secondarie ed esplorazione.</p></div><div class="chapter-grid">'+chapters.map(c=>{
    const done=state.chaptersCompleted.includes(c.id),unlocked=c.id<=Number(state.unlockedChapter||1),currentHere=c.id===current;
    const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
-   return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id>1?'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>':'<span class="chapter-status">'+button+'</span>')+'</article>';
+   return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id===1?(done?'<button class="pixel-btn tiny" data-start-chapter="1">RIGIOCA · INCARICHI</button>':'<span class="chapter-status">'+button+'</span>'):'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>')+'</article>';
   }).join("")+'</div>';
  }else if(type==="map"){
   const realms=[
