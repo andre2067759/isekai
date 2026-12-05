@@ -276,9 +276,9 @@ function renderDecision(target){
  target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · "+((o[6]??1)>0?"legame con ":"tensione con ")+esc(o[4]):"")+'</small></button>').join("")+'</div>';
 }
 function renderChoices(target){
- const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/24";
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/32";
  const rows=[];
- for(let n=1;n<=28;n++){
+ for(let n=1;n<=32;n++){
   const d=D[n-1],selected=state.storyChoices[key(n)];
   rows.push('<article class="choice-history '+(selected?"chosen":"pending")+'"><div class="choice-history-head"><span>CAP. '+String(n).padStart(2,"0")+' · BIVIO</span><b>'+(selected?"DECISA":"NON ANCORA DECISA")+'</b></div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'+(selected?'<div class="chosen-answer"><strong>'+esc(selected.title)+'</strong><small>'+esc(selected.body)+'</small></div>':'<small>La decisione apparirà durante il capitolo.</small>')+'</article>');
  }
@@ -313,7 +313,12 @@ function echo(chapter){
  if(chapter===25)lines.push("Mira e Samir conoscono versioni diverse della stessa giornata a Veyra.");
  if(chapter===26)lines.push("Ayla ed Eris leggono il cielo in modo diverso: le tue scelte definiranno le rotte.");
  if(chapter===27)lines.push("Tarek e Neris vogliono che la ferrovia resti una via sicura e accessibile.");
- if(chapter===28)lines.push("Leon ed Elena ti accompagnano alla fonte del primo giuramento: questa è la conclusione della campagna.");
+ if(chapter===28)lines.push("Leon ed Elena aprono il registro ai sette regni: il patto dei nomi è solo l'inizio della ricostruzione.");
+
+ if(chapter===29){const t=Number(state.relationships.Neris||0);lines.push(t>=2?"Neris ti consegna il diario di bordo senza esitazione: la fiducia costruita in mare torna utile.":t<=-1?"Neris controlla ogni rotta due volte prima di coinvolgerti. La scelta fatta a Pelagia non è stata dimenticata.":"Neris ti propone una prova comune prima di affidarti la bussola.");}
+ if(chapter===30){const t=Number(state.relationships.Sera||0);lines.push(t>=2?"Sera riconosce in te una presenza sicura e condivide la melodia che custodiva da anni.":t<=-1?"Sera preferisce raccontare il sogno a Mira. Dovrai rispettare il suo tempo.":"Sera ti chiede di ascoltare la melodia prima di provare a cambiarla.");}
+ if(chapter===31){const t=Number(state.relationships.Leon||0)+Number(state.relationships.Tarek||0);lines.push(t>=3?"Leon e Tarek hanno preparato insieme una lega speciale per la tua lama.":t<=-1?"I due maestri non sono d'accordo su come affidarti la forgia.":"Leon e Tarek ti chiedono di dimostrare equilibrio prima di scegliere la lega.");}
+ if(chapter===32){const trusted=Object.values(state.relationships||{}).filter(v=>Number(v)>=2).length;lines.push(trusted>=3?"Più compagni hanno scelto di essere al tuo fianco senza esitazioni.":"I compagni arrivano con idee diverse: la prova finale dovrà lasciare spazio a tutte.");}
  return lines;
 }
 function chapterVariant(chapter){
@@ -496,7 +501,11 @@ function chapterVariant(chapter){
  if(chapter===25){v.intro="A Veyra le maschere conservano le versioni che ogni quartiere racconta di sé. Mira e Samir cercano una cronaca che non cancelli le differenze.";v.mission="Confronta le testimonianze e raggiungi il Teatro degli Specchi.";}
  if(chapter===26){v.intro="Le stelle di Caelora si muovono in risposta alle decisioni dei regni. Ayla ed Eris cercano una mappa che lasci aperte più rotte.";v.mission="Riallinea gli osservatori e raggiungi il Cartografo del Firmamento.";}
  if(chapter===27){v.intro="La ferrovia di Meridia può riunire villaggi isolati, ma il convoglio è stato deviato verso una stazione scomparsa.";v.mission="Ripara i binari, libera le stazioni e ferma la Locomotiva del Vuoto.";}
- if(chapter===28){v.intro="Nella Piana delle Origini, il registro più antico conserva il primo giuramento. Il Notaio Eterno vuole decidere i nomi al posto delle persone.";v.mission="Restituisci a ogni abitante il diritto di scegliere il proprio nome e affronta il Notaio Eterno.";}
+ if(chapter===28){v.intro="Il registro è stato aperto, ma i sette regni devono decidere come custodire i nomi senza imporre un'unica regola.";v.mission="Riunisci i delegati, raccogli le richieste dei villaggi e prepara il consiglio dei nomi.";}
+ if(chapter===29){v.intro="A Thalassar il faro capovolto inverte le correnti. Neris e Liora hanno bisogno di una rotta che protegga anche i villaggi lontani.";v.mission="Raggiungi il Faro delle Maree Inverse e scegli come condividere le rotte.";}
+ if(chapter===30){v.intro="A Vespera i sogni si sovrappongono. Sera riconosce una melodia che appartiene al suo passato, ma non vuole che venga usata per decidere i ricordi altrui.";v.mission="Ricostruisci la melodia originale e libera la Cattedrale dei Sogni.";}
+ if(chapter===31){v.intro="Ad Asterforge il metallo delle stelle reagisce alle tecniche di Andrea. Leon e Tarek devono forgiare una lama che non imponga una sola forma.";v.mission="Raccogli la lega celeste e affronta il Fabbro delle Stelle Cadute.";}
+ if(chapter===32){v.intro="Oltre le due lune, il Cuore Senza Confini conserva i futuri mai scelti. I compagni si riuniscono per affrontare insieme la prova del Primo.";v.mission="Completa le prove dei compagni e scegli il futuro di Eldoria.";}
 
 
  if(chapter===21&&!v.intro){v.intro="La Cittadella del Patto ospita i compagni tornati dai sette regni. Mira e Sera hanno trovato pagine del Codice che riportano ricordi incompleti: per ricostruirli dovrai ascoltare chi li ha vissuti.";v.mission="Riunisci le testimonianze dei compagni e affronta il Custode delle Cronache.";}
@@ -510,8 +519,8 @@ function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il 
 function beforeChapterFinish(after){prompt(game.currentChapter,after);}
 function onResume(chapter,mainReady){if(!state.storyChoices[key(chapter)])prompt(chapter);else if(mainReady&&!pending)prompt(chapter,()=>{});}
 function ending(chapter){
- if(chapter.id!==28)return chapter.ending;
- const final=state.storyChoices["c28"];
+ if(chapter.id!==32)return chapter.ending;
+ const final=state.storyChoices["c32"];
  if(final?.optionId==="share")return "L'Eredità Condivisa. I sigilli vengono affidati ai sette regni e nessuno possiede più il potere assoluto. Gli alleati restano custodi di un patto che dovrà essere rinnovato da ogni generazione.";
  if(final?.optionId==="bear")return "Il Custode delle Due Lune. Andrea porta il marchio oltre il trono e veglia sull'equilibrio. Eldoria è protetta, ma il suo futuro dipenderà da chi saprà mantenere viva la memoria.";
  if(final?.optionId==="release")return "Un'Alba Senza Sigilli. La magia che teneva uniti i regni si dissolve. Le persone dovranno ricostruire il proprio equilibrio, senza attendere un eroe eterno.";
