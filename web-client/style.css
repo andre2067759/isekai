@@ -185,3 +185,9 @@ footer b{color:var(--gold)}
  .setting-row select{max-width:125px;font-size:8px}
 }
 @media(max-width:420px){.chapter-grid{grid-template-columns:1fr 1fr}.side-list{grid-template-columns:1fr}.setting-row input[type=range]{width:80px}}
+
+/* Accessibility preferences and hit feedback */
+.game-app{zoom:var(--ui-scale,1)}
+.campaign-panel{transform:none}
+#gameCanvas.impact-shake{animation:eclissi-shake .22s steps(2,end)}
+@keyframes eclissi-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,2px)}}
