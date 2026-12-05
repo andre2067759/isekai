@@ -245,12 +245,15 @@ function echo(chapter){
 }
 function chapterVariant(chapter){
  const v={};
- if(chapter===2&&state.storyFlags.includes("mark-kept-secret")){
-  v.intro="Sera nota che Andrea evita di mostrare la mano. Non insiste, ma la sua fiducia dipenderà da ciò che sceglierai di raccontare.";
+ if(chapter===2){
+  if(state.storyFlags.includes("mark-kept-secret"))v.intro="Sera nota che Andrea evita di mostrare la mano. Non insiste, ma la sua fiducia dipenderà da ciò che sceglierai di raccontare.";
+  else if(state.storyFlags.includes("leon-knows-mark"))v.intro="Leon ha preparato un piccolo fermaglio di ferro per nascondere il marchio quando attraversi il villaggio. Sera vuole sapere perché il fabbro è così preoccupato.";
+  else if(state.storyFlags.includes("elena-guides-mark"))v.intro="Elena ti ha insegnato a riconoscere il richiamo del marchio. Sera nota che riesci a distinguere la nebbia dai ricordi che porta con sé.";
  }
- if(chapter===3&&state.storyFlags.includes("mist-shattered")){
-  v.intro="La nebbia si è ritirata, ma le memorie del ponte sono andate perdute. Mira vuole ricostruire ciò che è stato cancellato.";
-  v.mission="Ricostruisci le memorie del ponte e recupera la pagina del Codice.";
+ if(chapter===3){
+  if(state.storyFlags.includes("mist-shattered")){v.intro="La nebbia si è ritirata, ma le memorie del ponte sono andate perdute. Mira vuole ricostruire ciò che è stato cancellato.";v.mission="Ricostruisci le memorie del ponte e recupera la pagina del Codice.";}
+  else if(state.storyFlags.includes("mist-cleansed")){v.intro="Il cristallo purificato ha lasciato una traccia luminosa sulle rovine. Le memorie dei viandanti indicano una stanza che non compare nelle mappe.";v.mission="Segui le memorie salvate dal cristallo e apri la stanza dimenticata di Aster.";}
+  else if(state.storyFlags.includes("mist-contained")){v.intro="Il cristallo è stato isolato, ma continua a vibrare quando Mira pronuncia il nome del Primo. La studiosa teme che il contenimento non duri.";v.mission="Stabilizza il cristallo contenuto e recupera la pagina del Codice prima che si riattivi.";}
  }
  if(chapter===5){
   if(state.storyFlags.includes("spring-spared")){v.intro="La sorgente è stata risparmiata. Liora ha trovato una pista alternativa, ma le chiuse stanno cedendo.";v.mission="Trova una fonte alternativa e rinnova il patto delle acque senza prosciugare il villaggio.";}
@@ -281,7 +284,9 @@ function chapterVariant(chapter){
   else if(state.storyFlags.includes("sahr-lens-returned")){v.intro="La lente è tornata alle rovine. Le dune hanno mostrato un passaggio che prima era invisibile.";v.mission="Attraversa il passaggio antico e raggiungi la città senza sottrarre le sue reliquie.";}
  }
  if(chapter===10){
-  if(state.storyFlags.includes("orthea-open-archive")){v.intro="L'Archivio delle Voci è aperto. Le pagine proibite sono state copiate e la biblioteca non potrà più tornare al silenzio.";v.mission="Proteggi l'Archivio delle Voci e ricostruisci il Codice davanti ai testimoni.";}
+  if(state.storyFlags.includes("aster-page-public")){v.intro="La pagina di Aster è stata resa pubblica. Gli studiosi indipendenti hanno aperto una sala di lettura e vogliono confrontare le versioni del Codice.";v.mission="Riunisci le testimonianze pubbliche e impedisci che una versione venga cancellata.";}
+  else if(state.storyFlags.includes("aster-page-sealed")){v.intro="La pagina di Aster è custodita in un archivio sigillato. Mira ha ricevuto un indizio su chi ha ordinato la cancellazione.";v.mission="Apri l'archivio sigillato e verifica l'ordine che ha riscritto il Codice.";}
+  else if(state.storyFlags.includes("orthea-open-archive")){v.intro="L'Archivio delle Voci è aperto. Le pagine proibite sono state copiate e la biblioteca non potrà più tornare al silenzio.";v.mission="Proteggi l'Archivio delle Voci e ricostruisci il Codice davanti ai testimoni.";}
   else if(state.storyFlags.includes("orthea-hidden-archive")){v.intro="Mira ti conduce nel corridoio riservato. L'archivio nascosto conserva una versione del Codice che nessun sovrano ha letto.";v.mission="Entra nel corridoio riservato e recupera il volume segreto di Asterion.";}
  }
  if(chapter===11){
@@ -325,13 +330,20 @@ function chapterVariant(chapter){
   else if(state.storyFlags.includes("capital-center-defended")){v.intro="Il centro della capitale è ancora attivo. I quartieri esterni chiedono aiuto e il tempo per rispondere si sta esaurendo.";v.mission="Rafforza il cuore della capitale e manda soccorsi ai quartieri esterni.";}
  }
  if(chapter===19){
-  if(state.storyFlags.includes("void-memories-kept")){v.intro="Hai conservato i ricordi, anche quelli difficili. Il Vuoto li usa come specchi, ma ora conosci la loro origine.";v.mission="Ricomponi i ricordi custoditi e raggiungi il nucleo del Vuoto.";}
+  if(state.storyFlags.includes("asterion-memory-heard")){v.intro="La testimonianza completa di Asterion è rimasta con Andrea. Il Vuoto riproduce il nome che fu cancellato per salvare una persona.";v.mission="Confronta il ricordo di Asterion con le memorie intrappolate nel Vuoto.";}
+  else if(state.storyFlags.includes("asterion-questioned")){v.intro="Andrea ha chiesto prove ad Asterion. Il Vuoto ora mostra una prova concreta che potrebbe smentire il Primo.";v.mission="Recupera la prova astrale e verifica la versione del Primo.";}
+  else if(state.storyFlags.includes("asterion-forgiven")){v.intro="Andrea ha riconosciuto l'errore di Asterion. Il Vuoto mette alla prova quella scelta con il ricordo di chi fu dimenticato.";v.mission="Raggiungi il ricordo dimenticato e spezza il ciclo del giuramento.";}
+  else if(state.storyFlags.includes("void-memories-kept")){v.intro="Hai conservato i ricordi, anche quelli difficili. Il Vuoto li usa come specchi, ma ora conosci la loro origine.";v.mission="Ricomponi i ricordi custoditi e raggiungi il nucleo del Vuoto.";}
   else if(state.storyFlags.includes("void-memories-released")){v.intro="Una parte dei ricordi è stata affidata al sigillo. La soglia è più stabile, ma alcuni volti sono diventati difficili da riconoscere.";v.mission="Ritrova i frammenti affidati al sigillo e raggiungi la soglia astrale.";}
   else if(state.storyFlags.includes("void-memory-shared")){v.intro="Gli alleati hanno condiviso il ricordo. Il Vuoto non può più isolare Andrea senza affrontare tutte le voci insieme.";v.mission="Coordina i ricordi degli alleati e apri il passaggio verso il nucleo.";}
  }
  if(chapter===20){
   const friends=Object.values(state.relationships).filter(v=>v>0).length;
-  v.intro=friends>=5?"Gli alleati che ti hanno seguito sono arrivati al Trono delle Due Lune. Non tutti sono d'accordo, ma nessuno è rimasto indifferente alle tue scelte.":"Il Trono delle Due Lune è isolato. Alcuni alleati sono lontani e la decisione finale ricadrà soprattutto su Andrea.";
+  const trust=Object.entries(state.relationships).filter(([name,value])=>value>=2).map(([name])=>name);
+  if(state.storyFlags.includes("oath-rewritten")){v.intro="Il giuramento riscritto dai sette regni è arrivato fino al Trono. L'Eclissi tenta di spezzare proprio il patto che hai costruito.";v.mission="Difendi il nuovo giuramento e affronta l'Eclissi con gli alleati dei sette regni.";}
+  else if(state.storyFlags.includes("oath-restored")){v.intro="Il giuramento originario di Asterion è stato ripristinato. Il trono riconosce il marchio, ma chiede ad Andrea se il passato debba ancora governare il futuro.";v.mission="Proteggi il giuramento originale e decidi chi dovrà custodirlo.";}
+  else if(state.storyFlags.includes("oath-open")){v.intro="Il giuramento è rimasto aperto alle generazioni future. L'Eclissi offre una soluzione definitiva, ma al prezzo della libertà di scelta.";v.mission="Respingi il patto dell'Eclissi e lascia ai regni il diritto di scegliere.";}
+  else v.intro=friends>=5?"Gli alleati che ti hanno seguito sono arrivati al Trono delle Due Lune. "+trust.slice(0,4).join(", ")+" sono pronti a sostenerti, anche se non tutti la pensano allo stesso modo.":"Il Trono delle Due Lune è isolato. Alcuni alleati sono lontani e la decisione finale ricadrà soprattutto su Andrea.";
  }
  return v;
 }
