@@ -36,20 +36,29 @@ Il capitolo XXXII contiene la decisione conclusiva. I salvataggi che avevano gi�
 - Combattimento in tempo reale con spada, magia, scatto e Fendente Invisibile.
 - Mission board, commissioni, missioni di percorso, Diario delle Scelte, inventario, XP, abilità, compagni, atlante e pannello capitoli.
 - Tratti narrativi, legami con i personaggi e flag persistenti.
-- Raccolta di materiali, creazione di equipaggiamento e salvataggi locali.
+- Raccolta di materiali, creazione di equipaggiamento, alchimia e pozioni utilizzabili anche in combattimento.
+- Recupero dopo sconfitta con checkpoint, penalità lieve e riposo nei luoghi sicuri.
 - Controlli touch e tastiera; impostazioni per difficoltà, volume, scala UI ed effetti.
 - PWA installabile da browser desktop e Android, con icona dedicata, avvio standalone e cache offline dei file principali.
 
 ## Avvio e installazione come app
 
-Per una prova locale, apri `web-client/index.html` in un browser moderno. In questa modalità il gioco funziona come pagina web, ma **l'installazione PWA e la modalità offline richiedono un sito servito via HTTPS** (per esempio GitHub Pages).
+Per una prova locale su Windows, fai doppio clic su `Avvia-ECLISSI.bat`: avvia un piccolo server locale e apre il gioco in Chrome/Edge. Per fermarlo, usa `Chiudi-ECLISSI.bat`. Il server locale usa `localhost`, considerato contesto sicuro dai browser moderni, quindi consente di installare la PWA anche senza pubblicare il sito. Mantieni attivo il server mentre usi l'app locale. Per Android e per condividere l'app tramite Internet, pubblica il sito su GitHub Pages: la PWA pubblica richiede HTTPS.
 
-### Installazione su PC (Windows, macOS o Linux)
+### Installazione su PC Windows
 
-1. Pubblica il sito su GitHub Pages usando il workflow manuale `Deploy ECLISSI web demo` nelle Actions del repository.
+**Metodo locale, senza pubblicare il gioco**
+1. Scarica il repository come ZIP da GitHub ed estrailo.
+2. Apri la cartella `web-client`.
+3. Fai doppio clic su `Avvia-ECLISSI.bat`. Se Windows chiede conferma per PowerShell, autorizza l'avvio dello script incluso nel pacchetto.
+4. In Chrome o Edge premi **INSTALLA APP** nel gioco, oppure apri il menu del browser e scegli **Installa ECLISSI**.
+5. L'icona installata apre `http://localhost:8765`: il server locale deve essere attivo. Per avviarlo nuovamente usa `Avvia-ECLISSI.bat`; per fermarlo usa `Chiudi-ECLISSI.bat`.
+
+**Metodo online, tramite GitHub Pages**
+1. Pubblica il sito con il workflow manuale `Deploy ECLISSI web demo` nelle Actions del repository.
 2. Apri l'indirizzo HTTPS pubblicato con Chrome o Edge.
-3. Premi **INSTALLA APP** nel gioco, oppure usa l'icona Installa nella barra degli indirizzi / il menu del browser e scegli **Installa ECLISSI**.
-4. Avvia ECLISSI dal collegamento creato nel menu Start, nel Dock o nell'elenco delle app.
+3. Premi **INSTALLA APP** nel gioco o scegli **Installa ECLISSI** dal browser.
+4. Avvia ECLISSI dal menu Start o dall'elenco delle app.
 
 ### Installazione su Android
 
@@ -57,7 +66,7 @@ Per una prova locale, apri `web-client/index.html` in un browser moderno. In que
 2. Tocca **INSTALLA APP** nel gioco. Se Chrome non mostra ancora il comando automatico, apri il menu ⋮ e scegli **Installa app** oppure **Aggiungi a schermata Home**.
 3. Conferma: comparirà l'icona ECLISSI tra le app o nella schermata Home.
 
-La prima apertura richiede Internet. Dopo che la pagina è stata caricata una volta, il service worker mette in cache i file del gioco e permette di riaprire l'app offline. I salvataggi restano nel browser di quel dispositivo: per trasferirli su un altro dispositivo servirà una futura funzione di esportazione/importazione, perché la sincronizzazione cloud non è attualmente implementata. La PWA non è un APK e non viene installata dal file `index.html` aperto direttamente.
+La prima apertura della versione online richiede Internet; dopo la cache iniziale, i file principali funzionano offline. La versione Windows locale non necessita di Internet ma richiede che il server locale resti attivo. I salvataggi restano nel browser di quel dispositivo: usa **Esporta salvataggio** nelle Impostazioni per conservarne una copia JSON o trasferirla manualmente; la sincronizzazione cloud non è attualmente implementata. La PWA non è un APK e non viene installata dal file `index.html` aperto direttamente.
 
 Per GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions. Il workflow resta manuale: il deployment non è stato eseguito.
 
@@ -71,6 +80,7 @@ Per GitHub Pages occorre abilitare Pages nelle impostazioni del repository con s
 | Magia | Q / K | MAGIA |
 | Scatto | Shift / L | SCATTO |
 | Fendente Invisibile | X | FENDENTE |
+| Oggetto rapido | R | OGGETTO |
 
 ## Documentazione
 

@@ -363,6 +363,7 @@ function finishChapter(){
  });
 }
 function onEnemyDefeated(enemy){
+ if(window.EclissiItems)window.EclissiItems.onEnemyDefeated(enemy);
  if(dungeonSystem&&dungeonSystem.active&&dungeonSystem.onEnemyDefeated(enemy))return;
  if(worldMaps&&worldMaps.active&&worldMaps.onEnemyDefeated(enemy))return;
  if(current<=1&&!state.chaptersCompleted.includes(1))return;
@@ -559,6 +560,7 @@ function render(type){
   header(type,"Impostazioni","ACCESSIBILITÀ E PREFERENZE");
   target.innerHTML='<div class="settings-grid"><label class="setting-row"><span><b>Difficoltà</b><small>Regola il danno ricevuto.</small></span><select id="settingDifficulty"><option value="story" '+(state.settings.difficulty==="story"?"selected":"") +'>Storia · rilassata</option><option value="normal" '+(state.settings.difficulty!=="story"&&state.settings.difficulty!=="hard"?"selected":"") +'>Normale</option><option value="hard" '+(state.settings.difficulty==="hard"?"selected":"") +'>Difficile</option></select></label><label class="setting-row"><span><b>Volume generale</b><small>Musica ed effetti sonori.</small></span><input id="settingVolume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"><strong id="volumeValue">'+Math.round(state.settings.volume*100)+'%</strong></label><label class="setting-row"><span><b>Dimensione interfaccia</b><small>Ingrandisce pannelli e testi.</small></span><input id="settingScale" type="range" min=".9" max="1.2" step=".05" value="'+state.settings.uiScale+'"><strong>'+Math.round(state.settings.uiScale*100)+'%</strong></label><label class="setting-row"><span><b>Effetti ambientali</b><small>Scintille e dettagli luminosi.</small></span><input id="settingParticles" type="checkbox" '+(state.settings.particles?"checked":"")+'></label><label class="setting-row"><span><b>Scosse schermo</b><small>Feedback visivo durante gli impatti.</small></span><input id="settingShake" type="checkbox" '+(state.settings.screenShake?"checked":"")+'></label><label class="setting-row"><span><b>Salvataggio automatico</b><small>Salva ogni 30 secondi.</small></span><input id="settingAutosave" type="checkbox" '+(state.settings.autosave?"checked":"")+'></label><label class="setting-row"><span><b>Audio</b><small>Musica chiptune ed effetti.</small></span><button id="settingSound" class="pixel-btn tiny">'+(state.sound===false?"ATTIVA AUDIO":"AUDIO ATTIVO")+'</button></label></div><div class="settings-actions"><button id="settingsSave" class="pixel-btn primary">APPLICA IMPOSTAZIONI</button><button id="settingsReset" class="pixel-btn">RIPRISTINA DEFAULT</button><button id="exportSave" class="pixel-btn">ESPORTA SALVATAGGIO</button><button id="importSave" class="pixel-btn">IMPORTA SALVATAGGIO</button><input id="importSaveFile" type="file" accept="application/json,.json" hidden></div><p class="hours-note">I salvataggi restano nel browser. Esporta una copia JSON per conservarla o trasferirla su un altro dispositivo.</p>';
  }
+ if(type==="inventory"&&window.EclissiItems)window.EclissiItems.decorateInventory(target);
  refreshBadge();
 }
 function refreshBadge(){const b=$("missionBadge");if(b)b.textContent=String(state.activeSideQuests.length||0);}
@@ -572,6 +574,7 @@ function resetSettings(){state.settings=Object.assign({},defaults);core.setVolum
 function clickPanel(e){
  if(worldMaps&&worldMaps.handleClick(e))return;
  if(dungeonSystem&&dungeonSystem.clickPanel(e))return;
+ if(window.EclissiItems&&window.EclissiItems.handleClick(e))return;
  if(narrative&&narrative.handleClick(e))return;
  const equip=e.target.closest("[data-equip-item]");if(equip){equipItem(equip.dataset.equipItem);return;}
  const accept=e.target.closest("[data-accept-side]");if(accept){acceptSide(accept.dataset.acceptSide);return;}
