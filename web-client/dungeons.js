@@ -79,11 +79,11 @@ function pointFor(i){
 }
 function makeEnemy(index){
  const d=cfg(run.chapter),p=[[455,555],[780,300],[1000,515],[590,500]][index]||[500,500];
- const hp=48+run.chapter*5+(index===2?18:0);
+ const hp=60+run.chapter*6+(index===2?24:0);
  return {x:p[0],y:p[1],hp,max:hp,alive:true,cool:0,phase:index*2+run.chapter,flash:0,kind:"dungeon",isDungeonMob:true,name:index===2?("Elite · "+d.mob):d.mob,speed:25+(run.chapter%5)*3+(index===2?10:0),touchDamage:7+Math.floor(run.chapter/4),attackInterval:1.2,alertRange:260,contactRange:34,bodyColor:d.accent,lightColor:d.trim,bossStyle:run.chapter%5};
 }
 function bossEnemy(){
- const d=cfg(run.chapter),hp=260+run.chapter*28+(run.branch==="resolve"?70:run.branch==="mercy"?-45:0);
+ const d=cfg(run.chapter),hp=320+run.chapter*32+(run.branch==="resolve"?70:run.branch==="mercy"?-45:0);
  return {x:1090,y:555,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,isDungeonBoss:true,name:d.boss,speed:18+(run.chapter%4)*3,touchDamage:12+Math.floor(run.chapter/3),attackInterval:1.25,alertRange:360,contactRange:48,pattern:(run.chapter+2)%8,bossArchetype:(run.chapter+2)%8,specialTimer:1.9,bodyColor:d.accent,lightColor:d.trim,bossStyle:(run.chapter+2)%8,phaseTwo:false};
 }
 function enemiesClear(){return !core.enemies.some(e=>e.alive);}
@@ -298,7 +298,7 @@ function drawEnemy(ctx,e){
  ctx.fillStyle=e.lightColor||cfg(run.chapter).trim;ctx.fillRect(x-5*scale,y-19*scale,4*scale,4*scale);ctx.fillRect(x+2*scale,y-19*scale,4*scale,4*scale);
  ctx.fillStyle="#e9e5d8";ctx.fillRect(x-22*scale,y-(e.isBoss?67:42)*scale,44*scale,4);
  ctx.fillStyle=e.isBoss?"#d39beb":"#e58e8e";ctx.fillRect(x-21*scale,y-(e.isBoss?66:41)*scale,42*scale*Math.max(0,e.hp/e.max),2);
- ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillStyle="#fff0d0";ctx.fillText(e.name||"Creatura",x,y-(e.isBoss?74:49)*scale);
+ ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillStyle="#fff0d0";ctx.fillText(e.name||"Creatura",x,y-(e.isBoss?74:49)*scale);ctx.font="8px Courier New";ctx.fillText("HP "+Math.ceil(e.hp)+"/"+e.max,x,y-(e.isBoss?84:57)*scale);
 }
 function draw(cameraX,cameraY){
  if(!run||!run.active)return;
