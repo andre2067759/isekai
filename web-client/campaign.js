@@ -28,7 +28,11 @@ const S=[
 ["Il Nome del Primo","Tempio di Asterion","Antico Eldoria","La memoria di Asterion","Custode del giuramento","Ombra di Asterion",15,"Il tempio sorge dove le mappe dei sette regni si incontrano. La storia sulle pareti contraddice quella dei sovrani.","Ricostruisci il giuramento originario e affronta l'ombra del Primo.","Il Fendente Invisibile recide i legami della corruzione, non le persone.","Incisioni da tradurre|Pietra di memoria|Le domande di Mira|Le sale del tempio|Il mantello del Primo|Controllo del mana"],
 ["L'Eclissi Imminente","Capitale di Eldoria","Alleanza","Gli alleati dei sette regni","Frammento del Vuoto","Araldo dell'Eclissi",16,"Le due lune si avvicinano. Un'ombra attraversa la capitale e i sigilli si spengono uno dopo l'altro.","Difendi la capitale e riattiva i sette pilastri dell'alleanza.","I sette pilastri si accendono. L'ombra si ritira oltre il cielo.","Rifornimenti per la capitale|Schegge dei pilastri|Le lettere degli alleati|I sette quartieri|L'armatura finale|La guardia dell'Eclissi"],
 ["La Lama e il Vuoto","Soglia Astrale","Oltre Eldoria","La voce del sigillo","Frammento astrale","Il Vuoto Insonne",17,"Oltre la soglia restano ricordi sospesi. Il Vuoto mostra una versione di Andrea priva di legami.","Ricomponi i ricordi e raggiungi il nucleo del Vuoto.","Il Fendente Invisibile si manifesta. Ora sai cosa protegge davvero.","Ricordi dispersi|Cristalli astrali|Le voci dei compagni|I frammenti del cielo|Il sigillo completo|La prova della lama invisibile"],
-["Rebirth of the Sword","Trono delle Due Lune","Eldoria","Tutti gli alleati","Custode dell'Eclissi","L'Eclissi Vivente",18,"Le due lune si fermano sopra Eldoria. Il trono antico appare tra le stelle e venti sigilli attendono la scelta di Andrea.","Affronta l'Eclissi Vivente e scegli il destino dei sette regni.","L'Eclissi si dissolve. Il futuro di Eldoria appartiene a tutti i suoi abitanti.","L'ultimo rifornimento|Le reliquie dei sette regni|Un messaggio per ogni alleato|Il percorso delle due lune|L'equipaggiamento del Primo|La tecnica senza esitazione"]
+["Rebirth of the Sword","Trono delle Due Lune","Eldoria","Tutti gli alleati","Custode dell'Eclissi","L'Eclissi Vivente",18,"Le due lune si fermano sopra Eldoria. Il trono antico appare tra le stelle e venti sigilli attendono la scelta di Andrea.","Affronta l'Eclissi Vivente e scegli il destino dei sette regni.","L'Eclissi si dissolve. Il futuro di Eldoria appartiene a tutti i suoi abitanti.","L'ultimo rifornimento|Le reliquie dei sette regni|Un messaggio per ogni alleato|Il percorso delle due lune|L'equipaggiamento del Primo|La tecnica senza esitazione"],
+["Le Cronache dei Compagni","Cittadella del Patto","Eldoria","Mira e Sera","Eco del ricordo","Il Custode delle Cronache",16,"Dopo l'Eclissi, i racconti dei sette regni non coincidono. Mira e Sera scoprono che alcuni ricordi degli alleati sono stati separati dal Codice.","Riunisci le testimonianze dei compagni e affronta il Custode delle Cronache.","Le voci ritrovano il loro posto: il passato non appartiene a un solo archivio.","Diari da restaurare|Inchiostro delle cronache|Le lettere di Sera|Le sale della cittadella|Rilegatura del Codice|La memoria condivisa"],
+["Il Mare delle Promesse","Santuario delle Maree","Nymira e Pelagia","Liora e Neris","Predone del riflusso","Abissarca delle Correnti",17,"Le rotte cambiano e le sorgenti si dividono. Liora e Neris chiedono ad Andrea di ricucire un patto che non può essere imposto dall'alto.","Riapri le rotte, ascolta le comunità costiere e supera la prova dell'Abissarca.","Le acque tornano a collegare i villaggi: ogni porto avrà voce nel patto.","Reti da riparare|Perle di marea|Il messaggio di Liora|Le boe sommerse|Una bussola affidabile|Passo sulle onde"],
+["Le Radici del Primo","Giardino sotto Aster","Antico Eldoria","Nyra e Rukh","Guardiano delle radici","Colosso della Memoria",18,"Una radice attraversa le rovine di Aster e raggiunge un luogo che non compare in alcuna mappa. Nyra riconosce il segno di un patto precedente ad Asterion.","Segui le radici, ricostruisci il patto originario e scegli cosa restituire alla terra.","Il giardino risponde al Marchio: il potere del Primo era nato da una scelta condivisa.","Semi del giardino|Pietre radicate|La paura di Rukh|I cerchi di pietra|Un innesto antico|Equilibrio della lama"],
+["L'Alba dei Sette","Piazza delle Due Lune","Eldoria","Leon, Elena e tutti gli alleati","Echi dell'Eclissi","Il Sovrano Senza Nome",20,"Un'ultima ombra tenta di riscrivere il patto appena ricostruito. Leon ed Elena raggiungono Andrea: questa volta il futuro non può essere deciso da una sola persona.","Riunisci gli alleati, supera la prova delle Due Lune e decidi come custodire il nuovo equilibrio.","Eldoria sceglie il proprio domani. Il viaggio di Andrea diventa una storia raccontata da molti.","Provviste per la piazza|Frammenti delle due lune|Le parole di Leon ed Elena|I sette sentieri|La veste dell'alba|Il Fendente Invisibile perfetto"]
 ];
 const chapters=S.map((r,i)=>({id:i+1,title:r[0],region:r[1],kingdom:r[2],guide:r[3],enemy:r[4],boss:r[5],count:r[6],intro:r[7],mission:r[8],ending:r[9],side:r[10].split("|")}));
 const deviceNames=[
@@ -51,7 +55,11 @@ const deviceNames=[
  ["Giuramento scolpito","Memoria di Asterion","Verità del Primo"],
  ["Pilastro dell'alba","Pilastro delle maree","Pilastro dell'ombra"],
  ["Frammento del cielo","Ricordo di Andrea","Nucleo del Vuoto"],
- ["Sigillo della spada","Sigillo dello spirito","Trono delle due lune"]
+ ["Sigillo della spada","Sigillo dello spirito","Trono delle due lune"],
+ ["Diario restaurato","Voce ritrovata","Codice condiviso"],
+ ["Boa del ritorno","Bussola del patto","Cuore delle maree"],
+ ["Radice d’argento","Pietra del giuramento","Giardino originario"],
+ ["Sigillo dell’alba","Risonanza dei regni","Trono condiviso"]
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
 const guideDialogue=[
@@ -126,7 +134,8 @@ const chapterSkills=[
  "Marea Curativa","Radice di Sylvar","Pelle di Bronzacava","Scatto del Vento",
  "Lente Solare","Memoria Arcana","Velo Lunare","Corrente di Pelagia",
  "Patto dei Sette","Lanterna dell'Alba","Respiro delle Ceneri","Equilibrio delle Tre Lame",
- "Giuramento di Asterion","Sincronia dei Sigilli","Fendente Invisibile","Rebirth: Unione dei Sigilli"
+ "Giuramento di Asterion","Sincronia dei Sigilli","Fendente Invisibile","Rebirth: Unione dei Sigilli",
+ "Eco dei Compagni","Patto delle Maree","Radice del Primo","Fendente dell’Alba"
 ];
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
@@ -152,7 +161,7 @@ const palettes=[
 ];
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
+let current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
@@ -199,7 +208,7 @@ function equipItem(index){
  const slot=slotForItem(item);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  state.equipmentStats=state.equipmentStats||{attack:0,defense:0,magic:0};
- const tier=Math.min(20,Math.max(current,Math.floor(Number(index)/3)+1));
+ const tier=Math.min(24,Math.max(current,Math.floor(Number(index)/3)+1));
  state.equipment[slot]=item;
  if(slot==="weapon")state.equipmentStats.attack=4+tier*2;
  if(slot==="armor")state.equipmentStats.defense=Math.min(.35,.05+tier*.012);
@@ -229,7 +238,7 @@ function acceptSide(id){
 }
 function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
 function onContinueGame(){
- current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1));
  if((current>1&&!state.chaptersCompleted.includes(current))||(current===1&&state.chaptersCompleted.includes(1))){
   mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
   normalCleared=!!state.campaignNormalCleared;waveNo=Number(state.campaignWaveNo)||1;waveSize=Math.ceil(ch().count/3);
@@ -265,7 +274,7 @@ function getCurrentMission(){
 }
 function startChapter(id){
  const n=Number(id);
- if(!Number.isInteger(n)||n<1||n>20||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
+ if(!Number.isInteger(n)||n<1||n>24||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
  current=n;state.campaignChapter=n;state.map="forest";state.quest=7;
  mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
@@ -294,7 +303,7 @@ function onChapterOneComplete(){
 function finishChapter(){
  const finished=ch();
  if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
- state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(20,finished.id+1));
+ state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(24,finished.id+1));
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  const slot=["weapon","armor","accessory"][(finished.id-1)%3];
@@ -309,7 +318,7 @@ function finishChapter(){
  if(finished.id===19)state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
- const last=finished.id===20;
+ const last=finished.id===24;
  const chapterEnding=narrative?narrative.getChapterEnding(finished):finished.ending;
  const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
  core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
@@ -470,8 +479,8 @@ function render(type){
   header(type,"Dungeon · Capitolo "+current,ch().region.toUpperCase());
   target.innerHTML=dungeonSystem?dungeonSystem.panelHTML(current):"<p class=empty-note>Il sistema dei dungeon non è disponibile.</p>";
  }else if(type==="chapters"){
-  header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
-  target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: circa 123 ore (48 h principali + 75 h facoltative). Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
+  header(type,"Viaggio nei sette regni","24 CAPITOLI · CAMPAGNA COMPLETA");
+  target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/24*100+'%"></i></div><p>Durata obiettivo: circa 123 ore (48 h principali + 75 h facoltative). Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
    const done=state.chaptersCompleted.includes(c.id),unlocked=c.id<=Number(state.unlockedChapter||1),currentHere=c.id===current;
    const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
    return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id===1?(done?'<button class="pixel-btn tiny" data-start-chapter="1">RIGIOCA · INCARICHI</button>':'<span class="chapter-status">'+button+'</span>'):'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>')+'</article>';
@@ -570,7 +579,7 @@ function bind(){
 }
 function boot(){
  if(state.quest>=7&&!state.chaptersCompleted.includes(1))onChapterOneComplete();
- current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1));
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
