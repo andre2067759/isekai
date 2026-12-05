@@ -30,7 +30,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
 - Motore di storia ramificata con 24 decisioni permanenti e tre esiti possibili per capitolo (72 esiti scritti).
-- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 20 missioni di percorso per run, 20 dungeon con 60 incarichi facoltativi e sei categorie di obiettivi.
+- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 24 missioni di percorso per run, 24 dungeon con 72 incarichi facoltativi e sei categorie di obiettivi.
 - Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, le scene e gli obiettivi principali dei capitoli successivi (2–20), il tipo di missione di percorso e l'epilogo del capitolo 20. Le scelte di un regno possono riemergere in un altro: ad esempio le mappe di Sahr influenzano Orthea, il patto di Auralis riemerge al confine, e la scelta su Ashkar ha conseguenze al Trono delle Due Lune.
 - Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
@@ -519,7 +519,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 3. **Da completare prima di dichiarare la campagna pronta per la pubblicazione:** mappe/dungeon unici per tutti i regni, missioni secondarie con scene e dialoghi dedicati, boss con pattern e fasi distinti, bilanciamento della progressione, test su desktop/mobile e playtest del tempo totale.
 
 
-## Nuovo livello di avventura: 20 dungeon regionali
+## Nuovo livello di avventura: 24 dungeon regionali
 
 Il modulo `web-client/dungeons.js` aggiunge un dungeon narrativo per ogni capitolo della campagna. Ogni dungeon ha identità locale (nome, palette, architettura, tre prove e tre scene), un PNG con ruolo e dialogo dedicati, una creatura regionale, un boss nominativo, una reliquia e tre incarichi facoltativi. I boss usano silhouette, colori, statistiche e pattern selezionati per capitolo.
 
