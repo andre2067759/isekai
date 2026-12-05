@@ -74,7 +74,7 @@ const deviceNames=[
  "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri."
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
-if(state.chaptersCompleted.includes(20))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,21);
+if(state.chaptersCompleted.includes(20))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,21);\nif(state.chaptersCompleted.includes(24))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,25);
 const guideDialogue=[
  ["Leon ti parla senza distogliere lo sguardo dalla lama. «La forza inizia da un gesto semplice ripetuto con attenzione».","«Non devi dimostrare nulla a nessuno, Andrea. Impara a proteggere e a scegliere quando fermarti»."],
  ["Sera abbassa la voce. «La nebbia conserva i suoni di chi ha attraversato il ponte. Alcuni non sono mai tornati».","«Non inseguire ogni luce. Cerca quella che resta ferma quando il vento cambia»."],
