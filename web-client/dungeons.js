@@ -270,6 +270,12 @@ function drawEnemy(ctx,e){
   if(style===2){ctx.fillRect(x-22*scale,y-40*scale,12*scale,20*scale);ctx.fillRect(x+10*scale,y-40*scale,12*scale,20*scale);ctx.fillRect(x-4*scale,y-52*scale,8*scale,20*scale);}
   if(style===3){ctx.fillRect(x-30*scale,y-20*scale,10*scale,28*scale);ctx.fillRect(x+20*scale,y-20*scale,10*scale,28*scale);ctx.fillRect(x-7*scale,y-44*scale,14*scale,12*scale);}
   if(style===4){ctx.fillRect(x-25*scale,y-35*scale,10*scale,26*scale);ctx.fillRect(x+15*scale,y-35*scale,10*scale,26*scale);ctx.fillRect(x-9*scale,y-48*scale,18*scale,9*scale);}
+ }else{
+  if(style===0){ctx.fillRect(x-19,y-22,9,13);ctx.fillRect(x+10,y-22,9,13);}
+  if(style===1){ctx.fillRect(x-9,y-34,5,12);ctx.fillRect(x+4,y-34,5,12);ctx.fillRect(x-3,y-38,6,8);}
+  if(style===2){ctx.fillRect(x-17,y-13,8,7);ctx.fillRect(x+9,y-13,8,7);ctx.fillRect(x-3,y-30,6,8);}
+  if(style===3){ctx.fillRect(x-15,y-29,30,9);ctx.fillRect(x-19,y-19,7,12);ctx.fillRect(x+12,y-19,7,12);}
+  if(style===4){ctx.fillRect(x-13,y-35,5,12);ctx.fillRect(x+8,y-35,5,12);ctx.fillRect(x-18,y-29,7,8);ctx.fillRect(x+11,y-29,7,8);}
  }
  ctx.fillStyle=e.lightColor||cfg(run.chapter).trim;ctx.fillRect(x-5*scale,y-19*scale,4*scale,4*scale);ctx.fillRect(x+2*scale,y-19*scale,4*scale,4*scale);
  ctx.fillStyle="#e9e5d8";ctx.fillRect(x-22*scale,y-(e.isBoss?67:42)*scale,44*scale,4);
