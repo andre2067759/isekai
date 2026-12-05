@@ -22,7 +22,7 @@ const D=[
 ["silence","Nascondi il sogno","Copri il marchio e tieni per te la voce. Il segreto resta al sicuro, ma impari quanto sia difficile portarlo da solo.","secrecy|resolve","","mark-kept-secret"]]],
 ["Il cristallo della nebbia","Il cristallo contiene i ricordi dei viandanti scomparsi. La sua energia minaccia Lyth, ma distruggerlo cancellerebbe quelle memorie.",[
 ["cleanse","Purificalo","Ascolti le voci e separi la paura dalla corruzione. Il bosco conserva la sua memoria.","mercy|nature","Sera","mist-cleansed"],
-["break","Distruggilo","Spezzi il nucleo prima che la bruma raggiunga le case. La minaccia cessa, ma una parte della memoria va perduta.","resolve|protection","","mist-shattered"],
+["break","Distruggilo","Spezzi il nucleo prima che la bruma raggiunga le case. La minaccia cessa, ma una parte della memoria va perduta.","resolve|protection","Sera","mist-shattered",-1],
 ["contain","Conservalo per studiarlo","Lo isoli con una cornice di ferro. Potrebbe svelare il marchio, ma la nebbia resta imprevedibile.","truth|power","Leon","mist-contained"]]],
 ["La pagina cancellata","Mira trova una pagina del Codice rimossa deliberatamente. Pubblicarla potrebbe cambiare la storia dei regni.",[
 ["publish","Rendila pubblica","La conoscenza non apparterrà a un solo archivio. I sovrani si adireranno, ma i cittadini potranno giudicare da sé.","truth|freedom","Mira","aster-page-public"],
@@ -34,7 +34,7 @@ const D=[
 ["people","Coinvolgi i cittadini","Chiedi a ogni quartiere di contribuire. La riparazione sarà lenta, ma la campana apparterrà di nuovo alla città.","unity|trust","Kael","auralis-community"]]],
 ["Il patto dell'acqua","Una sorgente può guarire il sigillo, ma il suo uso priverebbe un villaggio della propria acqua per una stagione.",[
 ["spare","Risparmia la sorgente","Cerchi un'altra soluzione e lasci che il villaggio mantenga la sua acqua.","mercy|trust","Liora","spring-spared"],
-["use","Usala per salvare il regno","Accetti un sacrificio temporaneo e prometti di ripristinare la sorgente. La fiducia dovrà essere riconquistata.","resolve|sacrifice","","spring-used"],
+["use","Usala per salvare il regno","Accetti un sacrificio temporaneo e prometti di ripristinare la sorgente. La fiducia dovrà essere riconquistata.","resolve|sacrifice","Liora","spring-used",-1],
 ["share","Dividi il rischio","Chiedi ai villaggi di condividere le riserve e stabilisci un limite per il cristallo.","unity|wisdom","Liora","spring-shared"]]],
 ["Il seme che ricorda","Il seme antico può guarire Sylvar oppure aiutare a comprendere il marchio. Nyra ti chiede di decidere a chi appartiene.",[
 ["return","Restituiscilo alla foresta","Il marchio dovrà aspettare, ma Sylvar potrà guarire. Nyra ricorderà che hai scelto di non prendere ciò che non ti appartiene.","nature|mercy","Nyra","sylvar-seed-returned"],
@@ -43,18 +43,18 @@ const D=[
 ["Il cuore della miniera","Il conduttore sottrae energia ai minatori. Spegnerlo fermerà il problema, ma Bronzacava perderà una risorsa preziosa.",[
 ["free","Libera i minatori","Spegni il conduttore e restituisci il controllo alle squadre. Bronzacava dovrà trovare un'altra fonte di energia.","mercy|freedom","Tarek","miners-freed"],
 ["repair","Ripara il sistema","Riduci il consumo e mantieni la miniera attiva. Tarek supervisionerà ogni cambiamento.","wisdom|unity","Tarek","conductor-repaired"],
-["claim","Assumi il controllo del nucleo","Usi la sua energia per rafforzare il marchio. La miniera sarà più sicura solo se riuscirai a governarla.","power|resolve","","conductor-claimed"]]],
+["claim","Assumi il controllo del nucleo","Usi la sua energia per rafforzare il marchio. La miniera sarà più sicura solo se riuscirai a governarla.","power|resolve","Tarek","conductor-claimed",-1]]],
 ["La rotta del vento","Eris deve scegliere tra salvare un messaggero disperso e mantenere stabile la torre. Le correnti non permettono entrambe le cose.",[
 ["messenger","Salva il messaggero","Rischi di perdere la torre, ma nessuna informazione vale una persona abbandonata.","mercy|trust","Eris","aerth-messenger-saved"],
 ["tower","Metti in sicurezza la torre","La torre proteggerà le rotte future. Il messaggero dovrà trovare una via di ritorno.","resolve|protection","","aerth-tower-secured"],
 ["route","Apri una rotta alternativa","Usi il vento laterale per tentare entrambe le cose. Potresti cambiare il modo in cui Aerth viaggia.","freedom|wisdom","Eris","aerth-new-route"]]],
 ["Il prezzo della lente","La lente solare appartiene a una città cancellata dai registri. Un mercante offre una ricompensa enorme per portargliela.",[
 ["expose","Mostrala al pubblico","La città sepolta tornerà nei racconti. I mercanti perderanno il monopolio sulle mappe.","truth|freedom","Samir","sahr-lens-exposed"],
-["sell","Vendi la lente","Accetti una ricompensa utile per il viaggio. Samir non approva, ma la mappa potrà essere copiata.","power|resolve","","sahr-lens-sold"],
+["sell","Vendi la lente","Accetti una ricompensa utile per il viaggio. Samir non approva, ma la mappa potrà essere copiata.","power|resolve","Samir","sahr-lens-sold",-1],
 ["return","Restituiscila alle rovine","La lente appartiene al luogo che l'ha custodita. La città potrebbe rivelarsi senza diventare merce.","mercy|memory","Samir","sahr-lens-returned"]]],
 ["La biblioteca delle versioni","Mira prova che il Codice fu modificato dopo la scomparsa di Asterion. Pubblicarlo potrebbe rovesciare le storie ufficiali.",[
 ["open","Apri la biblioteca a tutti","Le pagine saranno accessibili a chiunque. Alcuni regni perderanno il controllo della propria storia.","truth|freedom","Mira","orthea-open-archive"],
-["hidden","Conserva un archivio nascosto","Proteggi le pagine finché non avrai trovato tutte le prove. Il sapere resterà nelle mani di pochi.","secrecy|protection","Mira","orthea-hidden-archive"],
+["hidden","Conserva un archivio nascosto","Proteggi le pagine finché non avrai trovato tutte le prove. Il sapere resterà nelle mani di pochi.","secrecy|protection","Mira","orthea-hidden-archive",-1],
 ["voices","Aggiungi le testimonianze","Affianchi al Codice i racconti di chi ne è stato escluso. La storia diventa più complessa e più completa.","unity|memory","Mira","orthea-voices"]]],
 ["La luna che manca","Il frammento lunare può riparare l'orbita oppure mostrare un ricordo del Primo. Ayla ti chiede quale rischio accettare.",[
 ["orbit","Ripara l'orbita","Restituisci stabilità alla luna. Alcuni segreti resteranno nascosti ancora per un po'.","protection|unity","Ayla","valedorn-orbit-restored"],
@@ -74,7 +74,7 @@ const D=[
 ["seal","Sigilla i ricordi","Proteggi gli abitanti dal ritorno improvviso del passato. La città resterà in silenzio finché non sarà pronta.","secrecy|protection","","noctis-memories-sealed"]]],
 ["Il respiro del drago","Il drago è intrappolato da un vincolo antico. Rukh teme che liberarlo possa destabilizzare il vulcano.",[
 ["soothe","Calma il drago","Ti avvicini al vincolo senza combatterlo. Rukh ti aiuta a trovare il ritmo del suo respiro.","mercy|nature","Rukh","dragon-soothed"],
-["banish","Allontanalo dalla montagna","Lo conduci lontano dal vulcano. La regione sarà più sicura, ma il drago perderà la propria tana.","resolve|protection","Rukh","dragon-banished"],
+["banish","Allontanalo dalla montagna","Lo conduci lontano dal vulcano. La regione sarà più sicura, ma il drago perderà la propria tana.","resolve|protection","Rukh","dragon-banished",-1],
 ["scale","Chiedi la scaglia","La scaglia potrebbe rafforzare il marchio. Chiedi al drago il permesso prima di prenderla.","power|truth","","dragon-scale-requested"]]],
 ["La prova dei maestri","I maestri vogliono che la prova abbia un vincitore. Leon ti ricorda che il controllo non si misura soltanto con la vittoria.",[
 ["team","Supera la prova insieme","Proponi una prova cooperativa. I maestri dovranno cambiare le regole, ma tutti impareranno qualcosa.","unity|mercy","Leon","eidon-team-trial"],
@@ -172,7 +172,7 @@ function choose(optionId){
  const k=key(pending.chapter);if(state.storyChoices[k]){pending=null;return;}
  const traits=o[3].split("|").filter(Boolean);
  traits.forEach(t=>state.storyTraits[t]=(state.storyTraits[t]||0)+1);
- if(o[4])state.relationships[o[4]]=(state.relationships[o[4]]||0)+1;
+ if(o[4])state.relationships[o[4]]=(state.relationships[o[4]]||0)+(o[6]??1);
  if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
  state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
  state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
@@ -185,7 +185,7 @@ function choose(optionId){
 function renderDecision(target){
  if(!pending){target.innerHTML='<p class="empty-note">Non ci sono decisioni in attesa.</p>';return;}
  const d=D[pending.chapter-1];
- target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · legame con "+esc(o[4]):"")+'</small></button>').join("")+'</div>';
+ target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · "+(o[6]??1)>0?"legame con "+esc(o[4]):"tensione con "+esc(o[4]):"")+'</small></button>').join("")+'</div>';
 }
 function renderChoices(target){
  const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
@@ -220,6 +220,43 @@ function echo(chapter){
  if(chapter===20)lines.push("Il destino finale dipenderà dalle promesse mantenute, dalle verità rivelate e dalle persone che hanno scelto di restare al tuo fianco.");
  return lines;
 }
+function chapterVariant(chapter){
+ const v={};
+ if(chapter===2&&state.storyFlags.includes("mark-kept-secret")){
+  v.intro="Sera nota che Andrea evita di mostrare la mano. Non insiste, ma la sua fiducia dipenderà da ciò che sceglierai di raccontare.";
+ }
+ if(chapter===3&&state.storyFlags.includes("mist-shattered")){
+  v.intro="La nebbia si è ritirata, ma le memorie del ponte sono andate perdute. Mira vuole ricostruire ciò che è stato cancellato.";
+  v.mission="Ricostruisci le memorie del ponte e recupera la pagina del Codice.";
+ }
+ if(chapter===5){
+  if(state.storyFlags.includes("spring-spared")){v.intro="La sorgente è stata risparmiata. Liora ha trovato una pista alternativa, ma le chiuse stanno cedendo.";v.mission="Trova una fonte alternativa e rinnova il patto delle acque senza prosciugare il villaggio.";}
+  else if(state.storyFlags.includes("spring-used")){v.intro="Il villaggio ricorda il sacrificio della sorgente. Liora ti aiuterà, ma pretende che tu mantenga la promessa.";v.mission="Ripristina la sorgente contesa e riconquista la fiducia dei canali.";}
+ }
+ if(chapter===7&&state.storyFlags.includes("conductor-claimed")){
+  v.intro="Il nucleo di Bronzacava reagisce al marchio. Tarek teme che la sua energia possa cambiare Andrea più di quanto il ragazzo immagini.";
+  v.mission="Stabilizza il nucleo prima che il suo potere alteri il marchio.";
+ }
+ if(chapter===10){
+  if(state.storyFlags.includes("orthea-open-archive")){v.intro="L'Archivio delle Voci è aperto. Le pagine proibite sono state copiate e la biblioteca non potrà più tornare al silenzio.";v.mission="Proteggi l'Archivio delle Voci e ricostruisci il Codice davanti ai testimoni.";}
+  else if(state.storyFlags.includes("orthea-hidden-archive")){v.intro="Mira ti conduce nel corridoio riservato. L'archivio nascosto conserva una versione del Codice che nessun sovrano ha letto.";v.mission="Entra nel corridoio riservato e recupera il volume segreto di Asterion.";}
+ }
+ if(chapter===13){
+  if(state.storyFlags.includes("treaty-private-mediation")){v.intro="Le delegazioni accettano una mediazione privata. Se manterrai il segreto, il patto potrà nascere senza umiliare nessuno.";v.mission="Riunisci i delegati e concludi la mediazione prima che il confine si spezzi.";}
+  else if(state.storyFlags.includes("treaty-evidence-public")){v.intro="Le prove del sabotaggio sono pubbliche. Alcuni regni chiedono giustizia, altri vogliono chiudere le frontiere.";v.mission="Proteggi i testimoni e impedisci che la verità scateni una guerra tra i regni.";}
+  else if(state.storyFlags.includes("treaty-evidence-held")){v.intro="Le prove sono ancora segrete. Il confine si riempie di sospetti e qualcuno sta cercando di recuperare i documenti.";v.mission="Scopri chi vuole sottrarre le prove e proteggi il dossier dei sette sigilli.";}
+ }
+ if(chapter===18){
+  if(state.storyFlags.includes("capital-evacuated")){v.intro="I quartieri evacuati ospitano famiglie e feriti. La capitale è più fragile, ma i cittadini ricordano chi li ha messi in salvo.";v.mission="Difendi i rifugi e riattiva i pilastri senza abbandonare i quartieri evacuati.";}
+  else if(state.storyFlags.includes("capital-herald-pursued")){v.intro="Hai inseguito l'Araldo e conosci la sua traccia. Gli alleati hanno preso in carico la capitale, ma la loro fiducia è in gioco.";v.mission="Raggiungi l'Araldo e interrompi il legame che spegne i sette pilastri.";}
+  else if(state.storyFlags.includes("capital-center-defended")){v.intro="Il centro della capitale è ancora attivo. I quartieri esterni chiedono aiuto e il tempo per rispondere si sta esaurendo.";v.mission="Rafforza il cuore della capitale e manda soccorsi ai quartieri esterni.";}
+ }
+ if(chapter===20){
+  const friends=Object.values(state.relationships).filter(v=>v>0).length;
+  v.intro=friends>=5?"Gli alleati che ti hanno seguito sono arrivati al Trono delle Due Lune. Non tutti sono d'accordo, ma nessuno è rimasto indifferente alle tue scelte.":"Il Trono delle Due Lune è isolato. Alcuni alleati sono lontani e la decisione finale ricadrà soprattutto su Andrea.";
+ }
+ return v;
+}
 function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
 function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il tuo cammino è iniziato. Le scelte restano nel diario.");});}
 function beforeChapterFinish(after){prompt(game.currentChapter,after);}
@@ -239,6 +276,6 @@ function handleClick(e){
  const b=e.target.closest("[data-story-choice]");if(b){choose(b.dataset.storyChoice);return true;}return false;
 }
 function onNewGame(){pending=null;state.storyChoices={};state.storyTraits={};state.relationships={};state.storyFlags=[];state.storyJournal=[];}
-const api={initialize:ensure,extraQuests,onChapterStart,onPrologueComplete,beforeChapterFinish,onResume,getChapterEnding:ending,chapterEcho:echo,renderDecision,renderChoices,handleClick,onNewGame,getBranchSummary(){return {choices:Object.keys(state.storyChoices).length,traits:state.storyTraits,relationships:state.relationships,flags:state.storyFlags};}};
+const api={initialize:ensure,extraQuests,onChapterStart,onPrologueComplete,beforeChapterFinish,onResume,getChapterEnding:ending,chapterEcho:echo,chapterVariant,renderDecision,renderChoices,handleClick,onNewGame,getBranchSummary(){return {choices:Object.keys(state.storyChoices).length,traits:state.storyTraits,relationships:state.relationships,flags:state.storyFlags};}};
 game.registerNarrative(api);
 })();
