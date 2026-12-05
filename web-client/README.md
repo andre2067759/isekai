@@ -1,45 +1,47 @@
 # ECLISSI — Rebirth of the Sword
 
-RPG fantasy single-player in pixel art, progettato per browser desktop e smartphone.
+RPG fantasy single-player in pixel art per browser desktop e smartphone. Il protagonista è Andrea, rinato nel Villaggio di Lyth con il Marchio del Primo Spadaccino.
 
-## Campagna
+## Campagna aggiornata
 
-- 28 capitoli, dal prologo di Andrea a Lyth fino al Patto dei Nomi a Orun.
-- 28 missioni principali con guide, personaggi, minacce, custodi, introduzioni e conclusioni.
-- 28 decisioni narrative permanenti con tre alternative ciascuna: 84 alternative scritte e conseguenze su tratti, legami, dialoghi e missioni successive.
-- 168 missioni secondarie di base, 140 commissioni rapide, 28 missioni di percorso e 84 incarichi nei dungeon: 448 incarichi registrati, di cui 420 facoltativi.
-- 28 dungeon narrativi con PNG, creature regionali, boss nominativi, tre prove e tre incarichi facoltativi.
-- Atlante esplorabile con 22 profili regionali e cinque destinazioni procedurali per regione: città, villaggio, primo livello, livello profondo e area segreta (110 destinazioni generate).
-- Le scelte dei capitoli precedenti modificano scene, dialoghi, obiettivi e alcuni esiti successivi.
+- **32 capitoli principali**, dal risveglio del Marchio fino al Cuore Senza Confini.
+- **32 decisioni narrative**, tre alternative ciascuna: 96 opzioni scritte, con tratti, legami e flag persistenti.
+- **32 dungeon** con PNG, tre prove, reliquie, incarichi facoltativi e boss.
+- **192 missioni secondarie di base** (sei per capitolo), **160 commissioni rapide**, **32 missioni di percorso**, **96 incarichi nei dungeon** e **4 missioni personali dei compagni**: 516 incarichi registrati, di cui 484 facoltativi.
+- **26 profili regionali** nell'Atlante; le destinazioni vengono generate proceduralmente. Non sono 32 mappe disegnate singolarmente.
+- Le missioni personali di Neris, Sera, Leon/Tarek e del gruppo cambiano in base alla fiducia, ai flag e alle scelte precedenti.
 
-L'obiettivo di durata è da ricalcolare dopo l'espansione. Qualsiasi stima in ore è progettuale, non misurata: servono playtest completi per verificare durata, bilanciamento e rigiocabilità. I layout e le destinazioni dell'Atlante sono generati da profili procedurali, non sono tutti disegnati singolarmente.
-
-## Capitoli XXV–XXVIII
+## Nuovi capitoli XXIX–XXXII
 
 | Capitolo | Regione | Personaggi centrali | Boss |
 |---|---|---|---|
-| XXV — La Città delle Maschere | Veyra | Mira, Samir | Maestra delle Maschere |
-| XXVI — La Biblioteca delle Stelle | Caelora | Ayla, Eris | Cartografo del Firmamento |
-| XXVII — Il Treno delle Terre Perdute | Meridia | Tarek, Neris | Locomotiva del Vuoto |
-| XXVIII — Il Patto dei Nomi | Orun | Leon, Elena | Notaio Eterno |
+| XXIX — Il Faro delle Maree Inverse | Thalassar | Neris, Liora | Regina delle Maree Inverse |
+| XXX — La Cattedrale dei Sogni | Vespera | Sera, Mira | Direttrice del Coro Onirico |
+| XXXI — La Forgia delle Costellazioni | Asterforge | Leon, Tarek | Fabbro delle Stelle Cadute |
+| XXXII — Il Cuore Oltre le Lune | Oltre il Firmamento | Asterion e tutti i compagni | Il Cuore Senza Confini |
 
-Il capitolo XXVIII contiene la decisione conclusiva. I salvataggi che avevano già completato il capitolo XXIV sbloccano il capitolo XXV.
+Il capitolo XXXII contiene la decisione conclusiva. I salvataggi che avevano già completato il capitolo XXVIII sbloccano il XXIX.
+
+## Boss e scene animate
+
+- Otto archetipi di attacco a distanza: colpo mirato, ventaglio, doppio colpo, anello radiale, schema a croce, raffica ampia, ventaglio rapido e spirale.
+- Silhouette e dettagli visivi differenti per otto famiglie di boss.
+- Seconda fase sotto metà energia, con aumento di ritmo e una breve transizione animata.
+- Entrate dei boss con overlay cinematico pixel-art, anelli luminosi, particelle e titolo del custode.
+- Gli archetipi vengono riutilizzati tra i boss: non sono 32 intelligenze artificiali completamente indipendenti.
 
 ## Sistemi presenti
 
 - Esplorazione 2D pixel art con palette, landmark, props regionali, collisioni e minimappa.
-- Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e attacchi a distanza.
-- Mission board, commissioni rapide, missioni di percorso, Diario delle Scelte, inventario, abilità, compagni, atlante e pannello capitoli.
+- Combattimento in tempo reale con spada, magia, scatto e Fendente Invisibile.
+- Mission board, commissioni, missioni di percorso, Diario delle Scelte, inventario, XP, abilità, compagni, atlante e pannello capitoli.
 - Tratti narrativi, legami con i personaggi e flag persistenti.
-- Raccolta di materiali e creazione di equipaggiamento.
-- Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
-- Temi chiptune regionali ed effetti sintetizzati via Web Audio.
-- Salvataggio locale esportabile/importabile in JSON.
-- Controlli touch e tastiera.
+- Raccolta di materiali, creazione di equipaggiamento e salvataggi locali.
+- Controlli touch e tastiera; impostazioni per difficoltà, volume, scala UI ed effetti.
 
 ## Avvio
 
-Apri `web-client/index.html` in un browser moderno. Non è richiesta una connessione a servizi esterni per il gameplay. Per la pubblicazione GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions; la pubblicazione non viene eseguita in questa fase.
+Apri `web-client/index.html` in un browser moderno. Non è richiesta una connessione a servizi esterni per il gameplay. Per pubblicare GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions; il deployment resta manuale e non è stato eseguito.
 
 ## Comandi
 
@@ -50,14 +52,14 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 | Spada | Spazio / J | SPADA |
 | Magia | Q / K | MAGIA |
 | Scatto | Shift / L | SCATTO |
-| Fendente Invisibile (dal capitolo 19) | X | FENDENTE |
+| Fendente Invisibile | X | FENDENTE |
 
 ## Documentazione
 
-- [Piano dei 28 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
-- [Sistema di storia ramificata e decisioni](../docs/STORY_BRANCHING.md)
+- [Piano dei 32 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
+- [Storia ramificata e missioni dei compagni](../docs/STORY_BRANCHING.md)
 - [Guida del Capitolo I](../docs/CHAPTER_I_GUIDE.md)
 
 ## Stato di sviluppo
 
-Questa è una build di sviluppo estesa, non una release completa. I file JavaScript sono sottoposti a controlli di sintassi, ma restano necessari playtest reali su desktop e mobile, verifica di ogni percorso narrativo, collisioni, bilanciamento, accessibilità e durata. Non è stato eseguito alcun deployment.
+Questa è una build di sviluppo estesa, non una release completa. I controlli di sintassi JavaScript non sostituiscono il playtest reale. Restano da verificare ogni percorso narrativo, bilanciamento, collisioni, accessibilità, salvataggi e durata su desktop e mobile. La durata effettiva non è ancora stata misurata. Non è stato eseguito alcun deployment.
