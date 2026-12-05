@@ -449,6 +449,11 @@ function chapterVariant(chapter){
  }
  if(chapter===24){v.intro="Il Sovrano Senza Nome ha raccolto le versioni contraddittorie del patto e vuole riscriverle in un unico comando. Leon, Elena e gli alleati sono arrivati alla Piazza delle Due Lune.";v.mission="Riunisci gli alleati, supera la prova delle Due Lune e scegli il futuro di Eldoria.";}
 
+
+ if(chapter===21&&!v.intro){v.intro="La Cittadella del Patto ospita i compagni tornati dai sette regni. Mira e Sera hanno trovato pagine del Codice che riportano ricordi incompleti: per ricostruirli dovrai ascoltare chi li ha vissuti.";v.mission="Riunisci le testimonianze dei compagni e affronta il Custode delle Cronache.";}
+ if(chapter===22&&!v.intro){v.intro="Le correnti di Nymira e Pelagia hanno cambiato direzione. Liora e Neris ti chiedono di ascoltare i villaggi prima di scegliere quali rotte riaprire.";v.mission="Riapri le rotte, ascolta le comunità costiere e supera la prova dell'Abissarca.";}
+ if(chapter===23&&!v.intro){v.intro="Nel Giardino sotto Aster, Nyra e Rukh hanno trovato le radici del giuramento originario. Il terreno reagisce alle decisioni che hai preso nei regni.";v.mission="Segui le radici, ricostruisci il patto originario e scegli cosa restituire alla terra.";}
+
  return v;
 }
 function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
