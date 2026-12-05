@@ -2,7 +2,7 @@
 "use strict";
 const core = window.EclissiCore;
 if (!core) return;
-const state = core.state;
+const state = new Proxy({}, { get: (_, key) => core.state[key], set: (_, key, value) => (core.state[key] = value, true) });
 const campaign = () => window.EclissiCampaign;
 const CATALOG = {
   "Pozione curativa": { hp: 35, mp: 0, desc: "Recupera 35 HP." },
