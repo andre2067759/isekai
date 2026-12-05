@@ -85,6 +85,7 @@ assert.ok(fs.existsSync(path.join(root, "Avvia-ECLISSI.bat")), "Windows launcher
 assert.ok(fs.existsSync(path.join(root, "start-eclissi.ps1")), "Windows local server is missing");
 assert.ok(fs.existsSync(path.join(root, "Chiudi-ECLISSI.bat")), "Windows server stop script is missing");
 assert.ok(fs.existsSync(path.join(repoRoot, "android-app/app/src/main/java/com/eclissi/game/MainActivity.java")), "Android app shell is missing");
+assert.ok(fs.existsSync(path.join(repoRoot, "android-app/app/src/main/res/drawable/eclissi_icon.xml")), "Android launcher icon is missing");
 assert.ok(fs.existsSync(path.join(repoRoot, ".github/workflows/android-apk.yml")), "Android APK workflow is missing");
 const androidMain = fs.readFileSync(path.join(repoRoot, "android-app/app/src/main/java/com/eclissi/game/MainActivity.java"), "utf8");
 assert.ok(androidMain.includes("WebViewAssetLoader"), "Android app does not serve bundled assets securely");
