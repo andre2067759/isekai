@@ -1,74 +1,541 @@
 (() => {
-  const KEY = "eclissi-save-v1";
-  const initial = {
-    name: "Andrea", ageMonths: 0, xp: 0, stats: { vitality: 10, mana: 10, strength: 1, agility: 1, control: 1 },
-    flags: [], events: ["Andrea è nato a Lyth.", "Il Marchio ha reagito alla luce."], chapter: 0, day: 1, sound: false
-  };
-  const chapters = [
-    { title:"Una nuova vita", location:"Villaggio di Lyth · Eldoria", time:"PRIMA INFANZIA · GIORNO 1" },
-    { title:"Il filo invisibile", location:"Casa di Leon ed Elena · Lyth", time:"PRIMI MESI · GIORNO 12" },
-    { title:"Una scintilla nel buio", location:"La stanza di Andrea · Lyth", time:"PRIMI MESI · GIORNO 30" },
-    { title:"Il segreto del fabbro", location:"Officina di Leon · Lyth", time:"SECONDO ANNO · GIORNO 1" }
-  ];
-  const scenes = {
-    observe: {
-      text: ["Resti quieto e lasci che il mondo venga da te. Impari a distinguere il passo pesante di Leon da quello leggero di Elena, il cigolio della porta e il canto degli uccelli fuori dalla finestra.", "Non puoi ancora parlare, ma ogni dettaglio si deposita nella tua memoria. In questo mondo, conoscere ciò che ti circonda potrebbe essere importante quanto saper impugnare una spada."],
-      event:"Andrea ha sviluppato l'abitudine di osservare.", xp:20, stat:"control", amount:1, next:1
-    },
-    mana: {
-      text:["Chiudi gli occhi e cerchi qualcosa che non appartiene ai cinque sensi. All'inizio c'è solo silenzio. Poi, per un istante, percepisci un tenue calore che pulsa nell'aria, come stelle lontane dietro una tenda.", "Il rombo sulla tua mano diventa tiepido. Una scintilla azzurra appare tra le tue dita e svanisce subito. Nessuno sembra averla notata."],
-      event:"Prima percezione del mana: una scintilla azzurra.", xp:35, stat:"control", amount:1, flag:"mana_glimpse", next:1
-    },
-    family: {
-      text:["Allunghi la piccola mano e afferri il dito di Leon. Il fabbro si immobilizza, poi sorride con una dolcezza che non mostra spesso agli altri.", "Elena ti sistema la coperta. «Qualunque cosa diventerai, Andrea, spero che tu sappia di non essere solo». Le sue parole ti restano dentro."],
-      event:"Il legame con Leon ed Elena si è rafforzato.", xp:25, stat:"vitality", amount:1, flag:"family_bond", next:1
-    },
-    hide: {
-      text:["Decidi di non reagire al bagliore del marchio. Lasci che il tuo viso resti quello di un neonato assonnato e nascondi la mano sotto la coperta.", "È una scelta prudente. Non sai ancora cosa significhi quel simbolo, né cosa farebbe la gente se lo vedesse. Per ora, il segreto resta tuo."],
-      event:"Il Marchio resta nascosto agli occhi degli altri.", xp:20, stat:"agility", amount:1, flag:"secret_kept", next:1
-    },
-    custom: {
-      text:["La tua volontà prende una direzione tutta sua. Anche se il tuo corpo è ancora quello di un neonato, la mente cerca un modo per trasformare quell'intenzione in un primo passo.", "Il mondo non si piega immediatamente ai tuoi desideri, ma ogni tentativo lascia esperienza. Dovrai trovare il momento giusto per mettere in pratica ciò che immagini."],
-      event:"Andrea ha seguito un'iniziativa personale.", xp:15, stat:"control", amount:1, next:1
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+const VIEW_W = 960, VIEW_H = 540, TILE = 32, MAP_W = 40, MAP_H = 24;
+const SAVE_KEY = "eclissi-pixel-save-v1";
+const defaults = {
+  age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
+  quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
+  map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
+  skill: ["Percezione del mana (latente)"], log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."]
+};
+let state = loadState();
+let mode = "title";
+let keys = new Set();
+let dialogueLines = [];
+let dialogueIndex = 0;
+let dialogueAfter = null;
+let enemies = [];
+let projectiles = [];
+let dummy = {x: 760, y: 462, hp: 70, max: 70, active: false, defeated: false};
+let hero = {x: state.x, y: state.y, face: 1, attack: 0, dash: 0, hurt: 0, invuln: 0, walk: 0};
+let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, enemyHitClock = 0;
+let previous = 0, uiClock = 0, toastClock = 0;
+let audioContext = null, musicTimer = null, musicIndex = 0;
+let soundEnabled = state.sound !== false;
+const melody = [392,494,587,494,440,587,659,587,392,494,587,784,659,587,494,440];
+const notes = {village:"LYTH · VILLAGGIO",forest:"BOSCO DI LYTH · RADURA"};
+const questNames = [
+  "Parla con Leon ed Elena",
+  "Raggiungi Leon al cortile della fucina",
+  "Completa l'allenamento con la spada",
+  "Parla con Elena e risveglia il mana",
+  "Raggiungi il sentiero della foresta",
+  "Libera la radura dalle tre scintille oscure",
+  "Esamina l'antico altare",
+  "Capitolo I completato"
+];
+const questShort = ["UNA NUOVA VITA","LEGAMI DI FAMIGLIA","PRIMA LEZIONE","IL FILO DEL MANA","VERSO LA FORESTA","LA RADURA","IL SIGILLO ANTICO","IL RICHIAMO DEL PRIMO"];
+const npcList = [
+  {id:"elena",x:235,y:415,name:"ELENA",kind:"mother"},
+  {id:"leon",x:600,y:415,name:"LEON",kind:"father"},
+  {id:"sera",x:900,y:505,name:"SERA",kind:"villager"}
+];
+const villageTrees = [[2,3],[3,4],[12,3],[13,3],[25,4],[26,5],[34,3],[36,5],[3,19],[11,20],[28,20],[35,18],[37,19]];
+const forestTrees = [[3,5],[5,4],[8,7],[11,4],[14,6],[17,3],[20,5],[23,4],[26,7],[29,3],[32,5],[35,4],[37,8],[6,19],[10,20],[15,18],[19,20],[25,19],[30,20],[34,18],[37,20]];
+const blockedVillage = [
+  {x:160,y:170,w:155,h:155},{x:520,y:170,w:170,h:155},{x:720,y:350,w:90,h:60},
+  ...villageTrees.map(([x,y])=>({x:x*TILE+2,y:y*TILE+4,w:28,h:26}))
+];
+const blockedForest = forestTrees.map(([x,y])=>({x:x*TILE+2,y:y*TILE+4,w:28,h:28}));
+function loadState(){
+  try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY)); return saved ? {...structuredClone(defaults),...saved,inventory:[...(saved.inventory||defaults.inventory)],skill:[...(saved.skill||defaults.skill)],log:[...(saved.log||defaults.log)]} : structuredClone(defaults); }
+  catch { return structuredClone(defaults); }
+}
+function saveState(showToast){
+  state.x = hero.x; state.y = hero.y; state.sound = soundEnabled;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); $("saveBtn").textContent = "SALVATO"; if(showToast) toast("Partita salvata su questo dispositivo."); setTimeout(()=>{$("saveBtn").textContent="SALVA";},900); }
+  catch { toast("Impossibile salvare: memoria del browser non disponibile."); }
+}
+function logEvent(text){ state.log.unshift(text); state.log=state.log.slice(0,8); }
+function toast(text){
+  const el=$("toast"); el.textContent=text; el.classList.add("show");
+  clearTimeout(toastClock); toastClock=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function initAudio(){
+  if(!soundEnabled) return;
+  try{
+    if(!audioContext) audioContext = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended") audioContext.resume();
+    if(!musicTimer){
+      musicTimer=setInterval(()=>{
+        if(!soundEnabled || !audioContext) return;
+        const freq=melody[musicIndex%melody.length]; musicIndex++;
+        tone(freq,0.22,"square",0.018);
+        if(musicIndex%4===0) tone(freq/2,0.32,"triangle",0.012);
+      },330);
     }
+  }catch(e){ soundEnabled=false; $("soundBtn").textContent="♫ AUDIO OFF"; }
+}
+function tone(freq,duration,wave,gain){
+  if(!soundEnabled || !audioContext) return;
+  try{
+    const osc=audioContext.createOscillator(), vol=audioContext.createGain();
+    osc.type=wave||"square"; osc.frequency.value=freq; vol.gain.setValueAtTime(gain||0.035,audioContext.currentTime);
+    vol.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+duration);
+    osc.connect(vol); vol.connect(audioContext.destination); osc.start(); osc.stop(audioContext.currentTime+duration);
+  }catch(e){}
+}
+function sfx(kind){
+  if(!soundEnabled) return;
+  const patterns={confirm:[[660,.08],[880,.12]],sword:[[240,.07],[520,.1],[350,.08]],magic:[[520,.1],[780,.12],[1040,.2]],hit:[[160,.1],[110,.13]],level:[[523,.12],[659,.12],[784,.2]],step:[[330,.035]]};
+  (patterns[kind]||patterns.confirm).forEach((n,i)=>setTimeout(()=>tone(n[0],n[1],"square",kind==="step"?.009:.04),i*65));
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled; state.sound=soundEnabled;
+  $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
+  if(soundEnabled){initAudio();sfx("confirm");} else if(audioContext){audioContext.suspend();}
+  saveState(false);
+}
+function showDialogue(lines,speaker,after){
+  if(!Array.isArray(lines)) lines=[lines];
+  dialogueLines=lines; dialogueIndex=0; dialogueAfter=after||null;
+  $("speaker").textContent=speaker||"NARRATORE";
+  $("dialogueText").textContent=dialogueLines[0]||"";
+  $("dialogueBox").hidden=false;
+}
+function nextDialogue(){
+  if($("dialogueBox").hidden) return;
+  dialogueIndex++;
+  if(dialogueIndex<dialogueLines.length){$("dialogueText").textContent=dialogueLines[dialogueIndex];sfx("confirm");}
+  else{
+    $("dialogueBox").hidden=true;
+    const fn=dialogueAfter; dialogueAfter=null;
+    if(fn) fn();
+  }
+}
+function setPlaying(){
+  $("startScreen").hidden=true; $("endScreen").hidden=true;
+  mode="game"; hero.x=state.x; hero.y=state.y; changeMap(state.map,false);
+  $("location").textContent=notes[state.map]||notes.village;
+  updateUI(); saveState(false);
+}
+function newGame(){
+  initAudio(); sfx("confirm");
+  state=structuredClone(defaults); hero={x:310,y:465,face:1,attack:0,dash:0,hurt:0,invuln:0,walk:0};
+  enemies=[];projectiles=[];dummy={x:760,y:462,hp:70,max:70,active:false,defeated:false};
+  $("startScreen").hidden=true; mode="game"; changeMap("village",false);
+  showDialogue([
+    "Il primo respiro nel nuovo mondo è leggero, quasi un sussurro. La luce di due lune lascia lentamente spazio al mattino.",
+    "Nella piccola casa di pietra del Villaggio di Lyth, Elena stringe al petto il suo bambino. Accanto a lei, Leon, il fabbro, non riesce a distogliere lo sguardo.",
+    "Il neonato apre gli occhi: azzurri e luminosi. Sulla mano destra compare un rombo nero. Per un istante il simbolo emana una luce viola.",
+    "Lontano, sotto le rovine di un tempio, una voce attraversa la pietra: «Il Marchio del Primo Spadaccino è ricomparso».",
+    "Sei anni dopo. Andrea è cresciuto tra il calore della famiglia e il rumore della fucina. Oggi qualcosa lo attende oltre la porta."
+  ],"NARRATORE",()=>{
+    state.age=6; state.map="village"; state.x=310; state.y=465; hero.x=310; hero.y=465;
+    logEvent("Il Marchio del Primo Spadaccino si è risvegliato.");
+    setPlaying(); updateUI(); saveState(false);
+    toast("Usa E per parlare e scopri il Villaggio di Lyth.");
+  });
+}
+function continueGame(){
+  initAudio(); state=loadState(); soundEnabled=state.sound!==false;
+  $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
+  sfx("confirm"); setPlaying(); toast("Bentornato a Eldoria.");
+}
+function changeMap(name,save){
+  state.map=name; hero.x=name==="forest"?90:hero.x; hero.y=name==="forest"?465:hero.y;
+  if(name==="forest"){
+    enemies=[
+      {x:360,y:445,hp:42,max:42,alive:true,cool:0,phase:0},
+      {x:690,y:500,hp:42,max:42,alive:true,cool:0,phase:1},
+      {x:930,y:420,hp:42,max:42,alive:true,cool:0,phase:2}
+    ];
+    projectiles=[];
+  } else { enemies=[]; projectiles=[]; }
+  $("location").textContent=notes[name];
+  $("areaLabel").textContent=notes[name];
+  if(save) saveState(false);
+}
+function updateUI(){
+  $("hpBar").style.width=(state.hp/state.maxHp*100)+"%";
+  $("mpBar").style.width=(state.mp/state.maxMp*100)+"%";
+  $("xpBar").style.width=(state.xp/100*100)+"%";
+  $("hpText").textContent=state.hp+"/"+state.maxHp;
+  $("mpText").textContent=state.mp+"/"+state.maxMp;
+  $("xpText").textContent=state.xp+"/100";
+  $("levelLabel").textContent="LV "+state.level+" · "+state.age+" ANNI";
+  $("questText").textContent=questNames[state.quest];
+  $("questShort").textContent="MISSIONE: "+questShort[state.quest];
+  $("inventoryText").textContent="BORSA · "+state.inventory.length+" OGGETTI";
+}
+function gainXP(amount){
+  state.xp+=amount;
+  while(state.xp>=100){state.xp-=100;state.level++;state.maxHp+=12;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;logEvent("Andrea è salito al livello "+state.level+".");sfx("level");}
+  updateUI();
+}
+function checkFamily(){
+  if(state.quest===0 && state.talkedElena && state.talkedLeon){
+    state.quest=1; logEvent("Leon ed Elena ti hanno affidato la prima giornata di allenamento.");
+    showDialogue(["Leon si sistema il grembiule da fabbro e ti indica il cortile dietro la fucina. «Se vuoi imparare a proteggere qualcuno, comincia dalle basi. Vieni da me quando sei pronto».","Elena annuisce. «E ricordati: la forza senza attenzione non serve a nessuno»."],"ELENA E LEON");
+    updateUI(); saveState(false);
+  }
+}
+function interactNPC(npc){
+  sfx("confirm");
+  if(npc.id==="elena"){
+    if(state.quest===3 && !state.manaAwake){
+      showDialogue(["Elena posa una mano sulla tua. «La magia non si conquista con la forza. Ascolta il respiro, poi cerca il ritmo che senti sotto la pelle».","Una scintilla azzurra compare sul palmo. Il marchio risponde con un bagliore viola, poi torna silenzioso.","Hai risvegliato la Percezione del Mana. Ora puoi usare la magia con Q."],"ELENA",()=>{
+        state.manaAwake=true; state.quest=4; state.mp=state.maxMp;
+        state.skill=state.skill.filter(x=>x!=="Percezione del mana (latente)");state.skill.push("Scintilla arcana");
+        logEvent("Percezione del mana risvegliata.");gainXP(25);updateUI();saveState(false);
+      });
+    } else if(!state.talkedElena){
+      showDialogue(["Elena ti accoglie con un sorriso. «Andrea, oggi hai sei anni. Sei curioso di tutto e fai domande persino alle galline».","Ti sistema il mantello viola. «Qualunque strada sceglierai, ricorda che casa sarà sempre qui»."],"ELENA",()=>{
+        state.talkedElena=true;logEvent("Hai parlato con Elena.");gainXP(10);checkFamily();updateUI();saveState(false);
+      });
+    } else {
+      showDialogue(["«Non dimenticare di riposare e di ascoltare ciò che ti circonda», dice Elena. «Anche la magia ha bisogno di pazienza»."],"ELENA");
+    }
+  } else if(npc.id==="leon"){
+    if(state.quest===1){
+      showDialogue(["Leon ti conduce nel cortile della fucina. Un manichino di legno è pronto per l'allenamento.","«Piedi ben piantati. Guarda il bersaglio e non sprecare il movimento. Prova con la spada: premi SPAZIO o J».","Non è ancora il momento del Fendente Invisibile. Prima imparerai a controllare ogni singolo colpo."],"LEON",()=>{
+        state.quest=2;state.trained=false;dummy={x:760,y:462,hp:70,max:70,active:true,defeated:false};
+        state.inventory.push("Spada da allenamento");logEvent("È iniziato l'allenamento con Leon.");updateUI();saveState(false);
+      });
+    } else if(!state.talkedLeon){
+      showDialogue(["Leon interrompe il lavoro e ti saluta con un cenno. «Un giorno costruirò una spada degna di te. Ma prima dovrai imparare a usarla».","La sua voce è severa, ma nei suoi occhi riconosci orgoglio."],"LEON",()=>{
+        state.talkedLeon=true;logEvent("Hai parlato con Leon.");gainXP(10);checkFamily();updateUI();saveState(false);
+      });
+    } else {
+      showDialogue(["«La lama segue il braccio, ma il braccio segue la mente», dice Leon. «Non avere fretta di imparare le tecniche più difficili»."],"LEON");
+    }
+  } else {
+    showDialogue(["Sera, una viaggiatrice che vive a Lyth, indica il sentiero orientale. «Il bosco è tranquillo, ma al tramonto si vedono luci che non appartengono alle lucciole».","«Vicino alle rovine c'è un altare più antico del villaggio. Nessuno sa chi l'abbia costruito»."],"SERA");
+  }
+}
+function interact(){
+  if(mode!=="game" || !$("dialogueBox").hidden) return;
+  if(state.map==="village"){
+    let closest=null,dist=100;
+    npcList.forEach(n=>{const d=Math.hypot(n.x-hero.x,n.y-hero.y);if(d<dist){dist=d;closest=n;}});
+    if(closest){interactNPC(closest);return;}
+    if(dummy.active && Math.hypot(dummy.x-hero.x,dummy.y-hero.y)<82){showDialogue(["«Concentrati e colpisci quando sei a distanza», ricorda Leon dalla soglia della fucina."],"LEON");return;}
+    if(state.quest>=4 && hero.x>1120 && hero.y>390){
+      showDialogue(["Il sentiero oltre il villaggio scende verso il Bosco di Lyth. Tra i rami filtra una luce azzurra.","È il momento di scoprire da dove proviene."],"NARRATORE",()=>{
+        changeMap("forest",true);toast("Nuova area: Bosco di Lyth.");saveState(false);
+      });return;
+    }
+  } else {
+    if(state.quest===6 && Math.hypot(1110-hero.x,350-hero.y)<105){
+      showDialogue(["L'altare è composto da pietre nere, incise con lo stesso rombo che porti sulla mano.","Quando ti avvicini, le incisioni si accendono. Una figura fatta di luce appare per un istante: un guerriero con una spada rivolta verso il cielo.","«Erede del Primo… la lama non si mostra a chi cerca gloria. Si mostra a chi sceglie di proteggere».","Il marchio pulsa. Oltre le due lune, qualcosa risponde al richiamo."],"VOCE DEL SIGILLO",()=>{
+        state.quest=7;state.inventory.push("Scheggia del Primo Sigillo");state.skill.push("Fendente Invisibile · bloccato");
+        logEvent("L'antico altare ha riconosciuto Andrea.");gainXP(60);updateUI();saveState(false);
+        $("endScreen").hidden=false;mode="ending";sfx("level");
+      });return;
+    }
+  }
+  toast("Non c'è nessuno abbastanza vicino. Avvicinati e premi E.");
+}
+function startAttack(){
+  if(mode!=="game"||!$("dialogueBox").hidden||attackCooldown>0)return;
+  attackCooldown=.38;hero.attack=.22;sfx("sword");
+  if(state.map==="village" && dummy.active && !dummy.defeated){
+    const dx=dummy.x-hero.x;
+    if(Math.abs(dx)<100 && Math.sign(dx||1)===hero.face){
+      dummy.hp=Math.max(0,dummy.hp-25);toast("Colpo preciso!");if(dummy.hp===0){
+        dummy.active=false;dummy.defeated=true;state.trained=true;state.quest=3;
+        state.skill.push("Taglio preciso");logEvent("Hai completato l'allenamento con Leon.");
+        showDialogue(["Il manichino oscilla e si ferma. Leon annuisce. «Bene. Hai imparato a controllare il colpo, non solo a lanciarlo».","«Adesso vai da Elena. Il tuo marchio reagisce al mana: è ora di capire perché»."],"LEON",()=>{
+          gainXP(45);updateUI();saveState(false);
+        });
+      }
+    } else toast("Sei troppo lontano o stai guardando dalla parte sbagliata.");
+  } else if(state.map==="forest"){
+    const enemy=enemies.find(e=>e.alive && Math.hypot(e.x-hero.x,e.y-hero.y)<88 && Math.sign(e.x-hero.x||1)===hero.face);
+    if(enemy){damageEnemy(enemy,26);}
+    else toast("Il colpo non raggiunge nessun bersaglio.");
+  } else toast("La spada da allenamento è pronta. Cerca il bersaglio nel cortile.");
+}
+function damageEnemy(enemy,damage){
+  enemy.hp=Math.max(0,enemy.hp-damage);enemy.flash=.18;sfx("hit");
+  if(enemy.hp===0){enemy.alive=false;state.kills++;gainXP(18);logEvent("Una scintilla oscura è stata dispersa.");toast("Avversario sconfitto · +18 EXP");}
+  if(state.map==="forest" && enemies.every(e=>!e.alive) && state.quest===5){
+    state.quest=6;logEvent("La radura è libera dalle scintille oscure.");showDialogue(["Le ultime luci oscure si dissolvono. Il bosco torna silenzioso.","Al centro della radura, un altare di pietra nera si illumina al tuo arrivo. Il marchio sulla mano risponde."],"NARRATORE",()=>{updateUI();saveState(false);});
+  }
+  updateUI();
+}
+function castMagic(){
+  if(mode!=="game"||!$("dialogueBox").hidden||magicCooldown>0)return;
+  if(!state.manaAwake){toast("La magia non è ancora risvegliata. Parla con Elena.");return;}
+  if(state.mp<18){toast("Mana insufficiente.");return;}
+  state.mp-=18;magicCooldown=.48;projectiles.push({x:hero.x+hero.face*22,y:hero.y-25,vx:hero.face*390,life:1.7});sfx("magic");updateUI();
+}
+function dash(){
+  if(mode!=="game"||!$("dialogueBox").hidden||dashCooldown>0)return;
+  const dx=(keys.has("arrowleft")||keys.has("a")?-1:0)+(keys.has("arrowright")||keys.has("d")?1:0);
+  const dy=(keys.has("arrowup")||keys.has("w")?-1:0)+(keys.has("arrowdown")||keys.has("s")?1:0);
+  const dirX=dx||hero.face,dirY=dy;
+  hero.x=clamp(hero.x+dirX*88,22,MAP_W*TILE-22);hero.y=clamp(hero.y+dirY*88,42,MAP_H*TILE-22);
+  hero.invuln=.32;hero.dash=.22;dashCooldown=.8;sfx("step");
+}
+function nearestQuestMarker(){
+  if(state.map==="village" && state.quest===1)return {x:600,y:415};
+  if(state.map==="village" && state.quest>=4)return {x:1195,y:465};
+  if(state.map==="forest" && state.quest===6)return {x:1110,y:350};
+  return null;
+}
+function collision(x,y){
+  if(x<18||y<40||x>MAP_W*TILE-18||y>MAP_H*TILE-20)return true;
+  const blocks=state.map==="village"?blockedVillage:blockedForest;
+  return blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
+}
+function moveHero(dt){
+  let dx=0,dy=0;
+  if(keys.has("arrowleft")||keys.has("a"))dx--;
+  if(keys.has("arrowright")||keys.has("d"))dx++;
+  if(keys.has("arrowup")||keys.has("w"))dy--;
+  if(keys.has("arrowdown")||keys.has("s"))dy++;
+  if(dx||dy){
+    const len=Math.hypot(dx,dy);dx/=len;dy/=len;hero.face=dx?Math.sign(dx):hero.face;hero.walk+=dt*10;
+    const nx=hero.x+dx*154*dt,ny=hero.y+dy*154*dt;
+    if(!collision(nx,hero.y))hero.x=nx;
+    if(!collision(hero.x,ny))hero.y=ny;
+  }
+  if(state.map==="village" && state.quest>=4 && hero.x>1170 && hero.y>390){
+    showDialogue(["Lasci le ultime case alle spalle. Il sentiero si inoltra tra alberi sempre più fitti."],"NARRATORE",()=>{changeMap("forest",true);});
+  }
+}
+function updateEnemies(dt){
+  enemies.forEach(e=>{
+    if(!e.alive)return;
+    const d=Math.hypot(hero.x-e.x,hero.y-e.y);
+    if(d<255 && d>30){
+      const vx=(hero.x-e.x)/d,vy=(hero.y-e.y)/d;
+      e.x+=vx*27*dt;e.y+=vy*27*dt;
+    }
+    e.phase+=dt*4;e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
+    if(d<34 && e.cool<=0 && hero.invuln<=0){
+      state.hp=Math.max(0,state.hp-8);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");updateUI();
+      if(state.hp===0){
+        state.hp=state.maxHp;hero.x=90;hero.y=465;state.x=hero.x;state.y=hero.y;
+        showDialogue(["Le scintille oscure ti costringono a ritirarti. Ritrovi le forze sul sentiero, poco lontano dalla radura.","Puoi riprovare: le creature rimaste ti attendono."],"NARRATORE",()=>{updateUI();});
+      }
+    }
+  });
+  for(let i=projectiles.length-1;i>=0;i--){
+    const p=projectiles[i];p.x+=p.vx*dt;p.life-=dt;
+    const target=enemies.find(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<22);
+    if(target){damageEnemy(target,38);p.life=0;}
+    if(p.life<=0||p.x<0||p.x>MAP_W*TILE)projectiles.splice(i,1);
+  }
+  state.mp=Math.min(state.maxMp,state.mp+4*dt);
+}
+function drawPixelPerson(x,y,palette,frame,face){
+  const px=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x+a),Math.round(y+b),w,h);};
+  ctx.fillStyle="#10131d88";ctx.fillRect(x-12,y-2,24,5);
+  px(-8,-31,16,15,palette.coat);px(-10,-19,8,15,palette.coatDark);px(2,-19,8,15,palette.coatDark);
+  px(-7,-16,5,11,"#29253b");px(3,-16,5,11,"#29253b");
+  px(-7,-43,14,13,palette.skin);px(-9,-47,18,8,palette.hair);
+  px(-9,-42,4,8,palette.hair);px(5,-44,4,7,palette.hair);
+  px(face>=0?2:-5,-38,3,3,palette.eye);
+  px(-2,-24,4,4,palette.trim);px(-1,-30,3,5,palette.trim);
+  if(frame){px(-10,-15,6,3,palette.trim);px(4,-15,6,3,palette.trim);}
+}
+function drawHero(){
+  const palette={coat:"#49396b",coatDark:"#26233e",skin:"#e9bd9c",hair:"#10111d",eye:"#66d5f3",trim:"#bda0e8"};
+  drawPixelPerson(hero.x,hero.y,palette,Math.floor(hero.walk)%2,hero.face);
+  ctx.fillStyle="#b49ae8";ctx.fillRect(hero.x-2,hero.y-23,4,4);
+  if(hero.attack>0){
+    ctx.strokeStyle="#d8efff";ctx.lineWidth=4;ctx.beginPath();
+    ctx.arc(hero.x+hero.face*19,hero.y-29,29,hero.face>0?-1.35:-1.8,hero.face>0?.55:2.1,hero.face<0);ctx.stroke();
+    ctx.fillStyle="#f1e9d4";ctx.fillRect(hero.x+hero.face*22-2,hero.y-54,4,26);
+  }
+  if(hero.dash>0){ctx.fillStyle="#bba0e6aa";ctx.fillRect(hero.x-24,hero.y-24,12,22);ctx.fillRect(hero.x-43,hero.y-18,10,16);}
+}
+function drawNpc(npc){
+  const palettes={
+    elena:{coat:"#728a91",coatDark:"#425e68",skin:"#edc7ad",hair:"#925d49",eye:"#6cb9d0",trim:"#d6c6a6"},
+    leon:{coat:"#9a6348",coatDark:"#5b3e39",skin:"#d9a77e",hair:"#51403b",eye:"#91c9ce",trim:"#d9ab6e"},
+    sera:{coat:"#637b65",coatDark:"#3a5746",skin:"#c99470",hair:"#cab27d",eye:"#8cdae3",trim:"#d9c99c"}
   };
-  let state = load();
-  const $ = id => document.getElementById(id);
-  function load(){ try { const saved=JSON.parse(localStorage.getItem(KEY)); return saved ? {...structuredClone(initial),...saved,stats:{...initial.stats,...saved.stats}} : structuredClone(initial); } catch { return structuredClone(initial); } }
-  function save(){ localStorage.setItem(KEY,JSON.stringify(state)); $("saveState").textContent="● Salvato"; setTimeout(()=>$("saveState").textContent="● Salvataggio locale",1200); }
-  function render(){
-    const chapter=chapters[Math.min(state.chapter,chapters.length-1)];
-    $("playerName").textContent=state.name; $("age").textContent=state.ageMonths<12?state.ageMonths+" mesi":Math.floor(state.ageMonths/12)+" anni";
-    $("chapterTitle").textContent=chapter.title; $("location").textContent=chapter.location; $("timeLabel").textContent=chapter.time;
-    $("xpText").textContent=state.xp+" / 100"; $("xpBar").style.width=Math.min(100,state.xp)+"%";
-    const labels=[["❤ Vitalità","vitality"],["✧ Mana","mana"],["⚔ Forza","strength"],["➶ Agilità","agility"],["◈ Controllo","control"]];
-    $("stats").innerHTML=labels.map(([label,key])=>'<div class="stat"><span>'+label+'</span><b>'+state.stats[key]+'</b></div>').join("");
-    $("eventLog").innerHTML=state.events.slice(-5).reverse().map(e=>'<p><i></i>'+escapeHtml(e)+'</p>').join("");
-    const buttons=[...document.querySelectorAll(".choice")]; buttons.forEach(b=>b.disabled=state.chapter>=chapters.length);
-    save();
+  drawPixelPerson(npc.x,npc.y,palettes[npc.id],0,1);
+  ctx.fillStyle="#f1e8d2";ctx.font="10px Courier New";ctx.textAlign="center";ctx.fillText(npc.name,npc.x,npc.y-55);
+}
+function drawTree(tx,ty,forest){
+  const x=tx*TILE,y=ty*TILE;
+  ctx.fillStyle="#151c25";ctx.fillRect(x+12,y+16,9,23);
+  ctx.fillStyle=forest?"#244a45":"#315d4a";ctx.fillRect(x+2,y+2,29,21);
+  ctx.fillStyle=forest?"#376c59":"#447859";ctx.fillRect(x+7,y-4,18,25);
+  ctx.fillStyle=forest?"#59846b":"#6c9860";ctx.fillRect(x+8,y+1,7,5);
+  ctx.fillStyle="#7a9e70";ctx.fillRect(x+20,y+8,4,4);
+  ctx.fillStyle="#1d382f";ctx.fillRect(x+3,y+17,5,5);
+}
+function drawHouse(x,y,w,h,smith){
+  ctx.fillStyle="#121725";ctx.fillRect(x-5,y+h-3,w+10,11);
+  ctx.fillStyle=smith?"#75634c":"#9d8269";ctx.fillRect(x,y+24,w,h-24);
+  ctx.fillStyle=smith?"#514c4c":"#65526a";
+  ctx.beginPath();ctx.moveTo(x-12,y+30);ctx.lineTo(x+w/2,y-18);ctx.lineTo(x+w+12,y+30);ctx.closePath();ctx.fill();
+  ctx.fillStyle=smith?"#8e7357":"#ad8e75";ctx.fillRect(x+8,y+31,w-16,h-39);
+  ctx.fillStyle="#46364c";ctx.fillRect(x+w/2-13,y+h-48,26,48);
+  ctx.fillStyle="#d3ac6f";ctx.fillRect(x+w/2+7,y+h-26,3,3);
+  ctx.fillStyle="#8ac4d2";ctx.fillRect(x+17,y+43,19,17);ctx.fillRect(x+w-36,y+43,19,17);
+  ctx.fillStyle="#314b59";ctx.fillRect(x+25,y+43,3,17);ctx.fillRect(x+17,y+50,19,3);
+  ctx.fillStyle="#d7bb8b";ctx.fillRect(x+7,y+24,w-14,4);
+  if(smith){ctx.fillStyle="#ef9a52";ctx.fillRect(x+w-25,y+h-40,12,14);ctx.fillStyle="#ffe09a";ctx.fillRect(x+w-22,y+h-38,6,8);}
+  ctx.fillStyle="#efe1bd";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText(smith?"FUCINA DI LEON":"CASA DI FAMIGLIA",x+w/2,y+h+14);
+}
+function drawTile(x,y,forest){
+  const seed=(x*73+y*131+(forest?917:17))%11;
+  ctx.fillStyle=forest?(seed<3?"#284b46":"#315b4b"):(seed<3?"#527d52":"#5d8959");
+  ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+  if(seed===4||seed===8){ctx.fillStyle=forest?"#426c56":"#78a766";ctx.fillRect(x*TILE+8,y*TILE+10,3,3);ctx.fillRect(x*TILE+22,y*TILE+22,3,3);}
+  const path=forest?(y>=14&&y<=16 || (x>=32&&y>=10&&y<=16)):(y>=13&&y<=16 || (x>=6&&x<=7&&y>=8&&y<=14) || (x>=17&&x<=18&&y>=8&&y<=14) || (x>=28&&x<=36&&y>=13&&y<=15));
+  if(path){
+    ctx.fillStyle=forest?"#897455":"#a68b64";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+    ctx.fillStyle="#c6a879";ctx.fillRect(x*TILE+5,y*TILE+6,5,3);ctx.fillRect(x*TILE+21,y*TILE+23,4,3);
+    ctx.fillStyle="#745f4d";ctx.fillRect(x*TILE+14,y*TILE+15,3,2);
   }
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200);}
-  function choose(key){
-    if(state.chapter>=chapters.length){toast("Questa demo termina qui: nuovi capitoli arriveranno presto.");return;}
-    const scene=scenes[key]||scenes.custom;
-    $("storyText").innerHTML=scene.text.map((p,i)=>'<p class="'+(i===0?'dropcap':'')+'">'+escapeHtml(p)+'</p>').join("");
-    state.xp+=scene.xp; state.stats[scene.stat]+=scene.amount; if(scene.flag&&!state.flags.includes(scene.flag))state.flags.push(scene.flag);
-    state.events.push(scene.event); state.chapter=scene.next; state.day+=11;
-    if(state.xp>=100){state.xp-=100;state.ageMonths=2;state.stats.vitality+=1;state.events.push("La crescita naturale ha rafforzato Andrea.");}
-    render();
-    const chapter=chapters[Math.min(state.chapter,chapters.length-1)];
-    $("chapterTitle").textContent=chapter.title;$("location").textContent=chapter.location;$("timeLabel").textContent=chapter.time;
-    toast("Esperienza ottenuta · "+scene.xp+" XP");
-    if(state.chapter===1){
-      document.querySelectorAll(".choice").forEach((b,i)=>{const data=[["observe","Ascoltare i suoni della casa","Riconosci le voci e i ritmi quotidiani."],["mana","Seguire la scintilla azzurra","Prova a percepire di nuovo il mana."],["family","Cercare i tuoi genitori","Il legame familiare può diventare una forza."],["hide","Tenere il marchio coperto","Continua a proteggere il tuo segreto."]][i];b.dataset.choice=data[0];b.querySelector("b").textContent=data[1];b.querySelector("small").textContent=data[2];});
-    } else if(state.chapter>=chapters.length){$("choices").innerHTML='<div class="quest-card"><b>Fine del prologo</b><p>La prossima versione aggiungerà la crescita, la casa e i primi anni di allenamento.</p></div>';}
-    save();
+  if(!forest && x>=22&&x<=24&&y>=8&&y<=10){ctx.fillStyle="#4a8ba0";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);ctx.fillStyle="#83c2ce";ctx.fillRect(x*TILE+5,y*TILE+5,9,3);}
+  if(forest && ((x===20&&y===11)||(x===21&&y===11)||(x===20&&y===12))){ctx.fillStyle="#416f7e";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);}
+}
+function drawDummy(){
+  if(!dummy.active)return;
+  const x=dummy.x,y=dummy.y;
+  ctx.fillStyle="#171821";ctx.fillRect(x-5,y-3,10,5);
+  ctx.fillStyle="#96714d";ctx.fillRect(x-5,y-57,10,53);ctx.fillRect(x-23,y-48,46,8);
+  ctx.fillStyle="#553c39";ctx.fillRect(x-13,y-69,26,13);
+  ctx.fillStyle="#d4ae76";ctx.fillRect(x-2,y-67,4,8);ctx.fillRect(x-29,y-51,5,8);ctx.fillRect(x+24,y-51,5,8);
+  ctx.fillStyle="#e8d6ac";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText("BERSAGLIO",x,y-78);
+  ctx.fillStyle="#191622";ctx.fillRect(x-25,y-88,50,5);ctx.fillStyle="#d77e7e";ctx.fillRect(x-24,y-87,48*dummy.hp/dummy.max,3);
+}
+function drawWisp(e){
+  const pulse=Math.sin(e.phase)*3;
+  const x=e.x,y=e.y+pulse;
+  ctx.fillStyle="#16263099";ctx.fillRect(x-13,y-3,26,6);
+  ctx.fillStyle=e.flash>0?"#f5f3dd":"#5c9db1";
+  ctx.fillRect(x-9,y-25,18,19);ctx.fillRect(x-14,y-19,28,10);
+  ctx.fillStyle="#a9e9ea";ctx.fillRect(x-5,y-20,4,4);ctx.fillRect(x+3,y-20,4,4);
+  ctx.fillStyle="#d2f3e8";ctx.fillRect(x-3,y-9,6,5);
+  ctx.fillStyle="#162c45";ctx.fillRect(x-5,y-2,4,5);ctx.fillRect(x+2,y-2,4,5);
+  ctx.fillStyle="#f0ead4";ctx.fillRect(x-22,y-42,44,4);ctx.fillStyle="#d77e7e";ctx.fillRect(x-21,y-41,42*e.hp/e.max,2);
+}
+function drawAltar(){
+  const x=1110,y=350;
+  ctx.fillStyle="#17202b";ctx.fillRect(x-40,y+6,80,24);
+  ctx.fillStyle="#596477";ctx.fillRect(x-34,y-5,68,16);ctx.fillRect(x-25,y-20,50,15);
+  ctx.fillStyle="#20283b";ctx.fillRect(x-17,y-47,34,29);
+  ctx.fillStyle="#ac89df";ctx.fillRect(x-3,y-40,6,22);ctx.fillRect(x-12,y-32,24,6);
+  ctx.fillStyle="#d5c7f5";ctx.fillRect(x-2,y-54,4,4);
+  ctx.fillStyle="#f0dfb8";ctx.font="10px Courier New";ctx.textAlign="center";ctx.fillText("ALTARE ANTICO",x,y+45);
+}
+function drawWorld(){
+  const forest=state.map==="forest";
+  const cameraX=clamp(hero.x-VIEW_W/2,0,MAP_W*TILE-VIEW_W);
+  const cameraY=clamp(hero.y-VIEW_H/2,0,MAP_H*TILE-VIEW_H);
+  ctx.save();ctx.translate(-Math.floor(cameraX),-Math.floor(cameraY));
+  for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++)drawTile(x,y,forest);
+  if(forest){
+    forestTrees.forEach(([x,y])=>drawTree(x,y,true));
+    drawAltar();
+    ctx.fillStyle="#d8c690";ctx.fillRect(1195,444,8,65);ctx.fillRect(1174,455,49,6);
+    enemies.forEach(e=>{if(e.alive)drawWisp(e);});
+    projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
+  }else{
+    villageTrees.forEach(([x,y])=>drawTree(x,y,false));
+    drawHouse(160,170,155,155,false);drawHouse(520,170,170,155,true);
+    ctx.fillStyle="#879c9c";ctx.fillRect(730,362,70,42);ctx.fillStyle="#c8d6c1";ctx.fillRect(743,370,44,23);
+    npcList.forEach(drawNpc);drawDummy();
+    ctx.fillStyle="#8d7b5c";ctx.fillRect(1174,440,40,66);ctx.fillStyle="#d6c28a";ctx.fillRect(1182,448,23,50);
+    ctx.fillStyle="#f0e2bd";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText("BOSCO",1195,430);
   }
-  document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.choice)));
-  $("customBtn").addEventListener("click",()=>{const v=$("customAction").value.trim();if(!v){toast("Scrivi prima la tua azione.");return;}choose("custom");state.events.push("Azione: "+v);$("customAction").value="";render();});
-  $("customAction").addEventListener("keydown",e=>{if(e.key==="Enter")$("customBtn").click();});
-  $("resetBtn").addEventListener("click",()=>{if(confirm("Vuoi iniziare una nuova partita? Il salvataggio attuale verrà cancellato.")){state=structuredClone(initial);$("storyText").innerHTML='<p class="dropcap">Il primo respiro nel nuovo mondo è leggero, quasi un sussurro.</p><p>La luce del mattino filtra dalle tende di una piccola casa di pietra. Tra le braccia di Elena, un neonato apre gli occhi: sono di un azzurro intenso.</p><p>Accanto a lei, Leon osserva il bambino. Sulla tua mano destra riposa un piccolo rombo scuro, simile a un sigillo.</p>'; $("choices").innerHTML='<button class="choice" data-choice="observe"><span class="choice-key">A</span><span><b>Osservare in silenzio</b><small>Studia volti, voci e dettagli della nuova casa.</small></span><i>↗</i></button><button class="choice" data-choice="mana"><span class="choice-key">B</span><span><b>Concentrarsi sul mana</b><small>Cerca di percepire l’energia che lo circonda.</small></span><i>↗</i></button><button class="choice" data-choice="family"><span class="choice-key">C</span><span><b>Cercare il calore della famiglia</b><small>Stringi il dito di tuo padre e ascolta tua madre.</small></span><i>↗</i></button><button class="choice" data-choice="hide"><span class="choice-key">D</span><span><b>Nascondere ogni stranezza</b><small>Non attirare attenzioni sul marchio o sui ricordi.</small></span><i>↗</i></button>';$("choices").querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.choice)));render();toast("Nuova partita iniziata.");}});
-  $("soundBtn").addEventListener("click",()=>{state.sound=!state.sound;toast(state.sound?"Effetti sonori: attivi in una prossima versione":"Effetti sonori: disattivati");});
-  render();
+  drawHero();
+  const marker=nearestQuestMarker();
+  if(marker){
+    const bob=Math.sin(performance.now()/190)*4;
+    ctx.fillStyle="#f8da8e";ctx.fillRect(marker.x-3,marker.y-67+bob,6,6);ctx.fillRect(marker.x-7,marker.y-63+bob,14,3);
+  }
+  ctx.restore();
+  const grad=ctx.createLinearGradient(0,0,0,VIEW_H);grad.addColorStop(0,"#101a2800");grad.addColorStop(1,"#070b1580");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,VIEW_W,VIEW_H);
+}
+function drawTitleBackdrop(time){
+  ctx.fillStyle="#172238";ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  ctx.fillStyle="#283752";ctx.fillRect(0,330,VIEW_W,210);
+  ctx.fillStyle="#394b61";
+  for(let i=0;i<8;i++){const x=i*150-20;ctx.beginPath();ctx.moveTo(x,350);ctx.lineTo(x+65,110+(i%3)*26);ctx.lineTo(x+160,350);ctx.fill();}
+  ctx.fillStyle="#f1e1c4";ctx.beginPath();ctx.arc(740,120,40,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#b3a5cc";ctx.beginPath();ctx.arc(825,160,20,0,Math.PI*2);ctx.fill();
+  for(let i=0;i<20;i++){const x=(i*173)%960,y=(i*97)%300;ctx.fillStyle="#f0d99c";ctx.fillRect(x,y,2,2);}
+  const pulse=4+Math.sin(time/500)*3;ctx.fillStyle="#6b4c83";ctx.fillRect(453,305,54,130+pulse);
+  ctx.fillStyle="#c2a1e9";ctx.fillRect(476,281,8,27);ctx.fillRect(462,295,36,6);
+}
+function draw(time){
+  ctx.imageSmoothingEnabled=false;
+  if(mode==="title"){drawTitleBackdrop(time);}
+  else if(mode==="game"||mode==="ending"){drawWorld();}
+  else {drawTitleBackdrop(time);}
+}
+function loop(time){
+  const dt=Math.min(.04,(time-previous)/1000||0);previous=time;
+  if(mode==="game" && $("dialogueBox").hidden){
+    moveHero(dt);
+    attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);
+    hero.attack=Math.max(0,hero.attack-dt);hero.dash=Math.max(0,hero.dash-dt);hero.hurt=Math.max(0,hero.hurt-dt);hero.invuln=Math.max(0,hero.invuln-dt);
+    if(state.map==="forest")updateEnemies(dt);
+    if(state.map==="village" && dummy.active){/* training dummy waits for the player's strikes */}
+    uiClock+=dt;if(uiClock>.18){uiClock=0;updateUI();}
+    if(Math.random()<.01 && (keys.size>0))sfx("step");
+  }
+  draw(time);
+  requestAnimationFrame(loop);
+}
+function startAction(action){
+  if(action==="attack")startAttack();
+  else if(action==="magic")castMagic();
+  else if(action==="dash")dash();
+  else if(action==="interact")interact();
+}
+window.addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
+  if(k==="enter" && !$("dialogueBox").hidden){nextDialogue();return;}
+  if(k==="escape" && mode==="game") {showDialogue(["La partita viene salvata automaticamente. Puoi continuare quando vuoi."],"PAUSA");return;}
+  if(mode!=="game"||!$("dialogueBox").hidden)return;
+  keys.add(k);
+  if(k===" "||k==="j")startAction("attack");
+  if(k==="q"||k==="k")startAction("magic");
+  if(k==="e")startAction("interact");
+  if(k==="shift"||k==="l")startAction("dash");
+});
+window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener("blur",()=>keys.clear());
+$("newGameBtn").addEventListener("click",newGame);
+$("continueBtn").addEventListener("click",continueGame);
+$("nextDialogue").addEventListener("click",nextDialogue);
+$("soundBtn").addEventListener("click",toggleSound);
+$("saveBtn").addEventListener("click",()=>saveState(true));
+$("helpBtn").addEventListener("click",()=>showDialogue([
+  "MOVIMENTO: WASD oppure FRECCE DIREZIONALI.",
+  "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT.",
+  "Su telefono usa i pulsanti touch sotto la mappa. La musica e gli effetti si attivano dal pulsante AUDIO.",
+  "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
+],"COMANDI"));
+$("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;mode="title";$("location").textContent="Schermata del titolo";});
+$("keepPlayingBtn").addEventListener("click",()=>{$("endScreen").hidden=true;mode="game";});
+document.querySelectorAll("[data-hold]").forEach(btn=>{
+  const k=btn.dataset.hold;
+  btn.addEventListener("pointerdown",e=>{e.preventDefault();btn.setPointerCapture?.(e.pointerId);keys.add(k);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>btn.addEventListener(ev,()=>keys.delete(k)));
+});
+document.querySelectorAll("[data-tap]").forEach(btn=>btn.addEventListener("pointerdown",e=>{e.preventDefault();startAction(btn.dataset.tap);}));
+$("dialogueBox").hidden=true;
+$("endScreen").hidden=true;
+$("continueBtn").hidden=!localStorage.getItem(SAVE_KEY);
+$("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
+updateUI();
+requestAnimationFrame(loop);
 })();
