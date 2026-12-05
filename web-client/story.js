@@ -127,6 +127,29 @@ const microTypes=[
 {type:"explore",label:"RAPIDA · SCOPERTA",target:1,reward:14,duration:"~6 MIN"},
 {type:"technique",label:"RAPIDA · PRATICA",target:3,reward:15,duration:"~7 MIN"}
 ];
+const microDescriptions=[
+ ["Raccogli due pagnotte calde dalla casa comune e consegnale alle famiglie vicino alla fucina.","Aiuta Leon a recuperare due messaggi lasciati tra i ferri della forgia.","Chiedi a Elena di preparare una lanterna per il sentiero e porta gli ingredienti necessari.","Segui le impronte dietro la fucina: qualcuno ha lasciato un piccolo pacco vicino al muro.","Aiuta Sera a preparare due sentinelle per il primo tratto del bosco."],
+ ["Raccogli due erbe resistenti alla bruma vicino al ponte vecchio.","Allontana due predatori di bruma che si avvicinano al sentiero dei viandanti.","Chiedi a Sera chi ha lasciato il nastro azzurro sul parapetto.","Trova la seconda impronta che scompare tra i due tronchi piegati.","Esercitati con tre scatti brevi per attraversare la nebbia senza perdere l'orientamento."],
+ ["Raccogli due schegge di pietra incise vicino alla meridiana.","Sconfiggi due sentinelle che impediscono agli archivisti di entrare nella sala laterale.","Chiedi a Mira perché il nome sulla parete è stato raschiato via.","Raggiungi la stanza laterale e annota il simbolo inciso sulla soglia.","Esegui tre attacchi precisi sul bersaglio di pietra senza colpire il meccanismo."],
+ ["Recupera due pezzi di ottone per lucidare la campana del quartiere basso.","Allontana due ombre risonanti dal tetto del portinaio.","Chiedi al custode del portico quale campana non suona da più tempo.","Raggiungi il tetto più alto e osserva il battaglio della settima campana.","Ripeti tre sequenze spada-magia per seguire il ritmo delle campane."],
+ ["Raccogli due brocche d'acqua pulita per la casa di Liora.","Allontana due predoni di marea dal mulino del villaggio.","Parla con il pescatore stanco e ascolta perché non vuole più uscire in barca.","Raggiungi la chiusa minore e controlla il segno lasciato sulla paratoia.","Usa tre magie leggere per muovere l'acqua senza danneggiare il canale."],
+ ["Raccogli due semi argentati per il vivaio di Nyra.","Sconfiggi due spine erranti che bloccano la radura dei guardaboschi.","Chiedi al guardaboschi quale albero non produce più foglie.","Trova la radura nascosta seguendo le radici che formano un arco.","Esercitati con tre schivate per muoverti tra le radici senza calpestare i germogli."],
+ ["Raccogli due schegge di minerale per il turno di Tarek.","Sconfiggi due costrutti ferrei che si sono staccati dal binario.","Parla con i minatori alla mensa e chiedi cosa hanno sentito nei tunnel.","Raggiungi il binario dimenticato e recupera il numero inciso sul carrello.","Ripeti tre colpi controllati sull'incudine di prova senza sprecare energia."],
+ ["Raccogli due piume conduttrici per la vela di Eris.","Sconfiggi due spiriti di corrente che disturbano la piattaforma di atterraggio.","Consegna la lettera di Eris al pilota che attende sulla terrazza.","Raggiungi la terrazza alta e osserva da dove arriva il vento contrario.","Esegui tre scatti tra le piattaforme per allenare l'equilibrio in volo."],
+ ["Raccogli due frammenti di vetro blu per la borraccia di Samir.","Sconfiggi due custodi delle dune che sorvegliano la pista del mercante.","Chiedi al mercante stanco perché evita l'ombra della duna orientale.","Raggiungi l'ombra della duna e trova il riflesso che non segue il sole.","Allinea tre proiettili magici con il riflesso della lente."],
+ ["Raccogli due gocce d'inchiostro di quarzo per la pagina mancante.","Sconfiggi due custodi delle pergamene che si sono svegliati nella scala segreta.","Parla con l'archivista e chiedi quale memoria non è mai stata registrata.","Raggiungi la scala segreta e leggi la frase sul gradino più basso.","Esegui tre fendenti controllati per riprodurre la forma del simbolo."],
+ ["Raccogli due schegge di vetro lunare per Ayla.","Sconfiggi due echi crepuscolari sul crinale freddo.","Chiedi all'osservatore anziano quale luna ha smesso di brillare per prima.","Raggiungi il crinale e allinea il prisma con la luce della luna minore.","Mantieni il mana stabile per tre lanci consecutivi."],
+ ["Raccogli due conchiglie sonore per la nave di Neris.","Sconfiggi due predoni delle correnti vicino alla scogliera mobile.","Parla con il mozzo disperso e ricostruisci la rotta che ha seguito.","Raggiungi la scogliera mobile e trova il segnale lasciato sullo scafo.","Esegui tre schivate sul ponte per seguire il ritmo delle onde."],
+ ["Raccogli due sigilli di cera per il messaggio tra i regni.","Sconfiggi due sentinelle dissonanti all'avamposto orientale.","Chiedi al messaggero stanco quale delegazione non ha ancora risposto.","Raggiungi l'avamposto e registra il simbolo sulla guardia del portone.","Esegui tre contrattacchi controllati per allenare la difesa comune."],
+ ["Raccogli due ampolle d'olio per la lanterna di Vesper.","Sconfiggi due ombre del crepuscolo nella piazza senza alba.","Chiedi al custode del portico quale lanterna non è mai stata riaccesa.","Raggiungi la piazza e cerca il passo inciso nella pietra scura.","Attraversa tre zone d'ombra usando il mana senza spegnere la lanterna."],
+ ["Raccogli due frammenti di basalto per il sentiero di Rukh.","Sconfiggi due guardiani di cenere vicino alla grotta laterale.","Chiedi a Rukh perché evita il sentiero più caldo del cratere.","Raggiungi la grotta laterale e osserva le incisioni lasciate dal drago.","Esercitati con tre schivate al ritmo del respiro del vulcano."],
+ ["Raccogli due cristalli di allenamento per Elena e i maestri.","Sconfiggi due echi del duellante nel cortile orientale.","Parla con l'allievo in attesa e ascolta quale prova teme di più.","Raggiungi il cortile orientale e trova il simbolo della terza disciplina.","Esegui tre sequenze complete di spada, magia e scatto."],
+ ["Raccogli due frammenti della frase scolpita sul tempio.","Sconfiggi due custodi del giuramento nella sala senza ombra.","Ascolta la voce dell'eco e chiedi quale parte del giuramento manca.","Raggiungi la sala senza ombra e trova la seconda iscrizione.","Esegui tre fendenti con il mana al minimo per allenare il controllo."],
+ ["Raccogli due schegge dei pilastri per il quartiere alto.","Sconfiggi due frammenti del Vuoto vicino al rifugio dei cittadini.","Consegna il messaggio alla capitale al responsabile della guardia coordinata.","Raggiungi il quartiere alto e controlla il simbolo sul pilastro spento.","Esegui tre scatti e contrattacchi per preparare la difesa coordinata."],
+ ["Raccogli due frammenti astrali per il ricordo del sigillo.","Sconfiggi due frammenti astrali sul ponte sospeso.","Parla con la voce del compagno e ascolta il ricordo che non riconosce.","Raggiungi il ponte sospeso e trova il punto in cui il cielo sembra spezzato.","Mantieni una sequenza di tre magie senza far oscillare il nucleo."],
+ ["Raccogli due schegge della reliquia smarrita per l'ultima lettera.","Sconfiggi due custodi dell'Eclissi sulla terrazza delle lune.","Parla con il testimone silenzioso e chiedi cosa ricorda del Primo.","Raggiungi la terrazza delle lune e osserva il riflesso della seconda luna.","Esegui tre tecniche con il Fendente o con la lama ordinaria, secondo ciò che hai appreso."]
+];
+
 const routeNames={
 mercy:"Un rifugio per chi resta",
 truth:"La traccia dimenticata",
@@ -150,13 +173,12 @@ function dominant(){
 function save(){core.saveState(false);}
 function extraQuests(chapter){
  const region=game.chapters[chapter-1],names=microNames[chapter-1].split("|");
- const descriptions=[
- "Raccogli due risorse utili nei pressi di "+region.region+".",
- "Sconfiggi due "+region.enemy+" senza allontanarti dal sentiero.",
- "Parla con "+region.guide+" e consegna un breve messaggio.",
- "Raggiungi un punto d'interesse nascosto a "+region.region+".",
- "Usa tre volte una tecnica per allenare il controllo."
- ];
+ const descriptions=microDescriptions[chapter-1]||[];
+ if(chapter===2&&state.storyFlags.includes("mist-shattered"))descriptions[3]="Raggiungi il vecchio ponte e annota il punto in cui le memorie del cristallo si sono disperse.";
+ if(chapter===5&&state.storyFlags.includes("spring-used"))descriptions[2]="Parla con il pescatore e ascolta come il sacrificio della sorgente ha cambiato la sua famiglia.";
+ if(chapter===10&&state.storyFlags.includes("orthea-open-archive"))descriptions[2]="Parla con la nuova archivista pubblica e registra una testimonianza che mancava dal Codice.";
+ if(chapter===13&&state.storyFlags.includes("treaty-evidence-public"))descriptions[0]="Raccogli copie delle prove rese pubbliche e consegnale ai testimoni del confine.";
+ if(chapter===18&&state.storyFlags.includes("capital-evacuated"))descriptions[2]="Parla con una famiglia ospitata nel rifugio e annota cosa le serve per ripartire.";
  const quick=names.map((name,i)=>Object.assign({id:"c"+chapter+"-m"+(i+1),chapter,name,desc:descriptions[i],kind:"quick"},microTypes[i]));
  const route=dominant(),routeKey=({mercy:"mercy",nature:"mercy",sacrifice:"mercy",truth:"truth",memory:"truth",wisdom:"truth",unity:"unity",freedom:"unity",secrecy:"secrecy",resolve:"resolve",power:"resolve",protection:"resolve",trust:"unity",bond:"unity"})[route]||"unity";
  const idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4})[routeKey]??2;
