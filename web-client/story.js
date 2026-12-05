@@ -345,6 +345,43 @@ function chapterVariant(chapter){
   else if(state.storyFlags.includes("oath-open")){v.intro="Il giuramento è rimasto aperto alle generazioni future. L'Eclissi offre una soluzione definitiva, ma al prezzo della libertà di scelta.";v.mission="Respingi il patto dell'Eclissi e lascia ai regni il diritto di scegliere.";}
   else v.intro=friends>=5?"Gli alleati che ti hanno seguito sono arrivati al Trono delle Due Lune. "+trust.slice(0,4).join(", ")+" sono pronti a sostenerti, anche se non tutti la pensano allo stesso modo.":"Il Trono delle Due Lune è isolato. Alcuni alleati sono lontani e la decisione finale ricadrà soprattutto su Andrea.";
  }
+
+ // Decisions made in one kingdom reshape later expeditions elsewhere.
+ if(chapter===10){
+  if(state.storyFlags.includes("sahr-lens-exposed")){v.intro="La lente resa pubblica a Sahr ha portato a Orthea cartografi e testimoni indipendenti. Mira vuole confrontare le loro mappe con il Codice.";v.mission="Confronta le mappe di Sahr con le pagine di Orthea e trova la rotta cancellata.";}
+  else if(state.storyFlags.includes("sahr-lens-sold")){v.intro="La lente venduta a Sahr è finita nelle mani di un collezionista di Orthea. Mira teme che contenga la prova di una falsificazione.";v.mission="Rintraccia il collezionista e recupera la mappa prima che venga alterata.";}
+ }
+ if(chapter===12){
+  if(state.storyFlags.includes("aerth-new-route")){v.intro="La rotta alternativa di Aerth si collega alle correnti di Pelagia. Eris ha inviato coordinate che nessuna carta nautica aveva mai registrato.";v.mission="Segui le coordinate di Eris e apri una rotta sicura tra le isole erranti.";}
+  else if(state.storyFlags.includes("aerth-messenger-saved")){v.intro="Il messaggero salvato ad Aerth ha raggiunto Pelagia. Porta una richiesta di soccorso per una nave scomparsa.";v.mission="Trova la nave segnalata dal messaggero e recupera la sua bussola.";}
+ }
+ if(chapter===13){
+  if(state.storyFlags.includes("auralis-community")){v.intro="La rete di quartieri di Auralis ha inviato delegati al confine. Sono pronti a testimoniare insieme ai regni più piccoli.";v.mission="Organizza le delegazioni civili e presenta il patto dei quartieri al consiglio dei sette.";}
+  else if(state.storyFlags.includes("sylvar-seed-divided")){v.intro="Le tre parti del seme di Sylvar sono arrivate al confine. Ogni regno vuole custodirne una e teme che gli altri la usino come leva.";v.mission="Riunisci i custodi del seme e impedisci che la sua memoria diventi un'arma politica.";}
+  else if(state.storyFlags.includes("pelagia-charts-shared")){v.intro="Le carte condivise di Pelagia hanno rivelato una rotta usata dal sabotatore dei sigilli. Le delegazioni vogliono seguirla prima di firmare.";v.mission="Confronta le carte nautiche e identifica chi ha sabotato il patto dei sette.";}
+ }
+ if(chapter===17){
+  if(state.storyFlags.includes("valedorn-memory-opened")){v.intro="Il ricordo lunare di Valedorn contraddice una parte della memoria di Asterion. Il tempio reagisce alla discrepanza e apre un secondo archivio.";v.mission="Confronta il ricordo lunare con le incisioni del Primo e trova la testimonianza mancante.";}
+  else if(state.storyFlags.includes("valedorn-fragment-shared")){v.intro="I frammenti custoditi dai villaggi hanno formato una memoria collettiva. Il tempio riconosce le voci di chi ha partecipato alla ricostruzione.";v.mission="Riunisci le testimonianze dei villaggi e ricostruisci il giuramento originale.";}
+ }
+ if(chapter===18){
+  if(state.storyFlags.includes("spring-used")){v.intro="La sorgente sacrificata a Nymira non è stata ancora ripristinata. I villaggi chiedono che la capitale mantenga la promessa prima di ricevere aiuto.";v.mission="Invia soccorsi a Nymira e riattiva i pilastri senza dimenticare la sorgente contesa.";}
+  else if(state.storyFlags.includes("spring-spared")){v.intro="Nymira ha conservato la propria sorgente e invia acqua alla capitale. Liora chiede che i rifugiati non vengano lasciati indietro.";v.mission="Proteggi i rifugi e organizza una rotta d'acqua per i quartieri evacuati.";}
+  else if(state.storyFlags.includes("treaty-private-mediation")){v.intro="La mediazione privata del confine ha evitato una rottura aperta. Ora i delegati chiedono che la capitale mantenga gli accordi.";v.mission="Difendi i delegati e mantieni unito il patto mentre i pilastri si spengono.";}
+  else if(state.storyFlags.includes("treaty-evidence-held")){v.intro="Le prove segrete del sabotaggio non sono ancora state rese pubbliche. L'Araldo cerca di recuperarle durante il caos della capitale.";v.mission="Proteggi il dossier segreto e impedisci che venga cancellata la prova del sabotaggio.";}
+ }
+ if(chapter===19){
+  if(state.storyFlags.includes("conductor-claimed")){v.intro="Il nucleo di Bronzacava continua a risuonare nel marchio. Il Vuoto usa quella frequenza per raggiungere la memoria di Andrea.";v.mission="Spezza il collegamento tra il nucleo di Bronzacava e la soglia astrale.";}
+  else if(state.storyFlags.includes("noctis-consent")){v.intro="I ricordi condivisi con il consenso degli abitanti di Noctis hanno lasciato una traccia luminosa nella soglia astrale.";v.mission="Proteggi le memorie affidate volontariamente e apri il passaggio verso il Vuoto.";}
+  else if(state.storyFlags.includes("noctis-memories-sealed")){v.intro="Il sigillo dei ricordi di Noctis si è incrinato. Il Vuoto cerca di usare ciò che la città aveva scelto di proteggere.";v.mission="Rafforza il sigillo di Noctis prima di raggiungere il nucleo del Vuoto.";}
+  else if(state.storyFlags.includes("eidon-team-trial")){v.intro="La prova cooperativa di Eidon ha insegnato agli alleati a condividere il mana. Ora possono sostenere Andrea nella soglia astrale.";v.mission="Coordina i maestri e stabilizza i tre punti della soglia astrale.";}
+ }
+ if(chapter===20){
+  if(state.storyFlags.includes("dragon-soothed")){v.intro="Il drago delle ceneri ha inviato il proprio richiamo fino al Trono delle Due Lune. La montagna riconosce Andrea come custode, non come padrone.";v.mission="Accogli il richiamo del drago e affronta l'Eclissi senza spezzare il patto con Ashkar.";}
+  else if(state.storyFlags.includes("dragon-banished")){v.intro="Il vulcano di Ashkar è stabile, ma il drago è lontano dalla sua tana. L'Eclissi usa quel vuoto per indebolire il confine del regno.";v.mission="Ristabilisci il confine di Ashkar e impedisci all'Eclissi di raggiungere il cratere.";}
+  else if(state.storyFlags.includes("void-memory-shared")){v.intro="Gli alleati hanno condiviso i ricordi nella soglia astrale. Al Trono delle Due Lune Andrea non è più solo davanti alla scelta finale.";v.mission="Unisci le memorie degli alleati e scegli il destino dei venti sigilli.";}
+  else if(state.storyFlags.includes("void-memories-released")){v.intro="Una parte dei ricordi è stata liberata nella soglia astrale. L'Eclissi offre ad Andrea un futuro senza il peso del passato.";v.mission="Respingi la promessa dell'Eclissi e scegli cosa lasciare ai sette regni.";}
+ }
  return v;
 }
 function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
