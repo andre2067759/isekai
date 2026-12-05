@@ -40,6 +40,7 @@ const types=[
  {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
 ];
 const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
+palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
@@ -119,12 +120,15 @@ function onContinueGame(){
 }
 function makeEnemies(n){
  const a=[];for(let i=0;i<n;i++){const row=Math.floor(i/5),col=i%5,hp=48+current*3;
- a.push({x:330+col*175,y:Math.min(690,350+row*115+(col%2)*24),hp,max:hp,alive:true,cool:0,phase:i+waveNo,flash:0,kind:"normal",name:ch().enemy});}
+ a.push({x:330+col*175,y:Math.min(690,350+row*115+(col%2)*24),hp,max:hp,alive:true,cool:0,phase:i+waveNo,flash:0,kind:"normal",name:ch().enemy,
+  speed:22+(current%5)*3+(waveNo-1)*3,touchDamage:6+Math.floor(current/4),attackInterval:1.15-(current%4)*.06,alertRange:190+(current%3)*25});
+ }
  return a;
 }
 function spawnBoss(){
  const hp=180+current*16;
- core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss});
+ core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss,
+  speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46});
  bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
 }
 function startChapter(id){
