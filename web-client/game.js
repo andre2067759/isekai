@@ -25,7 +25,7 @@ let enemies = [];
 let projectiles = [];
 let dummy = {x: 760, y: 462, hp: 70, max: 70, active: false, defeated: false};
 let hero = {x: state.x, y: state.y, face: 1, attack: 0, dash: 0, hurt: 0, invuln: 0, walk: 0};
-let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, enemyHitClock = 0;
+let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, ultimateCooldown = 0, enemyHitClock = 0;
 let previous = 0, uiClock = 0, toastClock = 0;
 let audioContext = null, musicTimer = null, musicIndex = 0, masterVolume = state.settings?.volume ?? 0.65;
 let soundEnabled = state.sound !== false;
@@ -294,6 +294,17 @@ function castMagic(){
   if(state.mp<18){toast("Mana insufficiente.");return;}
   state.mp-=18;magicCooldown=.48;projectiles.push({x:hero.x+hero.face*22,y:hero.y-25,vx:hero.face*390,life:1.7});sfx("magic");updateUI();
 }
+function startUltimate(){
+  if(mode!=="game"||!$("dialogueBox").hidden||ultimateCooldown>0)return;
+  if(!state.skill.includes("Fendente Invisibile")){toast("Il Fendente Invisibile sarà sbloccato nella storia avanzata.");return;}
+  if(state.mp<40){toast("Mana insufficiente: il Fendente richiede 40 MP.");return;}
+  state.mp-=40;ultimateCooldown=9;sfx("magic");
+  const targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-hero.x,e.y-hero.y)<290);
+  if(!targets.length){toast("Nessun bersaglio nel raggio del Fendente.");updateUI();return;}
+  targets.forEach(e=>damageEnemy(e,150+state.level*8));
+  hero.attack=.55;toast("FENDENTE INVISIBILE · "+targets.length+" bersagli colpiti");
+  updateUI();
+}
 function dash(){
   if(mode!=="game"||!$("dialogueBox").hidden||dashCooldown>0)return;
   const dx=(keys.has("arrowleft")||keys.has("a")?-1:0)+(keys.has("arrowright")||keys.has("d")?1:0);
@@ -517,7 +528,7 @@ function loop(time){
   const dt=Math.min(.04,(time-previous)/1000||0);previous=time;
   if(mode==="game" && $("dialogueBox").hidden){
     moveHero(dt);
-    attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);
+    attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);ultimateCooldown=Math.max(0,ultimateCooldown-dt);
     hero.attack=Math.max(0,hero.attack-dt);hero.dash=Math.max(0,hero.dash-dt);hero.hurt=Math.max(0,hero.hurt-dt);hero.invuln=Math.max(0,hero.invuln-dt);
     if(state.map==="forest")updateEnemies(dt);
     if(window.EclissiCampaign) window.EclissiCampaign.tick(dt);
@@ -532,6 +543,7 @@ function startAction(action){
   if(action==="attack")startAttack();
   else if(action==="magic")castMagic();
   else if(action==="dash")dash();
+  else if(action==="ultimate")startUltimate();
   else if(action==="interact")interact();
   if(window.EclissiCampaign) window.EclissiCampaign.onAction(action);
 }
@@ -544,6 +556,7 @@ window.addEventListener("keydown",e=>{
   keys.add(k);
   if(k===" "||k==="j")startAction("attack");
   if(k==="q"||k==="k")startAction("magic");
+  if(k==="x")startAction("ultimate");
   if(k==="e")startAction("interact");
   if(k==="shift"||k==="l")startAction("dash");
 });
