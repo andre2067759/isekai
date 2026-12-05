@@ -62,9 +62,10 @@ Per una prova locale su Windows, fai doppio clic su `Avvia-ECLISSI.bat`: avvia u
 
 ### Installazione Android come app nativa (consigliata)
 
-1. Apri la sezione [Releases del repository](https://github.com/andre2067759/isekai/releases).
-2. Scarica `ECLISSI-Android.apk` e apri il file sul telefono.
-3. Conferma l'installazione richiesta da Android e avvia ECLISSI dall'icona delle app.
+1. Apri [Build ECLISSI Android nelle Actions](https://github.com/andre2067759/isekai/actions/workflows/android-apk.yml).
+2. Apri l'ultima esecuzione completata con esito positivo e scarica lo ZIP `ECLISSI-Android` dalla sezione **Artifacts**.
+3. Estrai lo ZIP, copia `ECLISSI-Android.apk` sul telefono e aprilo.
+4. Conferma l'installazione richiesta da Android e avvia ECLISSI dall'icona delle app.
 
 Questa versione contiene il gioco completo nell'APK: non richiede GitHub Pages, server o Internet per giocare. La build viene preparata da GitHub Actions.
 
