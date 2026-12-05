@@ -4,24 +4,24 @@
 
 La campagna è progettata come RPG fantasy single-player per desktop e smartphone, con esplorazione 2D pixel art, combattimento dinamico, spada e magia, personaggi ricorrenti, progressione ed equipaggiamento.
 
-Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **20 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
+Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **24 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
 
-## Obiettivo di durata: circa 123 ore
+## Obiettivo di durata: circa 148 ore
 
 La stima di progetto è:
 
 | Contenuto | Quantità | Durata obiettivo |
 |---|---:|---:|
-| Missioni principali | 20 × 2,4 ore | 48 ore |
-| Missioni secondarie | 120 × 30 minuti | 60 ore |
-| Commissioni rapide | 100 × 7 minuti | 11 h 40 min |
-| Missioni di percorso | 20 × 10 minuti | 3 h 20 min |
-| Incarichi facoltativi nei dungeon | 60 (3 × 20 dungeon) | **non ancora stimato** |
-| **Totale contenuti** | **320 incarichi in un percorso** | **123 ore per il piano originario + dungeon non stimati** |
+| Missioni principali | 24 × 2,4 ore | 57 h 36 min |
+| Missioni secondarie | 144 × 30 minuti | 72 ore |
+| Commissioni rapide | 120 × 7 minuti | 14 ore |
+| Missioni di percorso | 24 × 10 minuti | 4 ore |
+| Incarichi facoltativi nei dungeon | 72 (3 × 24 dungeon) | **non ancora stimato** |
+| **Totale contenuti** | **384 incarichi in un percorso** | **circa 148 ore di obiettivo + dungeon non stimati** |
 
-Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 20 capitoli: 120 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 300 incarichi facoltativi oltre alle 20 missioni principali, includendo i 60 incarichi dei dungeon.
+Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 24 capitoli: 144 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 360 incarichi facoltativi oltre alle 24 missioni principali, includendo i 60 incarichi dei dungeon.
 
-**Trasparenza:** 123 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 100 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe overworld dedicate, test di durata e revisione della ripetitività. I 20 dungeon sono ora implementati come contenuti separati; il loro tempo non è ancora incluso nelle 123 ore. Non bisogna confondere una stima con 100 ore già collaudate.
+**Trasparenza:** circa 148 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 120 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe overworld dedicate, test di durata e revisione della ripetitività. I 20 dungeon sono ora implementati come contenuti separati; il loro tempo non è ancora incluso nelle 123 ore. Non bisogna confondere una stima con 100 ore già collaudate.
 
 ## Sistemi previsti nella build web
 
@@ -29,7 +29,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Movimento da tastiera e comandi touch.
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
-- Motore di storia ramificata con 20 decisioni permanenti e tre esiti possibili per capitolo (60 esiti scritti).
+- Motore di storia ramificata con 24 decisioni permanenti e tre esiti possibili per capitolo (72 esiti scritti).
 - Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 20 missioni di percorso per run, 20 dungeon con 60 incarichi facoltativi e sei categorie di obiettivi.
 - Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, le scene e gli obiettivi principali dei capitoli successivi (2–20), il tipo di missione di percorso e l'epilogo del capitolo 20. Le scelte di un regno possono riemergere in un altro: ad esempio le mappe di Sahr influenzano Orthea, il patto di Auralis riemerge al confine, e la scelta su Ashkar ha conseguenze al Trono delle Due Lune.
 - Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
@@ -514,7 +514,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 
 ## Milestone di completamento
 
-1. **Struttura narrativa:** 20 capitoli e 120 nomi di incarichi secondari definiti (sei per capitolo).
+1. **Struttura narrativa:** 24 capitoli e 144 nomi di incarichi secondari definiti (sei per capitolo).
 2. **Implementazione di gioco:** registro, accesso ai capitoli, incarichi, ondate, dispositivi, boss, materiali, crafting, impostazioni e backup del salvataggio.
 3. **Da completare prima di dichiarare la campagna pronta per la pubblicazione:** mappe/dungeon unici per tutti i regni, missioni secondarie con scene e dialoghi dedicati, boss con pattern e fasi distinti, bilanciamento della progressione, test su desktop/mobile e playtest del tempo totale.
 
