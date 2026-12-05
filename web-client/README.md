@@ -4,12 +4,12 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 ## Campagna
 
-- 24 capitoli attraverso i sette regni di Eldoria, con quattro capitoli di epilogo giocabile.
-- 24 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
-- 24 decisioni narrative permanenti, tre alternative ciascuna (72 alternative scritte), con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
-- 144 missioni secondarie, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 372 incarichi facoltativi oltre alle 24 missioni principali.
+- 28 capitoli attraverso i sette regni e le nuove terre oltre le Due Lune.ni di Eldoria, con quattro capitoli di epilogo giocabile.
+- 28 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.n guide, minacce, custodi, introduzioni e conclusioni.
+- 28 decisioni narrative permanenti, tre alternative ciascuna (84 alternative scritte), con conseguenze su tratti, legami, dialoghi successivi e missioni di percorso.nenti, tre alternative ciascuna (72 alternative scritte), con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
+- 168 missioni secondarie, 140 commissioni rapide, 28 missioni di percorso e 84 incarichi nei dungeon: 420 incarichi facoltativi oltre alle 28 missioni principali.ni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 372 incarichi facoltativi oltre alle 24 missioni principali.
 - Le 100 commissioni rapide hanno titoli e descrizioni regionali distinti; le missioni di percorso cambiano in base al tratto dominante, con fino a 100 combinazioni tra regioni e percorsi.
-- Obiettivo di durata di progetto: circa 148 ore per trama principale, secondarie, commissioni rapide e missioni di percorso; i dungeon restano fuori da questa stima. Le scelte rendono inoltre le partite successive differenti.
+- Obiettivo di durata di progetto: circa 172 ore (obiettivo di progetto da verificare) per trama principale, secondarie, commissioni rapide e missioni di percorso; i dungeon restano fuori da questa stima. Le scelte rendono inoltre le partite successive differenti.
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe overworld dedicate, quest narrative ancora più approfondite, bilanciamento e playtest restano necessari. I nuovi dungeon ampliano il contenuto, ma il loro tempo non è ancora incluso nella stima di 123 ore.
 
 ## Sistemi presenti
@@ -48,12 +48,12 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 
 ## Nota di sviluppo
 
-Questa è una build di sviluppo estesa. Le circa 148 ore sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
+Questa è una build di sviluppo estesa. Le circa 172 ore (obiettivo di progetto da verificare) sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
 
 
 ## Dungeon regionali e avventure ramificate
 
-La build include ora un modulo dedicato a **24 dungeon narrativi**, uno per capitolo, con:
+La build include ora un modulo dedicato a **28 dungeon narrativi**, uno per capitolo, con:
 - ambientazione, palette, nome e struttura di sala distinti;
 - un personaggio secondario originale per dungeon, con dialogo e ruolo regionale;
 - creature regionali e un boss nominativo con statistiche e silhouette variabili;
@@ -86,4 +86,20 @@ La campagna passa da 20 a 24 capitoli. I capitoli XXI–XXIV sono un arco succes
 
 Ogni nuovo capitolo contiene dialoghi dedicati, una missione principale, un boss nominato, tre dispositivi narrativi, sei missioni secondarie di base (cinque commissioni rapide e una missione di percorso) e un bivio permanente con tre alternative. Le decisioni dei capitoli precedenti modificano introduzioni e obiettivi dei nuovi capitoli. Le nuove scelte portano il totale a 24 decisioni principali e 72 alternative scritte.
 
-I salvataggi che avevano già completato il capitolo XX sbloccano il nuovo capitolo XXI. La stima di durata della campagna è da ricalcolare con playtest: il nuovo obiettivo di circa 148 ore non è una durata misurata e non va considerato una garanzia.
+I salvataggi che avevano già completato il capitolo XX sbloccano il nuovo capitolo XXI. La stima di durata della campagna è da ricalcolare con playtest: il nuovo obiettivo di circa 172 ore (obiettivo di progetto da verificare) non è una durata misurata e non va considerato una garanzia.
+
+
+## Espansione XXV–XXVIII — le Terre oltre le Due Lune
+
+La campagna prosegue con quattro capitoli giocabili aggiuntivi, portando il totale a 28. L'arco esplora l'identità, le rotte e il primo giuramento di Eldoria:
+
+| Capitolo | Regione | Personaggi centrali | Boss |
+|---|---|---|---|
+| XXV — La Città delle Maschere | Veyra | Mira, Samir | Maestra delle Maschere |
+| XXVI — La Biblioteca delle Stelle | Caelora | Ayla, Eris | Cartografo del Firmamento |
+| XXVII — Il Treno delle Terre Perdute | Meridia | Tarek, Neris | Locomotiva del Vuoto |
+| XXVIII — Il Patto dei Nomi | Orun | Leon, Elena | Notaio Eterno |
+
+Ogni capitolo aggiunge una decisione a tre vie, una missione principale, sei secondarie di base, cinque commissioni rapide, una missione di percorso, un dungeon con tre prove e tre incarichi opzionali. L'arco finale è ora al capitolo XXVIII. Le mappe di Veyra, Caelora, Meridia e Orun sono profili esplorabili procedurali nell'Atlante, non mappe disegnate singolarmente.
+
+Il catalogo passa a 28 missioni principali, 168 secondarie, 140 commissioni rapide, 28 missioni di percorso e 84 incarichi nei dungeon: 448 incarichi registrati, di cui 420 facoltativi. La stima di durata va ricalcolata e verificata con playtest; il conteggio degli incarichi non dimostra da solo una durata effettiva.
