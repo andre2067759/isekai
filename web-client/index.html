@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d1c">
+  <meta name="description" content="ECLISSI — Rebirth of the Sword, un RPG fantasy isekai.">
+  <title>ECLISSI — Rebirth of the Sword</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ECLISSI home"><span class="brand-mark">✦</span><span>ECLISSI<small>REBIRTH OF THE SWORD</small></span></a>
+      <div class="top-actions"><span class="save-state" id="saveState">● Salvataggio locale</span><button class="icon-btn" id="soundBtn" aria-label="Attiva o disattiva effetti">♫</button><button class="icon-btn" id="resetBtn" aria-label="Nuova partita">↻</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-art"><div class="moon moon-one"></div><div class="moon moon-two"></div><div class="mountain back"></div><div class="mountain front"></div><div class="castle">♜</div><div class="hero-caption"><span class="eyebrow">UN NUOVO MONDO TI ATTENDE</span><h1>Il destino<br><em>si riscrive.</em></h1><p>Due lune. Sette regni. Una lama che ancora non conosce il proprio potere.</p></div></div>
+        <div class="chapter-strip"><span class="chapter-kicker">CAPITOLO I</span><strong id="chapterTitle">Una nuova vita</strong><span class="chapter-location" id="location">Villaggio di Lyth · Eldoria</span></div>
+      </section>
+      <section class="game-grid">
+        <aside class="panel character-panel">
+          <div class="panel-heading"><span>PROTAGONISTA</span><span class="live-dot"></span></div>
+          <div class="avatar"><div class="avatar-halo"></div><div class="avatar-person"><span class="hair"></span><span class="face"></span><span class="coat"></span></div><div class="avatar-rune">◆</div></div>
+          <h2 id="playerName">Andrea</h2><p class="subtitle">Spadaccino Divino <span class="rank">✦ RARO</span></p>
+          <div class="age-line"><span>ETÀ</span><strong id="age">0 anni</strong></div>
+          <div class="xp"><div><span>ESPERIENZA</span><b id="xpText">0 / 100</b></div><div class="xp-track"><i id="xpBar"></i></div></div>
+          <div class="stat-list" id="stats">
+            <div class="stat"><span>❤ Vitalità</span><b>10</b></div><div class="stat"><span>✧ Mana</span><b>10</b></div><div class="stat"><span>⚔ Forza</span><b>1</b></div><div class="stat"><span>➶ Agilità</span><b>1</b></div><div class="stat"><span>◈ Controllo</span><b>1</b></div>
+          </div>
+          <div class="trait"><span class="trait-icon">◆</span><div><b>Marchio misterioso</b><small>Un rombo nero sulla mano destra</small></div></div>
+        </aside>
+        <section class="panel story-panel">
+          <div class="story-meta"><span class="pill">✦ NARRAZIONE</span><span id="timeLabel">PRIMA INFANZIA · GIORNO 1</span></div>
+          <div class="story-text" id="storyText" aria-live="polite">
+            <p class="dropcap">Il primo respiro nel nuovo mondo è leggero, quasi un sussurro.</p>
+            <p>La luce del mattino filtra dalle tende di una piccola casa di pietra. Tra le braccia di una donna dai capelli castani, un neonato apre gli occhi: sono di un azzurro intenso, insolito per il tranquillo villaggio di Lyth.</p>
+            <p>«Andrea…» mormora Elena, tua madre. Accanto a lei, Leon — un fabbro dalle mani forti — osserva il bambino con meraviglia.</p>
+            <p>Per te, però, c'è qualcosa di ancora più sorprendente: ricordi un'altra vita. E sulla tua mano destra riposa un piccolo rombo scuro, simile a un sigillo.</p>
+          </div>
+          <div class="divider"></div>
+          <div class="choice-heading"><span>◆</span> COSA FARÀ ANDREA?</div>
+          <div class="choices" id="choices">
+            <button class="choice" data-choice="observe"><span class="choice-key">A</span><span><b>Osservare in silenzio</b><small>Studia volti, voci e dettagli della nuova casa.</small></span><i>↗</i></button>
+            <button class="choice" data-choice="mana"><span class="choice-key">B</span><span><b>Concentrarsi sul mana</b><small>Cerca di percepire l'energia che lo circonda.</small></span><i>↗</i></button>
+            <button class="choice" data-choice="family"><span class="choice-key">C</span><span><b>Cercare il calore della famiglia</b><small>Stringi il dito di tuo padre e ascolta tua madre.</small></span><i>↗</i></button>
+            <button class="choice" data-choice="hide"><span class="choice-key">D</span><span><b>Nascondere ogni stranezza</b><small>Non attirare attenzioni sul marchio o sui ricordi.</small></span><i>↗</i></button>
+          </div>
+          <div class="custom-action"><input id="customAction" maxlength="160" placeholder="Oppure descrivi una tua azione…"><button id="customBtn" aria-label="Invia azione">➜</button></div>
+        </section>
+        <aside class="panel side-panel">
+          <div class="panel-heading"><span>DIARIO</span><span class="muted">✧</span></div>
+          <div class="quest-card"><span class="quest-label">OBIETTIVO PRINCIPALE</span><b>Diventare abbastanza forte da proteggere chi ami</b><div class="quest-progress"><i></i></div><small>Un cammino appena iniziato</small></div>
+          <div class="side-section"><div class="side-title">ABILITÀ POTENZIALI <span>01</span></div><div class="skill"><span class="skill-icon">⚔</span><div><b>Fendente invisibile</b><small>Non ancora appreso</small></div><span class="lock">⌑</span></div><div class="skill"><span class="skill-icon purple">✧</span><div><b>Percezione del mana</b><small>Risveglio in corso</small></div><span class="lock">⌑</span></div></div>
+          <div class="side-section"><div class="side-title">INVENTARIO <span>02</span></div><div class="item"><span>◈</span><div><b>Coperta di lino</b><small>Oggetto comune</small></div><b>×1</b></div><div class="item"><span>✦</span><div><b>Sigillo a rombo</b><small>Origine sconosciuta</small></div><b>×1</b></div></div>
+          <div class="side-section"><div class="side-title">REGISTRO EVENTI</div><div class="event-log" id="eventLog"><p><i></i> Andrea è nato a Lyth.</p><p><i></i> Il Marchio ha reagito alla luce.</p></div></div>
+        </aside>
+      </section>
+      <footer><span>ECLISSI <b>✦</b> REBIRTH OF THE SWORD</span><span>DEMO IN SVILUPPO · I PROGRESSI RESTANO SU QUESTO DISPOSITIVO</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./game.js"></script>
+</body>
+</html>
