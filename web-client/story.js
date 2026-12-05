@@ -361,17 +361,22 @@ function chapterVariant(chapter){
   else if(state.storyFlags.includes("pelagia-charts-shared")){v.intro="Le carte condivise di Pelagia hanno rivelato una rotta usata dal sabotatore dei sigilli. Le delegazioni vogliono seguirla prima di firmare.";v.mission="Confronta le carte nautiche e identifica chi ha sabotato il patto dei sette.";}
  }
  if(chapter===17){
-  if(state.storyFlags.includes("valedorn-memory-opened")){v.intro="Il ricordo lunare di Valedorn contraddice una parte della memoria di Asterion. Il tempio reagisce alla discrepanza e apre un secondo archivio.";v.mission="Confronta il ricordo lunare con le incisioni del Primo e trova la testimonianza mancante.";}
+  if(state.storyFlags.includes("orthea-open-archive")){v.intro="L'Archivio delle Voci di Orthea è arrivato al Tempio di Asterion. Le testimonianze pubbliche contraddicono una parte della memoria del Primo.";v.mission="Confronta le testimonianze dell'Archivio delle Voci con il giuramento di Asterion.";}
+  else if(state.storyFlags.includes("orthea-hidden-archive")){v.intro="Il corridoio riservato di Orthea custodisce una copia del giuramento che nessun sovrano ha letto. Mira teme che qualcuno la stia cercando.";v.mission="Proteggi il volume segreto e ricostruisci la parte mancante del giuramento.";}
+  else if(state.storyFlags.includes("valedorn-memory-opened")){v.intro="Il ricordo lunare di Valedorn contraddice una parte della memoria di Asterion. Il tempio reagisce alla discrepanza e apre un secondo archivio.";v.mission="Confronta il ricordo lunare con le incisioni del Primo e trova la testimonianza mancante.";}
   else if(state.storyFlags.includes("valedorn-fragment-shared")){v.intro="I frammenti custoditi dai villaggi hanno formato una memoria collettiva. Il tempio riconosce le voci di chi ha partecipato alla ricostruzione.";v.mission="Riunisci le testimonianze dei villaggi e ricostruisci il giuramento originale.";}
  }
  if(chapter===18){
   if(state.storyFlags.includes("spring-used")){v.intro="La sorgente sacrificata a Nymira non è stata ancora ripristinata. I villaggi chiedono che la capitale mantenga la promessa prima di ricevere aiuto.";v.mission="Invia soccorsi a Nymira e riattiva i pilastri senza dimenticare la sorgente contesa.";}
   else if(state.storyFlags.includes("spring-spared")){v.intro="Nymira ha conservato la propria sorgente e invia acqua alla capitale. Liora chiede che i rifugiati non vengano lasciati indietro.";v.mission="Proteggi i rifugi e organizza una rotta d'acqua per i quartieri evacuati.";}
+  else if(state.storyFlags.includes("spring-shared")){v.intro="I villaggi di Nymira hanno condiviso le riserve. La capitale riceve acqua, ma Liora chiede che ogni quartiere contribuisca alla distribuzione.";v.mission="Coordina la rete delle sorgenti e mantieni equo il rifornimento dei rifugi.";}
   else if(state.storyFlags.includes("treaty-private-mediation")){v.intro="La mediazione privata del confine ha evitato una rottura aperta. Ora i delegati chiedono che la capitale mantenga gli accordi.";v.mission="Difendi i delegati e mantieni unito il patto mentre i pilastri si spengono.";}
   else if(state.storyFlags.includes("treaty-evidence-held")){v.intro="Le prove segrete del sabotaggio non sono ancora state rese pubbliche. L'Araldo cerca di recuperarle durante il caos della capitale.";v.mission="Proteggi il dossier segreto e impedisci che venga cancellata la prova del sabotaggio.";}
  }
  if(chapter===19){
   if(state.storyFlags.includes("conductor-claimed")){v.intro="Il nucleo di Bronzacava continua a risuonare nel marchio. Il Vuoto usa quella frequenza per raggiungere la memoria di Andrea.";v.mission="Spezza il collegamento tra il nucleo di Bronzacava e la soglia astrale.";}
+  else if(state.storyFlags.includes("miners-freed")){v.intro="I minatori liberati da Bronzacava hanno inviato una squadra per aiutarti. Conoscono un accesso secondario alla soglia astrale.";v.mission="Apri l'accesso dei minatori e raggiungi il nucleo del Vuoto senza riattivare il conduttore.";}
+  else if(state.storyFlags.includes("conductor-repaired")){v.intro="Il conduttore riparato di Bronzacava mantiene stabile il flusso di mana. La sua frequenza può aiutare a leggere i movimenti del Vuoto.";v.mission="Allinea la frequenza del conduttore e individua il nucleo nascosto.";}
   else if(state.storyFlags.includes("noctis-consent")){v.intro="I ricordi condivisi con il consenso degli abitanti di Noctis hanno lasciato una traccia luminosa nella soglia astrale.";v.mission="Proteggi le memorie affidate volontariamente e apri il passaggio verso il Vuoto.";}
   else if(state.storyFlags.includes("noctis-memories-sealed")){v.intro="Il sigillo dei ricordi di Noctis si è incrinato. Il Vuoto cerca di usare ciò che la città aveva scelto di proteggere.";v.mission="Rafforza il sigillo di Noctis prima di raggiungere il nucleo del Vuoto.";}
   else if(state.storyFlags.includes("eidon-team-trial")){v.intro="La prova cooperativa di Eidon ha insegnato agli alleati a condividere il mana. Ora possono sostenere Andrea nella soglia astrale.";v.mission="Coordina i maestri e stabilizza i tre punti della soglia astrale.";}
@@ -381,6 +386,9 @@ function chapterVariant(chapter){
   else if(state.storyFlags.includes("dragon-banished")){v.intro="Il vulcano di Ashkar è stabile, ma il drago è lontano dalla sua tana. L'Eclissi usa quel vuoto per indebolire il confine del regno.";v.mission="Ristabilisci il confine di Ashkar e impedisci all'Eclissi di raggiungere il cratere.";}
   else if(state.storyFlags.includes("void-memory-shared")){v.intro="Gli alleati hanno condiviso i ricordi nella soglia astrale. Al Trono delle Due Lune Andrea non è più solo davanti alla scelta finale.";v.mission="Unisci le memorie degli alleati e scegli il destino dei venti sigilli.";}
   else if(state.storyFlags.includes("void-memories-released")){v.intro="Una parte dei ricordi è stata liberata nella soglia astrale. L'Eclissi offre ad Andrea un futuro senza il peso del passato.";v.mission="Respingi la promessa dell'Eclissi e scegli cosa lasciare ai sette regni.";}
+  if(state.storyFlags.includes("capital-evacuated"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" I cittadini salvati nella capitale hanno raggiunto il trono e chiedono di partecipare alla decisione finale.";
+  else if(state.storyFlags.includes("capital-herald-pursued"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" Gli alleati hanno trattenuto l'Araldo mentre Andrea raggiunge il trono: ora la decisione è anche loro.";
+  else if(state.storyFlags.includes("capital-center-defended"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" Il centro della capitale è ancora protetto, ma i quartieri esterni aspettano la scelta di Andrea.";
  }
  return v;
 }
