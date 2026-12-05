@@ -191,3 +191,16 @@ footer b{color:var(--gold)}
 .campaign-panel{transform:none}
 #gameCanvas.impact-shake{animation:eclissi-shake .22s steps(2,end)}
 @keyframes eclissi-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,2px)}}
+
+.companion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.companion-card{display:flex;align-items:center;gap:10px;padding:12px;background:#202a3d;border:1px solid #53627d}
+.companion-avatar{width:37px;height:37px;display:grid;place-items:center;flex:none;background:#55436b;border:2px solid #c1a0df;color:#f5e3bc;font:bold 17px "Courier New";box-shadow:3px 3px #0e121c}
+.companion-card>div:nth-child(2){flex:1;min-width:0}
+.companion-card b{display:block;color:#efe9dd;font-size:10px}
+.companion-card small{display:block;color:#9eabc0;font-size:8px;margin-top:4px}
+.companion-card>span{font-size:9px;color:var(--gold)}
+.equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.equipment-slot{padding:10px;background:#222d43;border:1px solid #65728a}
+.equipment-slot small{display:block;font-size:7px;letter-spacing:1px;color:#aab8ca}
+.equipment-slot b{display:block;font-size:9px;color:#f2dfb6;margin-top:6px;line-height:1.5}
+@media(max-width:700px){.companion-grid{grid-template-columns:1fr}.equipment-grid{grid-template-columns:1fr}}
