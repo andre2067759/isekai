@@ -68,10 +68,6 @@ const deviceNames=[
  ["Lente di Caelora","Carta celeste","Costellazione guida"],
  ["Binario riparato","Fischio del convoglio","Stazione ritrovata"],
  ["Nome restituito","Registro aperto","Patto delle Origini"],
- "La Maestra delle Maschere cambia volto a ogni passo. Le immagini rivelano ricordi che non appartengono a nessuno dei presenti.",
- "Il Cartografo del Firmamento dispiega una volta stellata. Le costellazioni si muovono come mappe vive.",
- "La Locomotiva del Vuoto avanza senza binari visibili. Il suo fischio richiama echi delle stazioni liberate.",
- "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri."
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
 if(state.chaptersCompleted.includes(20))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,21);
