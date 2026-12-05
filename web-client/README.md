@@ -1,22 +1,33 @@
 # ECLISSI — Rebirth of the Sword
 
-Un'avventura fantasy single-player in pixel art, giocabile nel browser su desktop e smartphone.
+RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone.
 
-## Avvio rapido
-Apri `web-client/index.html` in un browser moderno oppure usa GitHub Pages dopo aver abilitato Pages nelle impostazioni del repository (sorgente GitHub Actions).
+## Campagna
 
-## Contenuto del Capitolo I
-- Prologo narrativo: la nascita di Andrea, il marchio del Primo Spadaccino e il salto temporale ai suoi sei anni.
-- Villaggio di Lyth esplorabile, con casa, fucina, sentiero, personaggi e dialoghi.
-- Missione introduttiva con Leon ed Elena.
-- Addestramento in tempo reale con spada e manichino.
-- Risveglio della magia, proiettili arcani e mana.
-- Bosco di Lyth con tre scintille oscure, combattimento, altare antico e finale del capitolo.
-- Progressione esperienza/livelli, punti vita, mana, inventario, abilità e salvataggio locale.
-- Grafica pixel art disegnata su Canvas; musica chiptune ed effetti sonori sintetizzati via Web Audio, senza file audio o immagini esterne.
-- Comandi touch per smartphone e controlli tastiera per desktop.
+- 20 capitoli attraverso i sette regni di Eldoria.
+- 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
+- 120 incarichi secondari progettati, sei per capitolo; 114 sono previsti come accessibili nei capitoli 2–20, mentre i sei del prologo restano segnati come contenuto futuro.
+- Obiettivo di durata di progetto: circa 105 ore (48 ore di trama principale + 57 ore di secondarie).
+- Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe uniche, quest narrative approfondite, bilanciamento e playtest restano necessari.
+
+## Sistemi presenti
+
+- Esplorazione 2D pixel art con palette e landmark regionali.
+- Combattimento in tempo reale con spada, magia, scatto e nemici a ondate.
+- Mission board, diario, inventario, abilità e pannello capitoli.
+- Incarichi secondari con progressione, XP e ricompense.
+- Raccolta di materiali e creazione di equipaggiamento.
+- Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
+- Musica chiptune ed effetti sintetizzati via Web Audio.
+- Salvataggio locale esportabile/importabile in JSON.
+- Controlli touch e tastiera.
+
+## Avvio
+
+Apri `web-client/index.html` in un browser moderno. Non è richiesta una connessione a servizi esterni per il gameplay. Per la pubblicazione GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions; la pubblicazione non viene eseguita in questa fase.
 
 ## Comandi
+
 | Azione | Tastiera | Touch |
 |---|---|---|
 | Muovi | WASD / frecce | D-pad |
@@ -25,8 +36,11 @@ Apri `web-client/index.html` in un browser moderno oppure usa GitHub Pages dopo 
 | Magia | Q / K | MAGIA |
 | Scatto | Shift / L | SCATTO |
 
-## Salvataggi e audio
-I progressi vengono salvati nel local storage del browser. I dati restano sul dispositivo e sul browser in cui giochi. La musica si avvia dopo un'interazione iniziale, per rispettare le regole di autoplay dei browser. Il pulsante AUDIO attiva o disattiva musica ed effetti.
+## Documentazione
 
-## Nota sul progetto
-Questo rilascio contiene un'avventura breve ma completa (Capitolo I) con inizio, progressione, obiettivo e finale. Non è ancora l'intera saga dei sette regni: il Fendente Invisibile resta bloccato e la storia principale può continuare con capitoli successivi.
+- [Piano dei 20 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
+- [Guida del Capitolo I](../docs/CHAPTER_I_GUIDE.md)
+
+## Nota di sviluppo
+
+Questa è una build di sviluppo estesa. La scaletta dei 20 capitoli è presente nel codice, ma non equivale ancora a 100 ore di gioco validate. Prima di dichiararla release completa occorrono contenuti regionali davvero distinti, dialoghi/quest approfonditi, test di giocabilità e bilanciamento.
