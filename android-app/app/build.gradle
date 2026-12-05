@@ -1,0 +1,23 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.eclissi.game"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.eclissi.game"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets {
+        main {
+            // Bundle the exact browser game as offline assets; no remote server is needed.
+            assets.srcDirs = ["../../web-client"]
+        }
+    }
+}
