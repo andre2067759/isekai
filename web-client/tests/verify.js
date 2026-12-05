@@ -85,11 +85,11 @@ assert.ok(fs.existsSync(path.join(root, "start-eclissi.ps1")), "Windows local se
 assert.ok(fs.existsSync(path.join(root, "Chiudi-ECLISSI.bat")), "Windows server stop script is missing");
 assert.ok(read("index.html").includes('data-tap="item"'), "Touch quick-item control is missing");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
-assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(root)].some(file=>!/\\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase() .includes(["mine","craft"].join(""))), "A forbidden game reference remains in the game files");
+assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(root)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the game files");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");
 
 console.log("OK HTML, CSS, PWA manifest and cached assets");
 console.log("OK campaign data: 32 chapters, 32 decisions, 32 dungeons, 26 regional profiles");
 console.log("OK combat, regional map rendering, stat display, PWA, alchemy, recovery and Windows launcher");
-console.log("OK repository scan: no Minecraft references.");
+console.log("OK repository scan: no excluded-game references.");
 console.log("ECLISSI static verification passed.");
