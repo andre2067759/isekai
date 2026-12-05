@@ -240,7 +240,9 @@ function completeSide(q){
  state.coins=(state.coins||0)+45+current*4;state.inventory.push("Ricompensa · "+q.name);
  core.gainXP(q.reward);core.logEvent("Missione secondaria completata: "+q.name+".");
  core.toast("Missione completata: "+q.name+" · ricompensa ottenuta");
- state.activeSideQuests=state.activeSideQuests.filter(a=>a.id!==q.id);save();refresh();
+ state.activeSideQuests=state.activeSideQuests.filter(a=>a.id!==q.id);
+ if(q.kind==="companion"&&narrative&&narrative.onQuestComplete)narrative.onQuestComplete(q);
+ save();refresh();
 }
 function acceptSide(id){
  const q=quests(current).find(x=>x.id===id);
