@@ -173,7 +173,7 @@ function drawMiniMap(m){
 }
 function panelHTML(){
  const r=chapterFor(),unlocked=Number(state.unlockedChapter)||1,visited=state.worldMapVisited||[];
- return '<div class="world-atlas-intro"><b>Rotte esplorabili di Eldoria</b><p>Ogni regione possiede una città, un villaggio, due livelli sotterranei e un passaggio segreto. Le rotte si aprono con l'avanzamento della campagna.</p><div class="world-current">REGIONE DEL CAPITOLO ATTIVO · '+esc(r.name)+'</div></div><div class="world-region-list">'+R.map((x,i)=>{
+ return '<div class="world-atlas-intro"><b>Rotte esplorabili di Eldoria</b><p>Ogni regione possiede una città, un villaggio, due livelli sotterranei e un passaggio segreto. Le rotte si aprono con l&#39;avanzamento della campagna.</p><div class="world-current">REGIONE DEL CAPITOLO ATTIVO · '+esc(r.name)+'</div></div><div class="world-region-list">'+R.map((x,i)=>{
   const open=isUnlocked(x),maps=mapsFor(x);
   return '<article class="world-region-card '+(open?"open":"locked")+'"><div class="world-region-head"><div><small>REGIONE '+String(i+1).padStart(2,"0")+' · CAP. '+x.chapter+'</small><h3>'+esc(x.name)+'</h3></div><span>'+((visited.filter(v=>v.startsWith("world:"+x.id+":")).length))+'/5 LUOGHI</span></div><div class="world-map-buttons">'+maps.map(m=>'<button class="pixel-btn small" data-world-travel="'+mapId(x,m.type)+'" '+(!open||m.type==="secret"&&!isSecretOpen(x)||m.type==="depth2"&&!state.worldDungeonFloors?.[x.id]?"disabled":"")+'>'+esc(m.title.toUpperCase())+'</button>').join("")+'</div><p>'+esc(x.line)+'</p></article>';
  }).join("")+'</div>';
