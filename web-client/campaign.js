@@ -271,7 +271,7 @@ function acceptSide(id){
 }
 function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
 function onContinueGame(){
- current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1));
  if((current>1&&!state.chaptersCompleted.includes(current))||(current===1&&state.chaptersCompleted.includes(1))){
   mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
   normalCleared=!!state.campaignNormalCleared;waveNo=Number(state.campaignWaveNo)||1;waveSize=Math.ceil(ch().count/3);
@@ -307,7 +307,7 @@ function getCurrentMission(){
 }
 function startChapter(id){
  const n=Number(id);
- if(!Number.isInteger(n)||n<1||n>24||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
+ if(!Number.isInteger(n)||n<1||n>28||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
  current=n;state.campaignChapter=n;state.map="forest";state.quest=7;
  mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
@@ -336,7 +336,7 @@ function onChapterOneComplete(){
 function finishChapter(){
  const finished=ch();
  if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
- state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(24,finished.id+1));
+ state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(28,finished.id+1));
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  const slot=["weapon","armor","accessory"][(finished.id-1)%3];
@@ -351,7 +351,7 @@ function finishChapter(){
  if(finished.id===19)state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
- const last=finished.id===24;
+ const last=finished.id===28;
  const chapterEnding=narrative?narrative.getChapterEnding(finished):finished.ending;
  const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
  core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
@@ -612,7 +612,7 @@ function bind(){
 }
 function boot(){
  if(state.quest>=7&&!state.chaptersCompleted.includes(1))onChapterOneComplete();
- current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1));
+ current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1));
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
