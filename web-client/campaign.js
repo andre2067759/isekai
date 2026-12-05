@@ -63,13 +63,11 @@ const deviceNames=[
  ["Diario restaurato","Voce ritrovata","Codice condiviso"],
  ["Boa del ritorno","Bussola del patto","Cuore delle maree"],
  ["Radice d’argento","Pietra del giuramento","Giardino originario"],
- ["Sigillo dell’alba","Risonanza dei regni","Trono condiviso"]
-
+ ["Sigillo dell’alba","Risonanza dei regni","Trono condiviso"],
  ["Maschera incrinata","Specchio sincero","Teatro degli Specchi"],
  ["Lente di Caelora","Carta celeste","Costellazione guida"],
  ["Binario riparato","Fischio del convoglio","Stazione ritrovata"],
- ["Nome restituito","Registro aperto","Patto delle Origini"]
-
+ ["Nome restituito","Registro aperto","Patto delle Origini"],
  "La Maestra delle Maschere cambia volto a ogni passo. Le immagini rivelano ricordi che non appartengono a nessuno dei presenti.",
  "Il Cartografo del Firmamento dispiega una volta stellata. Le costellazioni si muovono come mappe vive.",
  "La Locomotiva del Vuoto avanza senza binari visibili. Il suo fischio richiama echi delle stazioni liberate.",
@@ -193,7 +191,8 @@ const palettes=[
 {ground1:"#37365e",ground2:"#4a4778",grass:"#6d68a2",path:"#9890a5",treeDark:"#292847",tree:"#494771",treeLight:"#8984bb",enemy:"#8d7bd1",enemyLight:"#ded0ff"},
 {ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
 ];
-while(palettes.length<28)palettes.push(palettes[palettes.length%20]);\npalettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
+while(palettes.length<28)palettes.push(palettes[palettes.length%20]);
+palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
 let current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
