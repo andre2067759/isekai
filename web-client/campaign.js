@@ -322,33 +322,39 @@ function onChapterOneComplete(){
  if(narrative)narrative.onPrologueComplete();
 }
 function finishChapter(){
- const finished=ch();
- if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
- state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(32,finished.id+1));
- state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
- state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
- const slot=["weapon","armor","accessory"][(finished.id-1)%3];
- const gearLabel={weapon:"Lama",armor:"Armatura",accessory:"Talismano"}[slot]+" di "+finished.region;
- state.equipment[slot]=gearLabel;state.inventory.push(gearLabel);
- state.companions=state.companions||[];
- if(finished.guide!=="Tutti gli alleati"&&!state.companions.includes(finished.guide))state.companions.push(finished.guide);
- state.skill=state.skill||[];
- const unlockedSkill=chapterSkills[finished.id-1];
- if(unlockedSkill && !state.skill.includes(unlockedSkill))state.skill.push(unlockedSkill);
- state.maxHp+=8;state.maxMp+=5;state.hp=state.maxHp;state.mp=state.maxMp;
- if(finished.id===19)state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
- core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
- core.gainXP(90+finished.id*4);core.updateUI();save();
+ const finished=ch(),firstClear=!state.chaptersCompleted.includes(finished.id);
+ if(firstClear){
+  state.chaptersCompleted.push(finished.id);
+  state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(32,finished.id+1));
+  state.coins=(state.coins||0)+100+finished.id*10;
+  state.inventory.push("Reliquia · "+finished.region);
+  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
+  const slot=["weapon","armor","accessory"][(finished.id-1)%3];
+  const gearLabel={weapon:"Lama",armor:"Armatura",accessory:"Talismano"}[slot]+" di "+finished.region;
+  state.equipment[slot]=gearLabel;state.inventory.push(gearLabel);
+  state.companions=state.companions||[];
+  if(finished.guide!=="Tutti gli alleati"&&!state.companions.includes(finished.guide))state.companions.push(finished.guide);
+  state.skill=state.skill||[];
+  const unlockedSkill=chapterSkills[finished.id-1];
+  if(unlockedSkill&&!state.skill.includes(unlockedSkill))state.skill.push(unlockedSkill);
+  state.maxHp+=8;state.maxMp+=5;state.hp=state.maxHp;state.mp=state.maxMp;
+  if(finished.id===19)state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
+  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
+  core.gainXP(90+finished.id*4);core.updateUI();save();
+ }else{
+  core.toast("Capitolo già completato: nessuna ricompensa aggiuntiva.");
+ }
  const last=finished.id===32;
  const chapterEnding=narrative?narrative.getChapterEnding(finished):finished.ending;
- const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
+ const unlockedSkill=chapterSkills[finished.id-1];
+ const skillLine=!firstClear?"Hai già ottenuto la ricompensa di questo capitolo. Puoi continuare a esplorare e completare le attività ancora disponibili.":finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":"Nuova tecnica appresa: "+unlockedSkill+".";
  core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
    core.setMode(last?"ending":"game");
    if(last){
     const endingCard=$("endScreen");endingCard.hidden=false;
     if(endingCard.querySelector){
      const over=endingCard.querySelector(".overline"),title=endingCard.querySelector("h2"),copy=endingCard.querySelector(".intro-copy");
-     if(over)over.textContent="CAPITOLO XX · EPILOGO";
+     if(over)over.textContent="CAPITOLO XXXII · EPILOGO";
      if(title)title.textContent="Le tue scelte\nEldoria";
      if(copy)copy.textContent=chapterEnding;
     }
