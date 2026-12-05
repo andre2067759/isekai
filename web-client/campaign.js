@@ -64,18 +64,19 @@ const palettes=[
 {ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
 ];
 
-let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
+let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
-function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];visited=new Set();guideTalked=false;}
+function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
 function quests(c){return chapters[c-1].side.map((name,i)=>({id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:types[i].desc,target:types[i].target,reward:40+c*3+i*5}));}
 function save(){
  state.settings=state.settings||defaults;
  if(current>1){
   state.campaignMainKills=mainKills;state.campaignMainReady=mainReady;state.campaignBossSpawned=bossSpawned;
-  state.campaignNodes=nodes.map(n=>Object.assign({},n));state.campaignVisited=[...visited];state.campaignGuideTalked=guideTalked;
+  state.campaignNodes=nodes.map(n=>Object.assign({},n));state.campaignDevices=mainDevices.map(n=>Object.assign({},n));state.campaignNormalCleared=normalCleared;state.campaignWaveNo=waveNo;
+  state.campaignVisited=[...visited];state.campaignGuideTalked=guideTalked;
   state.campaignEnemies=core.enemies.map(e=>({x:e.x,y:e.y,hp:e.hp,max:e.max,alive:e.alive,cool:e.cool,phase:e.phase,flash:e.flash,kind:e.kind,isBoss:e.isBoss,name:e.name}));
  }
  core.saveState(false);
@@ -104,7 +105,9 @@ function onContinueGame(){
  current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
  if(current>1&&!state.chaptersCompleted.includes(current)){
   mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
+  normalCleared=!!state.campaignNormalCleared;waveNo=Number(state.campaignWaveNo)||1;waveSize=Math.ceil(ch().count/3);
   nodes=Array.isArray(state.campaignNodes)?state.campaignNodes.map(n=>Object.assign({},n)):[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
+  mainDevices=Array.isArray(state.campaignDevices)?state.campaignDevices.map(n=>Object.assign({},n)):[];
   visited=new Set(state.campaignVisited||[]);guideTalked=!!state.campaignGuideTalked;
   const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies:[];
   core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(ch().count)));
@@ -114,8 +117,8 @@ function onContinueGame(){
  }else if(state.chaptersCompleted.includes(current)){open("chapters");}
 }
 function makeEnemies(n){
- const a=[];for(let i=0;i<n;i++){const row=Math.floor(i/5),col=i%5,hp=44+current*2;
- a.push({x:330+col*175,y:350+row*150+(col%2)*30,hp,max:hp,alive:true,cool:0,phase:i,flash:0,kind:"normal",name:ch().enemy});}
+ const a=[];for(let i=0;i<n;i++){const row=Math.floor(i/5),col=i%5,hp=48+current*3;
+ a.push({x:330+col*175,y:Math.min(690,350+row*115+(col%2)*24),hp,max:hp,alive:true,cool:0,phase:i+waveNo,flash:0,kind:"normal",name:ch().enemy});}
  return a;
 }
 function spawnBoss(){
@@ -126,10 +129,10 @@ function spawnBoss(){
 function startChapter(id){
  const n=Number(id);if(!Number.isInteger(n)||n<2||n>20||n>Number(state.unlockedChapter||1))return;
  current=n;state.campaignChapter=n;state.map="forest";state.quest=7;state.activeSideQuests=[];
- mainKills=0;mainReady=false;bossSpawned=false;guideTalked=false;visited=new Set();
+ mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
  core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;core.hero.face=1;
- core.enemies.splice(0,core.enemies.length,...makeEnemies(ch().count));
+ core.enemies.splice(0,core.enemies.length,...makeEnemies(waveSize));
  core.projectiles.splice(0);core.setMode("game");$("endScreen").hidden=true;$("startScreen").hidden=true;
  $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
  $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(n).padStart(2,"0")+" · "+ch().title.toUpperCase();
@@ -161,8 +164,16 @@ function onEnemyDefeated(enemy){
  if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
  else{
   mainKills++;progress("hunt",1);
-  if(core.enemies.every(e=>!e.alive)&&!bossSpawned)spawnBoss();
-  else if(!bossSpawned)core.toast("Progresso trama: "+mainKills+"/"+ch().count);
+  if(core.enemies.every(e=>!e.alive)&&!normalCleared){
+   if(waveNo<3){
+    waveNo++;core.enemies.splice(0,core.enemies.length,...makeEnemies(waveSize));
+    core.showDialogue(["Una nuova ondata di "+ch().enemy+" si avvicina. Resta in guardia.","Ondata "+waveNo+" di 3."],"NARRATORE");
+   }else{
+    normalCleared=true;
+    mainDevices=[[440,310,"Primo sigillo"],[790,565,"Secondo sigillo"],[1010,270,"Nucleo della regione"]].map((p,i)=>({x:p[0],y:p[1],name:p[2],active:true,id:i}));
+    core.showDialogue(["La zona è libera dagli avversari. Tre dispositivi antichi si sono attivati nella regione.","Raggiungili e premi E per riallineare il sigillo."],"NARRATORE");
+   }
+  }else if(!normalCleared)core.toast("Progresso trama: "+mainKills+"/"+ch().count);
  }
  save();
 }
@@ -176,6 +187,7 @@ function drawWorldOverlay(cameraX,cameraY){
  label(284,418,ch().guide.toUpperCase().slice(0,22));
  rect(790,463,30,7,"#4d3b39");rect(802,443,7,22,"#76513e");rect(794,440,23,5,"#b68a65");rect(801,430,8,12,"#f4a65e");label(806,420,"CAMPO");
  nodes.forEach(n=>{if(!n.active)return;const p={erbe:"#80ca8a",minerale:"#9faab8",legno:"#c39160",cristalli:"#8bd9ed"};rect(n.x-7,n.y-9,14,14,p[n.kind]);rect(n.x-3,n.y-14,6,6,"#eff4dc");label(n.x,n.y-20,n.kind.toUpperCase());});
+ mainDevices.forEach(d=>{if(!d.active)return;rect(d.x-12,d.y-28,24,44,"#30354b");rect(d.x-6,d.y-36,12,10,"#a98bd9");rect(d.x-3,d.y-19,6,22,"#d4c5f1");rect(d.x-17,d.y+13,34,6,"#9d8767");label(d.x,d.y-44,d.name.toUpperCase().slice(0,18),"#f4dda9");});
  rect(1097,325,27,42,"#30354b");rect(1106,311,9,16,"#ae8bdf");rect(1097,331,27,5,"#e0ca91");label(1110,300,mainReady?"SIGILLO PRONTO":"SIGILLO");
  label(cameraX+480,cameraY+34,"CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase(),"#f3d9a0");
  if(core.enemies.some(e=>e.isBoss&&e.alive)){label(1085,370,ch().boss,"#f2d89d");ctx.strokeStyle="#d2a7f1";ctx.lineWidth=2;ctx.strokeRect(1055,380,60,55);}
@@ -205,6 +217,15 @@ function handleInteract(){
   }
   return true;
  }
+ const device=mainDevices.filter(d=>d.active).sort((a,b)=>dist(a.x,a.y)-dist(b.x,b.y))[0];
+ if(device&&normalCleared&&dist(device.x,device.y)<75){
+  device.active=false;core.gainXP(12);core.sfx("magic");
+  const remaining=mainDevices.filter(d=>d.active).length;
+  core.showDialogue(["Hai riallineato: "+device.name+".","Dispositivi ancora da attivare: "+remaining+"."],"SIGILLO",()=>{
+   if(remaining===0)spawnBoss();save();
+  });
+  save();return true;
+ }
  if(dist(1110,350)<125){
   if(mainReady)finishChapter();
   else core.showDialogue(["Il sigillo è protetto. Sconfiggi prima il custode che veglia sulla regione.","Avversari principali sconfitti: "+mainKills+"/"+ch().count+"."],"NARRATORE");
@@ -233,7 +254,7 @@ function render(type){
    return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1?'<span class="status-active">DAL CAPITOLO II</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
   }).join("")+'</div>';
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
-  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, incarichi, esplorazione e attività facoltative. Le stime sono di progettazione, non misurazioni di test.</p>';
+  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, ondate, dispositivi, custode, incarichi ed esplorazione. Stima di progetto, da verificare con test di gioco.</p>';
  }else if(type==="chapters"){
   header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: 100+ ore con trama, missioni secondarie ed esplorazione.</p></div><div class="chapter-grid">'+chapters.map(c=>{
