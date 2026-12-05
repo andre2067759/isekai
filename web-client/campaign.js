@@ -40,8 +40,6 @@ const types=[
  {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
 ];
 const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
-palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
-
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
 {ground1:"#293e57",ground2:"#38536b",grass:"#54748a",path:"#9c8468",treeDark:"#263b50",tree:"#385e70",treeLight:"#6f91a0",enemy:"#8d9fc6",enemyLight:"#c9d8ef"},
@@ -64,6 +62,7 @@ const palettes=[
 {ground1:"#37365e",ground2:"#4a4778",grass:"#6d68a2",path:"#9890a5",treeDark:"#292847",tree:"#494771",treeLight:"#8984bb",enemy:"#8d7bd1",enemyLight:"#ded0ff"},
 {ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
 ];
+palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
 let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
