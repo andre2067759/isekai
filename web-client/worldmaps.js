@@ -133,6 +133,8 @@ function layout(r,type){
   for(let i=0;i<6;i++){blocks.push({x:100+(i%3)*390,y:100+Math.floor(i/3)*350,w:100+(idx%3)*15,h:115});}
   blocks.push({x:550,y:315,w:180,h:75});
  }
+ if(idx%3===1)blocks.forEach((v,i)=>{v.x+=(i%2?28:-18);v.y+=(i%3)*12;});
+ if(idx%3===2)blocks.forEach((v,i)=>{v.x+=(i%2?-24:20);v.y+=(i%3===0?16:-10);});
  return {blocks};
 }
 function draw(cameraX,cameraY){
@@ -150,7 +152,7 @@ function draw(cameraX,cameraY){
  // Water channels in coastal or aquatic regions.
  if(["nymira","pelagia"].includes(r.id)){ctx.fillStyle=r.water;for(let x=0;x<W;x+=190)ctx.fillRect(x,0,42,H);ctx.fillStyle=r.path;ctx.fillRect(0,335,W,78);}
  // Buildings and walls are drawn as proper obstacles.
- L.blocks.forEach((b,i)=>{ctx.fillStyle="#00000044";ctx.fillRect(b.x+7,b.y+b.h-3,b.w,12);ctx.fillStyle=r.wall;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle=r.accent;ctx.fillRect(b.x,b.y,b.w,7);ctx.fillStyle="#252637";ctx.fillRect(b.x+12,b.y+18,b.w-24,b.h-28);ctx.fillStyle=r.accent+"99";ctx.fillRect(b.x+b.w/2-13,b.y+b.h-37,26,37);ctx.fillStyle="#171b2a";ctx.fillRect(b.x+b.w/2-6,b.y+b.h-29,12,29);});
+ L.blocks.forEach((b,i)=>{ctx.fillStyle="#00000044";ctx.fillRect(b.x+7,b.y+b.h-3,b.w,12);ctx.fillStyle=r.wall;ctx.fillRect(b.x,b.y,b.w,b.h);if(R.indexOf(r)%4===0){ctx.fillStyle=r.accent;ctx.fillRect(b.x-5,b.y-8,b.w+10,12);}else if(R.indexOf(r)%4===1){ctx.fillStyle=r.accent;ctx.fillRect(b.x,b.y-12,b.w,8);ctx.fillRect(b.x+8,b.y-19,Math.max(20,b.w-16),7);}else if(R.indexOf(r)%4===2){ctx.fillStyle=r.accent;ctx.fillRect(b.x,b.y,b.w,5);ctx.fillRect(b.x+b.w/2-5,b.y-14,10,14);}else{ctx.fillStyle=r.accent;ctx.fillRect(b.x,b.y-5,b.w,9);ctx.fillRect(b.x+8,b.y-12,8,7);ctx.fillRect(b.x+b.w-16,b.y-12,8,7);}ctx.fillStyle="#252637";ctx.fillRect(b.x+12,b.y+18,b.w-24,b.h-28);ctx.fillStyle=r.accent+"99";ctx.fillRect(b.x+b.w/2-13,b.y+b.h-37,26,37);ctx.fillStyle="#171b2a";ctx.fillRect(b.x+b.w/2-6,b.y+b.h-29,12,29);});
  // Dungeon pillars, crystals, and floor markings.
  if(type.startsWith("depth")||type==="secret"){for(let i=0;i<10;i++){const x=90+(i*113)%1090,y=95+(i*79)%560;ctx.fillStyle=r.accent+"66";ctx.fillRect(x,y,9,38);ctx.fillStyle="#ffffff55";ctx.fillRect(x-4,y-5,17,5);}}
  // Central plaza / village well.
