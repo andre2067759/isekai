@@ -256,23 +256,78 @@ function chapterVariant(chapter){
   if(state.storyFlags.includes("spring-spared")){v.intro="La sorgente è stata risparmiata. Liora ha trovato una pista alternativa, ma le chiuse stanno cedendo.";v.mission="Trova una fonte alternativa e rinnova il patto delle acque senza prosciugare il villaggio.";}
   else if(state.storyFlags.includes("spring-used")){v.intro="Il villaggio ricorda il sacrificio della sorgente. Liora ti aiuterà, ma pretende che tu mantenga la promessa.";v.mission="Ripristina la sorgente contesa e riconquista la fiducia dei canali.";}
  }
+ if(chapter===4){
+  if(state.storyFlags.includes("auralis-alert")){v.intro="Le sette campane hanno dato l'allarme. Auralis ha chiuso i ponti e ogni quartiere attende un segnale.";v.mission="Riapri i ponti e impedisci che l'allarme diventi una rivolta.";}
+  else if(state.storyFlags.includes("auralis-secret-repair")){v.intro="La riparazione segreta ha evitato il panico, ma una nota stonata continua a risuonare sotto la città.";v.mission="Trova la nota nascosta e ripara la campana senza rivelare il segreto.";}
+  else if(state.storyFlags.includes("auralis-community")){v.intro="Gli abitanti hanno partecipato alla riparazione. Ora ogni quartiere vuole sapere chi ha alterato il sistema.";v.mission="Raccogli le testimonianze dei quartieri e ricomponi la settima campana.";}
+ }
+ if(chapter===6){
+  if(state.storyFlags.includes("sylvar-seed-returned")){v.intro="Il seme è tornato alla foresta e le radici stanno guarendo. Nyra ti chiede di proteggere il risveglio.";v.mission="Difendi il Cuore di Radice mentre Sylvar ricostruisce la propria memoria.";}
+  else if(state.storyFlags.includes("sylvar-seed-studied")){v.intro="Lo studio del seme ha rivelato una traccia verso il marchio. Nyra teme però che il suo equilibrio sia fragile.";v.mission="Confronta le incisioni del seme con il marchio senza alterare la foresta.";}
+  else if(state.storyFlags.includes("sylvar-seed-divided")){v.intro="Il seme è stato diviso tra foresta, studiosi e abitanti. Ora le tre parti devono tornare a risuonare insieme.";v.mission="Riunisci le tre memorie del seme e risveglia il Cuore di Radice.";}
+ }
  if(chapter===7&&state.storyFlags.includes("conductor-claimed")){
   v.intro="Il nucleo di Bronzacava reagisce al marchio. Tarek teme che la sua energia possa cambiare Andrea più di quanto il ragazzo immagini.";
   v.mission="Stabilizza il nucleo prima che il suo potere alteri il marchio.";
  }
+ if(chapter===8){
+  if(state.storyFlags.includes("aerth-messenger-saved")){v.intro="Il messaggero salvato ha portato una lettera alla torre. Eris ha scoperto che qualcuno devia le correnti per isolare i villaggi.";v.mission="Segui la rotta del messaggero e riapri il collegamento tra le piattaforme.";}
+  else if(state.storyFlags.includes("aerth-tower-secured")){v.intro="La torre è stabile, ma il messaggero non è ancora tornato. Eris teme che conosca un segreto sulle correnti.";v.mission="Trova il messaggero disperso e ricostruisci la rotta che manca alla torre.";}
+  else if(state.storyFlags.includes("aerth-new-route")){v.intro="La nuova rotta laterale ha aperto un passaggio mai usato. Eris vuole renderlo sicuro prima che i mercanti lo scoprano.";v.mission="Mappa la rotta alternativa e stabilizza le quattro vele.";}
+ }
+ if(chapter===9){
+  if(state.storyFlags.includes("sahr-lens-exposed")){v.intro="La lente è stata mostrata al pubblico. I cartografi indipendenti sono arrivati a Sahr, ma i mercanti vogliono riprendersi la mappa.";v.mission="Proteggi i cartografi e rivela il percorso verso la città sepolta.";}
+  else if(state.storyFlags.includes("sahr-lens-sold")){v.intro="La lente è stata venduta e una ricompensa ti ha permesso di acquistare provviste. Samir non si fida più dei mercanti.";v.mission="Recupera una copia della mappa e ripara il rapporto con Samir.";}
+  else if(state.storyFlags.includes("sahr-lens-returned")){v.intro="La lente è tornata alle rovine. Le dune hanno mostrato un passaggio che prima era invisibile.";v.mission="Attraversa il passaggio antico e raggiungi la città senza sottrarre le sue reliquie.";}
+ }
  if(chapter===10){
   if(state.storyFlags.includes("orthea-open-archive")){v.intro="L'Archivio delle Voci è aperto. Le pagine proibite sono state copiate e la biblioteca non potrà più tornare al silenzio.";v.mission="Proteggi l'Archivio delle Voci e ricostruisci il Codice davanti ai testimoni.";}
   else if(state.storyFlags.includes("orthea-hidden-archive")){v.intro="Mira ti conduce nel corridoio riservato. L'archivio nascosto conserva una versione del Codice che nessun sovrano ha letto.";v.mission="Entra nel corridoio riservato e recupera il volume segreto di Asterion.";}
+ }
+ if(chapter===11){
+  if(state.storyFlags.includes("valedorn-orbit-restored")){v.intro="L'orbita è stabile, ma il ricordo del Primo resta nascosto. Ayla ha individuato una seconda anomalia nel cielo.";v.mission="Risolvi l'anomalia dell'osservatorio e proteggi la luna ricomposta.";}
+  else if(state.storyFlags.includes("valedorn-memory-opened")){v.intro="Il ricordo del Primo ha mostrato una scena che contraddice le cronache. Ayla vuole confrontarla con le stelle.";v.mission="Ricostruisci la scena lunare e verifica il ricordo di Asterion.";}
+  else if(state.storyFlags.includes("valedorn-fragment-shared")){v.intro="I villaggi custodiscono frammenti della luna. Ora ogni comunità possiede un pezzo della verità.";v.mission="Riunisci i frammenti affidati ai villaggi e riallinea l'orbita.";}
+ }
+ if(chapter===12){
+  if(state.storyFlags.includes("pelagia-crew-saved")){v.intro="L'equipaggio soccorso ha raccontato di una corrente che trascina le isole verso una rotta proibita.";v.mission="Segui la corrente dei superstiti e recupera la bussola errante.";}
+  else if(state.storyFlags.includes("pelagia-compass-chased")){v.intro="La bussola è vicina, ma l'equipaggio soccorso attende ancora. Neris ti chiede se la rotta vale il rischio.";v.mission="Raggiungi la bussola e torna a soccorrere la nave dispersa.";}
+  else if(state.storyFlags.includes("pelagia-charts-shared")){v.intro="Le carte sono state condivise tra le navi. Per la prima volta l'arcipelago dispone di una rotta comune.";v.mission="Coordina le navi e raggiungi l'isola centrale prima che cambi posizione.";}
  }
  if(chapter===13){
   if(state.storyFlags.includes("treaty-private-mediation")){v.intro="Le delegazioni accettano una mediazione privata. Se manterrai il segreto, il patto potrà nascere senza umiliare nessuno.";v.mission="Riunisci i delegati e concludi la mediazione prima che il confine si spezzi.";}
   else if(state.storyFlags.includes("treaty-evidence-public")){v.intro="Le prove del sabotaggio sono pubbliche. Alcuni regni chiedono giustizia, altri vogliono chiudere le frontiere.";v.mission="Proteggi i testimoni e impedisci che la verità scateni una guerra tra i regni.";}
   else if(state.storyFlags.includes("treaty-evidence-held")){v.intro="Le prove sono ancora segrete. Il confine si riempie di sospetti e qualcuno sta cercando di recuperare i documenti.";v.mission="Scopri chi vuole sottrarre le prove e proteggi il dossier dei sette sigilli.";}
  }
+ if(chapter===14){
+  if(state.storyFlags.includes("noctis-lanterns-lit")){v.intro="Tutte le lanterne sono accese e Noctis ricorda il proprio passato. Alcuni abitanti chiedono di riscriverne la storia.";v.mission="Proteggi le lanterne della memoria e ricomponi il racconto della fondazione.";}
+  else if(state.storyFlags.includes("noctis-consent")){v.intro="Gli abitanti hanno scelto quali ricordi condividere. Una lanterna è rimasta spenta e il suo custode non vuole parlare.";v.mission="Conquista la fiducia del custode e riaccendi la lanterna soltanto con il suo consenso.";}
+  else if(state.storyFlags.includes("noctis-memories-sealed")){v.intro="I ricordi sono stati sigillati per proteggere gli abitanti. Ora una presenza cerca di spezzare il sigillo dall'interno.";v.mission="Difendi il sigillo dei ricordi e scopri cosa si nasconde nella lanterna centrale.";}
+ }
+ if(chapter===15){
+  if(state.storyFlags.includes("dragon-soothed")){v.intro="Il drago delle ceneri riconosce Andrea e gli mostra un sentiero che solo chi ascolta il suo respiro può percorrere.";v.mission="Attraversa il sentiero del drago e spegni il vincolo che alimenta il vulcano.";}
+  else if(state.storyFlags.includes("dragon-banished")){v.intro="Il drago è stato allontanato, ma il vulcano ha perso il suo custode. Rukh teme che il cratere stia per crollare.";v.mission="Stabilizza il cratere e impedisci che la montagna perda il proprio equilibrio.";}
+  else if(state.storyFlags.includes("dragon-scale-requested")){v.intro="Il drago ha accettato di parlare, ma la sua scaglia è legata a un patto che non può essere forzato.";v.mission="Completa il patto con il drago e ottieni la sua scaglia senza spezzare il legame.";}
+ }
+ if(chapter===16){
+  if(state.storyFlags.includes("eidon-team-trial")){v.intro="La prova cooperativa ha cambiato il giudizio dei maestri. Ora vogliono capire se i sette stili possono combattere insieme.";v.mission="Coordina i tre cortili e completa la prova delle discipline unite.";}
+  else if(state.storyFlags.includes("eidon-solo-trial")){v.intro="Hai accettato la sfida individuale. I maestri riconoscono la tua forza, ma ti chiedono di dimostrare controllo.";v.mission="Supera la prova individuale e dimostra di saper fermare la lama al momento giusto.";}
+  else if(state.storyFlags.includes("eidon-trial-reframed")){v.intro="La classifica è stata rifiutata. I maestri hanno preparato una prova senza vincitori, ma con tre giudizi diversi.";v.mission="Riunisci i tre giudizi e dimostra che la disciplina non ha bisogno di una classifica.";}
+ }
+ if(chapter===17){
+  if(state.storyFlags.includes("asterion-memory-heard")){v.intro="La memoria completa di Asterion ha rivelato il nome che fu cancellato. Il tempio ora ti mostra una stanza che prima non esisteva.";v.mission="Apri la stanza della memoria e ricostruisci il giuramento del Primo.";}
+  else if(state.storyFlags.includes("asterion-questioned")){v.intro="Hai messo in dubbio la memoria di Asterion. Il tempio offre una prova materiale che può confermare o smentire il suo racconto.";v.mission="Trova la prova del giuramento e verifica la testimonianza del Primo.";}
+  else if(state.storyFlags.includes("asterion-forgiven")){v.intro="Hai accettato l'errore di Asterion. La memoria del Primo si è fatta più chiara, ma il tempio chiede una promessa nuova.";v.mission="Rinnova il giuramento senza ripetere l'errore che divise i regni.";}
+ }
  if(chapter===18){
   if(state.storyFlags.includes("capital-evacuated")){v.intro="I quartieri evacuati ospitano famiglie e feriti. La capitale è più fragile, ma i cittadini ricordano chi li ha messi in salvo.";v.mission="Difendi i rifugi e riattiva i pilastri senza abbandonare i quartieri evacuati.";}
   else if(state.storyFlags.includes("capital-herald-pursued")){v.intro="Hai inseguito l'Araldo e conosci la sua traccia. Gli alleati hanno preso in carico la capitale, ma la loro fiducia è in gioco.";v.mission="Raggiungi l'Araldo e interrompi il legame che spegne i sette pilastri.";}
   else if(state.storyFlags.includes("capital-center-defended")){v.intro="Il centro della capitale è ancora attivo. I quartieri esterni chiedono aiuto e il tempo per rispondere si sta esaurendo.";v.mission="Rafforza il cuore della capitale e manda soccorsi ai quartieri esterni.";}
+ }
+ if(chapter===19){
+  if(state.storyFlags.includes("void-memories-kept")){v.intro="Hai conservato i ricordi, anche quelli difficili. Il Vuoto li usa come specchi, ma ora conosci la loro origine.";v.mission="Ricomponi i ricordi custoditi e raggiungi il nucleo del Vuoto.";}
+  else if(state.storyFlags.includes("void-memories-released")){v.intro="Una parte dei ricordi è stata affidata al sigillo. La soglia è più stabile, ma alcuni volti sono diventati difficili da riconoscere.";v.mission="Ritrova i frammenti affidati al sigillo e raggiungi la soglia astrale.";}
+  else if(state.storyFlags.includes("void-memory-shared")){v.intro="Gli alleati hanno condiviso il ricordo. Il Vuoto non può più isolare Andrea senza affrontare tutte le voci insieme.";v.mission="Coordina i ricordi degli alleati e apri il passaggio verso il nucleo.";}
  }
  if(chapter===20){
   const friends=Object.values(state.relationships).filter(v=>v>0).length;
