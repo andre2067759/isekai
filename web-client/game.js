@@ -12,7 +12,8 @@ const defaults = {
   map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
   skill: ["Percezione del mana (latente)"], log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
   campaignChapter: 1, unlockedChapter: 1, chaptersCompleted: [], sideCompleted: [], activeSideQuests: [],
-  playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal"
+  playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal",
+  settings: {volume: 0.65, particles: true, screenShake: true, autosave: true, uiScale: 1}
 };
 let state = loadState();
 let mode = "title";
@@ -26,7 +27,7 @@ let dummy = {x: 760, y: 462, hp: 70, max: 70, active: false, defeated: false};
 let hero = {x: state.x, y: state.y, face: 1, attack: 0, dash: 0, hurt: 0, invuln: 0, walk: 0};
 let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, enemyHitClock = 0;
 let previous = 0, uiClock = 0, toastClock = 0;
-let audioContext = null, musicTimer = null, musicIndex = 0;
+let audioContext = null, musicTimer = null, musicIndex = 0, masterVolume = state.settings?.volume ?? 0.65;
 let soundEnabled = state.sound !== false;
 const melody = [392,494,587,494,440,587,659,587,392,494,587,784,659,587,494,440];
 const notes = {village:"LYTH · VILLAGGIO",forest:"BOSCO DI LYTH · RADURA"};
@@ -86,7 +87,7 @@ function tone(freq,duration,wave,gain){
   if(!soundEnabled || !audioContext) return;
   try{
     const osc=audioContext.createOscillator(), vol=audioContext.createGain();
-    osc.type=wave||"square"; osc.frequency.value=freq; vol.gain.setValueAtTime(gain||0.035,audioContext.currentTime);
+    osc.type=wave||"square"; osc.frequency.value=freq; vol.gain.setValueAtTime((gain||0.035)*masterVolume,audioContext.currentTime);
     vol.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+duration);
     osc.connect(vol); vol.connect(audioContext.destination); osc.start(); osc.stop(audioContext.currentTime+duration);
   }catch(e){}
@@ -328,7 +329,7 @@ function updateEnemies(dt){
     }
     e.phase+=dt*4;e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
     if(d<34 && e.cool<=0 && hero.invuln<=0){
-      state.hp=Math.max(0,state.hp-8);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");updateUI();
+      const incoming=8*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");updateUI();
       if(state.hp===0){
         state.hp=state.maxHp;hero.x=90;hero.y=465;state.x=hero.x;state.y=hero.y;
         showDialogue(["Le scintille oscure ti costringono a ritirarti. Ritrovi le forze sul sentiero, poco lontano dalla radura.","Puoi riprovare: le creature rimaste ti attendono."],"NARRATORE",()=>{updateUI();});
@@ -553,6 +554,8 @@ window.EclissiCore = {
   get state(){return state;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;},
   get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
   showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx,
+  setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();},
+  setVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)));state.settings=state.settings||{};state.settings.volume=masterVolume;},
   get notes(){return notes;}, get questNames(){return questNames;}
 };
 requestAnimationFrame(loop);
