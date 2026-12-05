@@ -169,7 +169,7 @@ function save(){
   state.campaignMainKills=mainKills;state.campaignMainReady=mainReady;state.campaignBossSpawned=bossSpawned;
   state.campaignNodes=nodes.map(n=>Object.assign({},n));state.campaignDevices=mainDevices.map(n=>Object.assign({},n));state.campaignNormalCleared=normalCleared;state.campaignWaveNo=waveNo;
   state.campaignVisited=[...visited];state.campaignGuideTalked=guideTalked;
-  state.campaignEnemies=core.enemies.map(e=>({x:e.x,y:e.y,hp:e.hp,max:e.max,alive:e.alive,cool:e.cool,phase:e.phase,flash:e.flash,kind:e.kind,isBoss:e.isBoss,name:e.name}));
+  state.campaignEnemies=core.enemies.map(e=>({x:e.x,y:e.y,hp:e.hp,max:e.max,alive:e.alive,cool:e.cool,phase:e.phase,flash:e.flash,kind:e.kind,isBoss:e.isBoss,name:e.name,speed:e.speed,touchDamage:e.touchDamage,attackInterval:e.attackInterval,alertRange:e.alertRange,contactRange:e.contactRange,pattern:e.pattern,specialTimer:e.specialTimer,phaseTwo:e.phaseTwo}));
  }
  core.saveState(false);
 }
@@ -219,7 +219,7 @@ function onContinueGame(){
   nodes=Array.isArray(state.campaignNodes)?state.campaignNodes.map(n=>Object.assign({},n)):[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
   mainDevices=Array.isArray(state.campaignDevices)?state.campaignDevices.map(n=>Object.assign({},n)):[];
   visited=new Set(state.campaignVisited||[]);guideTalked=!!state.campaignGuideTalked;
-  const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies:[];
+  const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies.map(e=>Object.assign({},e,e.isBoss?{pattern:e.pattern??(current%3),specialTimer:e.specialTimer??2.2,speed:e.speed??(16+(current%4)*2),touchDamage:e.touchDamage??(10+Math.floor(current/3)),attackInterval:e.attackInterval??1.2}:{})):[];
   core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(normalCleared?0:waveSize)));
   if(normalCleared&&!bossSpawned&&mainDevices.length&&mainDevices.every(d=>!d.active))spawnBoss();
   $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
