@@ -1,10 +1,13 @@
 # ECLISSI — Storia ramificata e conseguenze
 
+> **Stato corrente:** la campagna è stata estesa a 28 capitoli e 28 dungeon; le decisioni principali sono 28 con 84 alternative. L'Atlante contiene 22 profili regionali e 110 destinazioni procedurali. Il totale registrato è 448 incarichi, inclusi 420 facoltativi. Le stime di durata sono obiettivi progettuali, non risultati di playtest.
+
+
 ## Regola narrativa
 
 Ogni capitolo contiene un bivio principale, presentato dopo la scena introduttiva del capitolo (il primo arriva alla fine del prologo). La scelta viene salvata nel profilo e non può essere cambiata durante la stessa partita. Si può esplorare un altro percorso iniziando una nuova partita o caricando un salvataggio precedente.
 
-Ogni bivio offre tre alternative, per 84 esiti narrativi scritti. Le 100 commissioni rapide hanno descrizioni specifiche per la regione; non sono semplici segnaposto generici. Non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
+Ogni bivio offre tre alternative, per 84 esiti narrativi scritti. Le 140 commissioni rapide hanno descrizioni specifiche per la regione; non sono semplici segnaposto generici. Non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
 
 Il gioco registra quattro livelli di conseguenze:
 1. **Tratti di Andrea:** misericordia, verità, unità, risolutezza, segretezza, libertà, memoria, natura, potere e altri valori.
@@ -52,14 +55,14 @@ Le decisioni non si limitano a modificare il testo della scelta stessa: la memor
 
 ## Missioni brevi e percorsi alternativi
 
-Le 100 commissioni brevi sono state scritte con cinque titoli e cinque descrizioni diverse per ciascuna regione. Le attività usano cinque meccaniche (raccolta, caccia, incontro, scoperta e pratica), mentre alcune descrizioni vengono sostituite da varianti quando le decisioni precedenti hanno cambiato il contesto locale.
+Le 140 commissioni brevi sono state scritte con cinque titoli e cinque descrizioni diverse per ciascuna regione. Le attività usano cinque meccaniche (raccolta, caccia, incontro, scoperta e pratica), mentre alcune descrizioni vengono sostituite da varianti quando le decisioni precedenti hanno cambiato il contesto locale.
 
 Ogni capitolo offre:
 - 6 missioni secondarie regionali, circa 30 minuti ciascuna;
 - 5 commissioni rapide, circa 5–7 minuti ciascuna;
 - 1 missione di percorso di circa 10 minuti, scelta in base al tratto dominante.
 
-In una partita sono quindi disponibili 15 incarichi facoltativi per capitolo: 360 in tutto, di cui 72 nei 24 dungeon regionali. Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
+In una partita sono quindi disponibili 15 incarichi facoltativi per capitolo: 360 in tutto, di cui 72 nei 28 dungeon regionali. Le missioni di percorso hanno cinque famiglie narrative; attraverso più partite sono previste fino a 100 varianti regionali di questo incarico.
 
 ## Obiettivo di durata
 
@@ -70,9 +73,9 @@ In una partita sono quindi disponibili 15 incarichi facoltativi per capitolo: 36
 | Commissioni rapide | 100 | 11 h 40 min |
 | Missioni di percorso | 20 | 3 h 20 min |
 | Incarichi facoltativi nei dungeon | 60 | non ancora stimato |
-| **Totale contenuti** | **384 incarichi** | **circa 148 ore di obiettivo + dungeon non stimati** |
+| **Totale contenuti** | **448 incarichi** | **circa 172 ore (stima da verificare) di obiettivo + dungeon non stimati** |
 
-Le circa 148 ore sono una stima di progettazione, non un tempo dimostrato da un playtest completo. Il sistema di bivi, gli obiettivi alternativi e le missioni di percorso aumentano anche la rigiocabilità, che non è inclusa nel totale.
+Le circa 172 ore (stima da verificare) sono una stima di progettazione, non un tempo dimostrato da un playtest completo. Il sistema di bivi, gli obiettivi alternativi e le missioni di percorso aumentano anche la rigiocabilità, che non è inclusa nel totale.
 
 ## Test da completare
 
@@ -80,7 +83,7 @@ Prima di una release definitiva occorre provare ogni decisione in una partita re
 
 
 ## Conseguenze nei dungeon regionali
-I 24 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
+I 28 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
 
 
 ## Capitoli XXI–XXIV: conseguenze dopo l'Eclissi
