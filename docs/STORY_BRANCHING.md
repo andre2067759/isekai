@@ -4,7 +4,7 @@
 
 Ogni capitolo contiene un bivio principale, presentato dopo la scena introduttiva del capitolo (il primo arriva alla fine del prologo). La scelta viene salvata nel profilo e non può essere cambiata durante la stessa partita. Si può esplorare un altro percorso iniziando una nuova partita o caricando un salvataggio precedente.
 
-Ogni bivio offre tre alternative: non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
+Ogni bivio offre tre alternative, per 60 esiti narrativi scritti. Le 100 commissioni rapide hanno descrizioni specifiche per la regione; non sono semplici segnaposto generici. Non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
 
 Il gioco registra quattro livelli di conseguenze:
 1. **Tratti di Andrea:** misericordia, verità, unità, risolutezza, segretezza, libertà, memoria, natura, potere e altri valori.
@@ -39,6 +39,8 @@ Il gioco registra quattro livelli di conseguenze:
 
 ## Esempi di conseguenze a distanza
 
+Le decisioni non si limitano a modificare il testo della scelta stessa: la memoria di Andrea e i rapporti con i personaggi vengono controllati quando si avviano i capitoli successivi. Più scelte possono concorrere alla stessa scena, perciò due partite possono avere introduzioni, obiettivi e alleati disponibili diversi.
+
 - **Il segreto del marchio:** se Andrea lo nasconde, Sera nota la sua reticenza nel capitolo II. Se si confida con Leon o Elena, la famiglia diventa parte del mistero.
 - **Il cristallo della nebbia:** se viene distrutto, il capitolo III cambia obiettivo e deve ricostruire le memorie perdute.
 - **La sorgente di Nymira:** risparmiarla porta a cercare un'altra fonte; usarla richiede di ripristinare la sorgente e riconquistare fiducia.
@@ -49,6 +51,8 @@ Il gioco registra quattro livelli di conseguenze:
 - **Il finale:** il capitolo XX può chiudersi con l'Eredità Condivisa, il Custode delle Due Lune, un'Alba Senza Sigilli o una variante derivata dai tratti accumulati.
 
 ## Missioni brevi e percorsi alternativi
+
+Le 100 commissioni brevi sono state scritte con cinque titoli e cinque descrizioni diverse per ciascuna regione. Le attività usano cinque meccaniche (raccolta, caccia, incontro, scoperta e pratica), mentre alcune descrizioni vengono sostituite da varianti quando le decisioni precedenti hanno cambiato il contesto locale.
 
 Ogni capitolo offre:
 - 6 missioni secondarie regionali, circa 30 minuti ciascuna;
