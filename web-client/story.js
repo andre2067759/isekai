@@ -11,6 +11,7 @@ function ensure(){
  state.storyJournal=Array.isArray(state.storyJournal)?state.storyJournal:[];
 }
 ensure();
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 let pending=null;
 
 /* One irreversible turning point per chapter: three authored paths each. */
@@ -175,6 +176,7 @@ function choose(optionId){
  if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
  state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
  state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
  const callback=pending.after;pending=null;save();
  core.showDialogue([o[2],"La decisione è stata annotata nel Diario delle Scelte. I suoi effetti potranno riemergere molti capitoli dopo."],"SCELTA DI ANDREA",()=>{
   game.closePanel();if(callback)callback();
@@ -186,6 +188,7 @@ function renderDecision(target){
  target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · legame con "+esc(o[4]):"")+'</small></button>').join("")+'</div>';
 }
 function renderChoices(target){
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
  const rows=[];
  for(let n=1;n<=20;n++){
   const d=D[n-1],selected=state.storyChoices[key(n)];
