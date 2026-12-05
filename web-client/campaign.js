@@ -152,15 +152,15 @@ const palettes=[
 ];
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
+let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
-function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;}
+function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;if(narrative)narrative.onNewGame();}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
 function quests(c){
  const region=chapters[c-1];
- return region.side.map((name,i)=>{
+ const coreQuests=region.side.map((name,i)=>{
   const descriptions=[
    "Dai la caccia a "+region.enemy+" nei pressi di "+region.region+". Il bosco e i sentieri hanno bisogno di tranquillità.",
    "Raccogli quattro materiali luminosi a "+region.region+" e riportali al campo artigianale.",
@@ -169,8 +169,9 @@ function quests(c){
    "Prepara un oggetto da spedizione usando tre materiali trovati nella regione.",
    "Esercitati con spada, magia e scatto per affinare il controllo durante il viaggio."
   ];
-  return {id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:descriptions[i],target:types[i].target,reward:40+c*3+i*5};
+  return {id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:descriptions[i],target:types[i].target,reward:40+c*3+i*5,kind:"side"};
  });
+ return coreQuests.concat(narrative?narrative.extraQuests(c):[]);
 }
 function save(){
  state.settings=state.settings||defaults;
@@ -234,6 +235,7 @@ function onContinueGame(){
   $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
   $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
   refresh();
+  if(narrative)narrative.onResume(current,mainReady);
  }else if(state.chaptersCompleted.includes(current)){open("chapters");}
 }
 function makeEnemies(n){
@@ -261,7 +263,8 @@ function startChapter(id){
  core.projectiles.splice(0);core.setMode("game");$("endScreen").hidden=true;$("startScreen").hidden=true;
  $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
  $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(n).padStart(2,"0")+" · "+ch().title.toUpperCase();
- core.showDialogue([ch().intro,"Il tuo obiettivo: "+ch().mission],ch().guide);
+ const echo=narrative?narrative.chapterEcho(n):[];
+ core.showDialogue([ch().intro,...echo,"Il tuo obiettivo: "+ch().mission],ch().guide,()=>{if(narrative)narrative.onChapterStart(n);});
  core.updateUI();save();render("missions");
 }
 function onChapterOneComplete(){
@@ -271,6 +274,8 @@ function onChapterOneComplete(){
  if(!state.chaptersCompleted.includes(1))state.chaptersCompleted.push(1);
  state.unlockedChapter=Math.max(2,Number(state.unlockedChapter)||1);state.campaignChapter=1;save();refresh();
  $("questText").textContent="Capitolo I completato · scegli il prossimo viaggio";
+ $("endScreen").hidden=true;core.setMode("game");
+ if(narrative)narrative.onPrologueComplete();
 }
 function finishChapter(){
  const finished=ch();
@@ -291,8 +296,9 @@ function finishChapter(){
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
  const last=finished.id===20;
+ const chapterEnding=narrative?narrative.getChapterEnding(finished):finished.ending;
  const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
- core.showDialogue([finished.ending,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
+ core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
    core.setMode(last?"ending":"game");
    if(last)$("endScreen").hidden=false;
    render("chapters");$("campaignPanel").hidden=false;
@@ -393,7 +399,7 @@ function handleInteract(){
   save();return true;
  }
  if(dist(1110,350)<125){
-  if(mainReady)finishChapter();
+  if(mainReady){if(narrative)narrative.beforeChapterFinish(()=>finishChapter());else finishChapter();}
   else core.showDialogue(["Il sigillo è protetto. Sconfiggi prima il custode che veglia sulla regione.","Avversari principali sconfitti: "+mainKills+"/"+ch().count+"."],"NARRATORE");
   return true;
  }
@@ -417,12 +423,14 @@ function render(type){
   const c=ch(),all=quests(current),completed=state.sideCompleted||[],active=(state.activeSideQuests||[]).filter(q=>q.chapter===current);
   const main='<article class="main-mission-card"><div class="mission-top"><span class="mission-kind">MISSIONE PRINCIPALE</span><span class="mission-hours">~2,4 ORE</span></div><h3>'+esc(c.title)+': '+esc(c.mission)+'</h3><p>'+esc(c.intro)+'</p><div class="mission-progress"><i style="width:'+(state.chaptersCompleted.includes(current)?100:mainReady?95:0)+'%"></i></div><small>'+(state.chaptersCompleted.includes(current)?"Completata":mainReady?"Sigillo pronto: raggiungi l'altare":"Esplora la regione, segui la guida e sconfiggi il custode")+'</small></article>';
   const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
-  const list='<h3 class="subheading">INCARICHI SECONDARI · 6 PER CAPITOLO</h3><div class="side-list">'+all.map(q=>{
-   const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id);
-   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1&&!state.chaptersCompleted.includes(1)?'<span class="status-active">DOPO IL PROLOGO</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
-  }).join("")+'</div>';
+  const card=q=>{
+   const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id),duration=q.duration||(q.kind==="quick"?"~7 MIN":q.kind==="route"?"~10 MIN":"~30 MIN");
+   return '<article class="side-card '+(done?"done":ongoing?"active":q.kind==="route"?"route-quest":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · '+duration+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1&&!state.chaptersCompleted.includes(1)?'<span class="status-active">DOPO IL PROLOGO</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
+  };
+  const regular=all.filter(q=>q.kind==="side"||!q.kind),quick=all.filter(q=>q.kind==="quick"),route=all.filter(q=>q.kind==="route");
+  const list='<h3 class="subheading">MISSIONI SECONDARIE · 6 PER CAPITOLO</h3><div class="side-list">'+regular.map(card).join("")+'</div><h3 class="subheading">COMMISSIONI RAPIDE · 5 PER CAPITOLO</h3><div class="side-list">'+quick.map(card).join("")+'</div><h3 class="subheading">MISSIONE DI PERCORSO · CAMBIA CON LE TUE SCELTE</h3><div class="side-list">'+route.map(card).join("")+'</div>';
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
-  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5,4 ore tra trama (2,4 h), sei incarichi secondari (3 h), ondate, dispositivi, custode ed esplorazione. Stima di progetto, da verificare con test di gioco.</p>';
+  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di progetto: circa 6,1 ore per capitolo, con missione principale, secondarie, commissioni rapide e incarico di percorso. Durata stimata, da verificare con playtest.</p>';
  }else if(type==="chapters"){
   header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: circa 108 ore (48 h principali + 60 h secondarie). Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
@@ -446,7 +454,13 @@ function render(type){
    const open=r.chapters.some(n=>n<=unlocked),completed=r.chapters.every(n=>state.chaptersCompleted.includes(n));
    return '<article class="realm-card '+(completed?"done":open?"open":"locked")+'"><div class="realm-index">REGNO '+String(i+1).padStart(2,"0")+'</div><h3>'+esc(r.name)+'</h3><b>'+esc(r.tag)+'</b><p>'+esc(r.desc)+'</p><div class="realm-chapters">'+r.chapters.map(n=>'<span class="'+(state.chaptersCompleted.includes(n)?"done":n<=unlocked?"open":"locked")+'">CAP. '+String(n).padStart(2,"0")+'</span>').join("")+'</div><small>'+(completed?"Esplorazione registrata":open?"Rotta parzialmente aperta":"Rotta non ancora scoperta")+'</small></article>';
   }).join("")+'</div><article class="outer-realms"><div class="realm-index">OLTRE I SETTE REGNI</div><h3>Domini antichi e soglie astrali</h3><p>Orthea, Valedorn, Pelagia, il Confine dei Sette, Noctis, Ashkar, Eidon, il Tempio di Asterion, la Capitale e il Trono delle Due Lune.</p><div class="mini-progress"><i style="width:'+Math.min(100,Math.max(0,(unlocked-9)/11*100))+'%"></i></div><small>Rotte scoperte: '+Math.max(0,Math.min(11,unlocked-9))+'/11</small></article>';
-  }else if(type==="journal"){
+  }else if(type==="decision"){
+  header(type,"Una scelta che cambia il cammino","BIVIO NARRATIVO · CONSEGUENZE PERMANENTI");
+  if(narrative)narrative.renderDecision(target);
+ }else if(type==="choices"){
+  header(type,"Diario delle Scelte","IL PERCORSO DI ANDREA");
+  if(narrative)narrative.renderChoices(target);
+ }else if(type==="journal"){
   header(type,"Diario dell'avventura","APPUNTI E CRONACA");
   target.innerHTML='<div class="journal-grid"><article class="info-card"><h3>MISSIONE ATTUALE</h3><p>'+esc(ch().mission)+'</p><small>'+esc(ch().region)+'</small></article><article class="info-card"><h3>IL MARCHIO</h3><p>Il rombo nero sulla mano di Andrea appartiene al Primo Spadaccino. I venti sigilli custodiscono l armonia dei sette regni.</p></article><article class="info-card"><h3>CRONACA</h3><div class="log-list">'+(state.log||[]).slice(0,30).map(x=>'<p>✦ '+esc(x)+'</p>').join("")+'</div></article><article class="info-card"><h3>TEMPO DI GIOCO</h3><b>'+Math.floor((state.playSeconds||0)/3600)+' h '+Math.floor((state.playSeconds||0)%3600/60)+' min</b><small>Tempo registrato da questa versione in poi</small></article></div>';
  }else if(type==="inventory"){
@@ -475,6 +489,7 @@ function applySettings(){
 }
 function resetSettings(){state.settings=Object.assign({},defaults);core.setVolume(state.settings.volume);save();render("settings");core.toast("Impostazioni ripristinate.");}
 function clickPanel(e){
+ if(narrative&&narrative.handleClick(e))return;
  const equip=e.target.closest("[data-equip-item]");if(equip){equipItem(equip.dataset.equipItem);return;}
  const accept=e.target.closest("[data-accept-side]");if(accept){acceptSide(accept.dataset.acceptSide);return;}
  const start=e.target.closest("[data-start-chapter]");if(start){startChapter(start.dataset.startChapter);return;}
@@ -518,6 +533,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel:close,renderPanel:render,acceptSide,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
 boot();
 })();
