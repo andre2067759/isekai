@@ -110,7 +110,8 @@ function onContinueGame(){
   mainDevices=Array.isArray(state.campaignDevices)?state.campaignDevices.map(n=>Object.assign({},n)):[];
   visited=new Set(state.campaignVisited||[]);guideTalked=!!state.campaignGuideTalked;
   const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies:[];
-  core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(ch().count)));
+  core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(normalCleared?0:waveSize)));
+  if(normalCleared&&!bossSpawned&&mainDevices.length&&mainDevices.every(d=>!d.active))spawnBoss();
   $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
   $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
   refresh();
@@ -191,6 +192,30 @@ function drawWorldOverlay(cameraX,cameraY){
  rect(1097,325,27,42,"#30354b");rect(1106,311,9,16,"#ae8bdf");rect(1097,331,27,5,"#e0ca91");label(1110,300,mainReady?"SIGILLO PRONTO":"SIGILLO");
  label(cameraX+480,cameraY+34,"CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase(),"#f3d9a0");
  if(core.enemies.some(e=>e.isBoss&&e.alive)){label(1085,370,ch().boss,"#f2d89d");ctx.strokeStyle="#d2a7f1";ctx.lineWidth=2;ctx.strokeRect(1055,380,60,55);}
+ // Pixel landmark unique to the current chapter.
+ const lx=690,ly=260,pal=getPalette();
+ switch(current){
+  case 2: rect(lx,ly-75,12,95,"#5b839c");rect(lx-16,ly-37,44,58,"#8ac8d0");rect(lx+4,ly-90,5,20,"#c4f1ef");break;
+  case 3: rect(lx-28,ly-58,15,100,"#827b72");rect(lx+18,ly-75,16,117,"#aaa08d");rect(lx-35,ly-63,30,7,"#d1c5a6");rect(lx+12,ly-80,28,8,"#d1c5a6");break;
+  case 4: rect(lx-18,ly-70,36,110,"#6b526d");rect(lx-28,ly-80,56,12,"#c7a86f");rect(lx-7,ly-44,14,22,"#e3c77f");rect(lx-3,ly-22,6,12,"#f5e1a1");break;
+  case 5: rect(lx-36,ly-6,75,12,"#6b9ca4");rect(lx-30,ly+8,60,32,"#4b7f91");rect(lx-12,ly-54,24,48,"#7fcbd0");rect(lx-4,ly-64,8,15,"#d5f3e5");break;
+  case 6: rect(lx-8,ly-98,18,140,"#5a493a");rect(lx-58,ly-94,120,28,"#477c5c");rect(lx-38,ly-122,82,32,"#5d9867");rect(lx-17,ly-139,45,24,"#80b77b");break;
+  case 7: rect(lx-48,ly+17,115,5,"#967d5d");rect(lx-48,ly+33,115,5,"#967d5d");rect(lx-35,ly+6,10,26,"#c0a26f");rect(lx+42,ly+6,10,26,"#c0a26f");rect(lx-5,ly-18,45,22,"#98704e");rect(lx+2,ly-25,30,8,"#d9b677");break;
+  case 8: rect(lx-5,ly-90,10,135,"#7d9bac");rect(lx-48,ly-74,96,7,"#b7d5de");rect(lx-44,ly-80,14,24,"#98c9d4");rect(lx+30,ly-80,14,24,"#98c9d4");rect(lx-2,ly-100,4,18,"#ecdfb0");break;
+  case 9: rect(lx-45,ly-27,90,54,"#a38e6b");rect(lx-32,ly-54,64,28,"#c1a977");rect(lx-9,ly-90,18,35,"#e5c27b");rect(lx-4,ly-98,8,8,"#fff0b4");break;
+  case 10: rect(lx-58,ly-62,22,105,"#6e5470");rect(lx-24,ly-62,22,105,"#6e5470");rect(lx+10,ly-62,22,105,"#6e5470");rect(lx-65,ly-70,86,8,"#b79a75");rect(lx-52,ly-38,12,5,"#d3b87c");rect(lx-18,ly-38,12,5,"#d3b87c");break;
+  case 11: rect(lx-9,ly-95,18,137,"#7980a4");rect(lx-30,ly-55,60,10,"#b6b8cf");rect(lx-22,ly-84,45,8,"#a9afd3");rect(lx-3,ly-111,6,17,"#e5e0ff");break;
+  case 12: rect(lx-5,ly-90,10,132,"#8a6e53");rect(lx-54,ly-65,100,55,"#a66e5e");rect(lx-38,ly-55,68,33,"#d0a079");rect(lx-2,ly-115,4,30,"#e5d6b1");break;
+  case 13: rect(lx-62,ly-42,124,80,"#665d61");rect(lx-40,ly-72,12,112,"#ad8e6d");rect(lx+28,ly-72,12,112,"#ad8e6d");rect(lx-36,ly-66,80,25,"#b66f68");rect(lx-8,ly-59,16,12,"#e1c28e");break;
+  case 14: rect(lx-48,ly-50,98,90,"#34314d");rect(lx-34,ly-83,13,35,"#d8ae79");rect(lx+21,ly-83,13,35,"#d8ae79");rect(lx-30,ly-48,60,12,"#a88fd1");rect(lx-3,ly-32,6,28,"#e6bb82");break;
+  case 15: rect(lx-58,ly-5,116,48,"#4e3435");rect(lx-42,ly-48,84,47,"#75433c");rect(lx-24,ly-77,48,32,"#a85e42");rect(lx-8,ly-98,16,24,"#e18a4d");rect(lx-3,ly-114,6,18,"#f4c078");break;
+  case 16: rect(lx-60,ly+19,120,7,"#876d4e");rect(lx-36,ly-56,16,76,"#8f765d");rect(lx+20,ly-56,16,76,"#8f765d");rect(lx-44,ly-65,32,8,"#d3ad79");rect(lx+12,ly-65,32,8,"#d3ad79");break;
+  case 17: rect(lx-56,ly-68,16,110,"#7b7186");rect(lx+40,ly-68,16,110,"#7b7186");rect(lx-60,ly-78,120,12,"#b7a4c4");rect(lx-4,ly-96,8,18,"#d4c2ed");break;
+  case 18: for(let i=0;i<7;i++){rect(lx-72+i*21,ly-32-(i%2)*18,10,75,"#7b6e89");rect(lx-69+i*21,ly-41-(i%2)*18,4,9,"#f0d48f");}break;
+  case 19: ctx.strokeStyle="#9f88dc";ctx.lineWidth=8;ctx.beginPath();ctx.arc(lx,ly-10,52,0,Math.PI*2);ctx.stroke();rect(lx-3,ly-67,6,112,"#c9b5f1");rect(lx-54,ly-13,108,6,"#d6c6ff");break;
+  case 20: rect(lx-65,ly+5,130,38,"#796445");rect(lx-49,ly-42,98,50,"#a48a61");rect(lx-36,ly-79,18,48,"#d4bc8b");rect(lx+18,ly-79,18,48,"#d4bc8b");rect(lx-9,ly-103,18,23,"#f0d7a4");break;
+ }
+ ctx.fillStyle=pal.accent||"#d6c28a";ctx.fillRect(lx-3,ly+44,6,5);
  if(state.settings.particles){for(let i=0;i<8;i++){const x=cameraX+((i*137+Math.floor(performance.now()/90))%900),y=cameraY+65+((i*71)%410);rect(x,y,2,2,"#e8d8a8aa");}}
 }
 function handleInteract(){
