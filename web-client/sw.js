@@ -8,6 +8,7 @@ const APP_FILES = [
   "./dungeons.js",
   "./worldmaps.js",
   "./story.js",
+  "./items.js",
   "./pwa.js",
   "./manifest.webmanifest",
   "./assets/eclissi-icon.svg",
