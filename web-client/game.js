@@ -339,7 +339,7 @@ function updateEnemies(dt){
     }
     e.phase+=dt*(e.isBoss?2.2:4);e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
     if(d<(e.contactRange||34) && e.cool<=0 && hero.invuln<=0){
-      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");
+      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
       if(state.hp===0){
