@@ -33,6 +33,10 @@ const S=[
 ["Il Mare delle Promesse","Santuario delle Maree","Nymira e Pelagia","Liora e Neris","Predone del riflusso","Abissarca delle Correnti",17,"Le rotte cambiano e le sorgenti si dividono. Liora e Neris chiedono ad Andrea di ricucire un patto che non può essere imposto dall'alto.","Riapri le rotte, ascolta le comunità costiere e supera la prova dell'Abissarca.","Le acque tornano a collegare i villaggi: ogni porto avrà voce nel patto.","Reti da riparare|Perle di marea|Il messaggio di Liora|Le boe sommerse|Una bussola affidabile|Passo sulle onde"],
 ["Le Radici del Primo","Giardino sotto Aster","Antico Eldoria","Nyra e Rukh","Guardiano delle radici","Colosso della Memoria",18,"Una radice attraversa le rovine di Aster e raggiunge un luogo che non compare in alcuna mappa. Nyra riconosce il segno di un patto precedente ad Asterion.","Segui le radici, ricostruisci il patto originario e scegli cosa restituire alla terra.","Il giardino risponde al Marchio: il potere del Primo era nato da una scelta condivisa.","Semi del giardino|Pietre radicate|La paura di Rukh|I cerchi di pietra|Un innesto antico|Equilibrio della lama"],
 ["L'Alba dei Sette","Piazza delle Due Lune","Eldoria","Leon, Elena e tutti gli alleati","Echi dell'Eclissi","Il Sovrano Senza Nome",20,"Un'ultima ombra tenta di riscrivere il patto appena ricostruito. Leon ed Elena raggiungono Andrea: questa volta il futuro non può essere deciso da una sola persona.","Riunisci gli alleati, supera la prova delle Due Lune e decidi come custodire il nuovo equilibrio.","Eldoria sceglie il proprio domani. Il viaggio di Andrea diventa una storia raccontata da molti.","Provviste per la piazza|Frammenti delle due lune|Le parole di Leon ed Elena|I sette sentieri|La veste dell'alba|Il Fendente Invisibile perfetto"]
+["La Città delle Maschere","Veyra, città dei mille volti","Veyra","Mira e Samir","Imitatore di vetro","Maestra delle Maschere",18,"A Veyra ogni quartiere racconta una versione diversa della stessa giornata. Mira riconosce nelle maschere il simbolo di un patto cancellato dagli archivi.","Raccogli le testimonianze dei quartieri, smaschera le false memorie e raggiungi il Teatro degli Specchi.","Le maschere vengono deposte: Veyra custodisce le differenze senza nascondersi dietro di esse.","Maschere da restaurare|Specchi per gli artigiani|Il dubbio di Mira|I vicoli sovrapposti|Una voce autentica|Duello delle apparenze"],
+["La Biblioteca delle Stelle","Osservatorio di Caelora","Caelora","Ayla ed Eris","Astrolabio errante","Cartografo del Firmamento",19,"Le stelle sopra Caelora si spostano seguendo le decisioni prese nei regni. Ayla teme che una mappa celeste stia riscrivendo le rotte del mondo.","Riallinea gli osservatori, recupera tre mappe stellari e scopri chi sta cambiando il cielo.","Le costellazioni tornano leggibili e rivelano una strada oltre le due lune.","Lenti da lucidare|Polvere di cometa|Le note di Ayla|Le terrazze celesti|Un sestante stellare|Rotta tra le costellazioni"],
+["Il Treno delle Terre Perdute","Ferrovia di Meridia","Meridia","Tarek e Neris","Predone del binario","Locomotiva del Vuoto",20,"Un'antica ferrovia attraversa territori che non compaiono più sulle mappe. Tarek vuole ripararla, Neris teme che conduca le comunità in una trappola.","Rimetti in funzione le stazioni, libera i vagoni bloccati e raggiungi il convoglio senza macchinista.","La ferrovia diventa una via pubblica che collega villaggi dimenticati.","Bulloni per la locomotiva|Carbone cristallino|Il turno di Tarek|Le stazioni abbandonate|Un fischio di segnalazione|Scorta al convoglio"],
+["Il Patto dei Nomi","Piana delle Origini","Orun","Leon ed Elena","Eco senza nome","Il Notaio Eterno",21,"Nella Piana delle Origini, i nomi delle persone scompaiono dai registri e dai ricordi. Leon ed Elena scoprono che il fenomeno è legato al primo giuramento pronunciato prima di Asterion.","Raccogli i nomi restituiti dalle comunità e ricostruisci il patto che protegge l'identità di ogni abitante.","Il registro viene aperto a tutti: nessuno dovrà più dipendere da un unico custode per essere ricordato.","Inchiostro per i registri|Pietre con iscrizioni|Le parole di Elena|I villaggi della piana|Un sigillo personale|La promessa dei nomi"]
 ];
 const chapters=S.map((r,i)=>({id:i+1,title:r[0],region:r[1],kingdom:r[2],guide:r[3],enemy:r[4],boss:r[5],count:r[6],intro:r[7],mission:r[8],ending:r[9],side:r[10].split("|")}));
 const deviceNames=[
@@ -60,6 +64,16 @@ const deviceNames=[
  ["Boa del ritorno","Bussola del patto","Cuore delle maree"],
  ["Radice d’argento","Pietra del giuramento","Giardino originario"],
  ["Sigillo dell’alba","Risonanza dei regni","Trono condiviso"]
+
+ ["Maschera incrinata","Specchio sincero","Teatro degli Specchi"],
+ ["Lente di Caelora","Carta celeste","Costellazione guida"],
+ ["Binario riparato","Fischio del convoglio","Stazione ritrovata"],
+ ["Nome restituito","Registro aperto","Patto delle Origini"]
+
+ "La Maestra delle Maschere cambia volto a ogni passo. Le immagini rivelano ricordi che non appartengono a nessuno dei presenti.",
+ "Il Cartografo del Firmamento dispiega una volta stellata. Le costellazioni si muovono come mappe vive.",
+ "La Locomotiva del Vuoto avanza senza binari visibili. Il suo fischio richiama echi delle stazioni liberate.",
+ "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri."
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
 if(state.chaptersCompleted.includes(20))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,21);
@@ -89,6 +103,11 @@ const guideDialogue=[
  ["Nyra posa una mano sulla radice d'argento. «La memoria non è una catena: è una radice che nutre ciò che deve ancora crescere».","Rukh ascolta il terreno. «Il drago mi ha insegnato che anche la forza più antica può imparare a custodire»."],
  ["Elena sistema il mantello di Andrea. «Non devi diventare una leggenda per meritare fiducia. Resta capace di ascoltare».","Leon posa la mano sull'elsa. «Questa volta non ti chiedo di essere il più forte. Ti chiedo di ricordare perché hai iniziato»."]
 
+
+ ["Mira osserva le maschere. «Non tutte le persone nascondono qualcosa: a volte cambiano volto per sentirsi al sicuro».","Samir aggiunge: «Confronta le testimonianze. Una mappa onesta mostra anche le strade che non coincidono»."],
+ ["Ayla indica le costellazioni. «Le stelle non sono ferme, ma non per questo mentono».","Eris aggiunge: «Una rotta nuova non cancella quella vecchia. Può aprire un'altra possibilità»."],
+ ["Tarek posa una mano sul vecchio binario. «Questa ferrovia fu costruita da persone che non si conoscevano, eppure lavorarono insieme».","Neris controlla il convoglio. «Una via vale quanto la possibilità di tornare indietro in sicurezza»."],
+ ["Elena apre il registro. «Un nome non è una proprietà da custodire: è una storia che una persona può scegliere di raccontare».","Leon annuisce: «Il primo giuramento chiedeva che nessuno venisse cancellato»."]
 ];
 const bossIntros=[
  "Una scintilla si raccoglie sopra l'altare. Il Custode della Nebbia emerge dal velo e cerca di proteggere il cristallo che lo tiene legato al bosco.",
@@ -146,7 +165,7 @@ const chapterSkills=[
  "Lente Solare","Memoria Arcana","Velo Lunare","Corrente di Pelagia",
  "Patto dei Sette","Lanterna dell'Alba","Respiro delle Ceneri","Equilibrio delle Tre Lame",
  "Giuramento di Asterion","Sincronia dei Sigilli","Fendente Invisibile","Rebirth: Unione dei Sigilli",
- "Eco dei Compagni","Patto delle Maree","Radice del Primo","Fendente dell’Alba"
+ "Eco dei Compagni","Patto delle Maree","Radice del Primo","Fendente dell’Alba","Velo delle Maschere","Astrolabio Vivente","Scatto del Convoglio","Giuramento dei Nomi"
 ];
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
@@ -172,7 +191,7 @@ const palettes=[
 ];
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(24,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
+let current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
@@ -219,7 +238,7 @@ function equipItem(index){
  const slot=slotForItem(item);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  state.equipmentStats=state.equipmentStats||{attack:0,defense:0,magic:0};
- const tier=Math.min(24,Math.max(current,Math.floor(Number(index)/3)+1));
+ const tier=Math.min(28,Math.max(current,Math.floor(Number(index)/3)+1));
  state.equipment[slot]=item;
  if(slot==="weapon")state.equipmentStats.attack=4+tier*2;
  if(slot==="armor")state.equipmentStats.defense=Math.min(.35,.05+tier*.012);
@@ -490,8 +509,8 @@ function render(type){
   header(type,"Dungeon · Capitolo "+current,ch().region.toUpperCase());
   target.innerHTML=dungeonSystem?dungeonSystem.panelHTML(current):"<p class=empty-note>Il sistema dei dungeon non è disponibile.</p>";
  }else if(type==="chapters"){
-  header(type,"Viaggio nei sette regni","24 CAPITOLI · CAMPAGNA COMPLETA");
-  target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/24</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/24*100+'%"></i></div><p>Durata obiettivo: circa 148 ore tra trama, secondarie, commissioni e percorsi; i dungeon sono esclusi. Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
+  header(type,"Viaggio nei sette regni","28 CAPITOLI · CAMPAGNA COMPLETA");
+  target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/28</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/28*100+'%"></i></div><p>Durata obiettivo: circa 148 ore tra trama, secondarie, commissioni e percorsi; i dungeon sono esclusi. Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
    const done=state.chaptersCompleted.includes(c.id),unlocked=c.id<=Number(state.unlockedChapter||1),currentHere=c.id===current;
    const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
    return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id===1?(done?'<button class="pixel-btn tiny" data-start-chapter="1">RIGIOCA · INCARICHI</button>':'<span class="chapter-status">'+button+'</span>'):'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>')+'</article>';
