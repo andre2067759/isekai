@@ -7,10 +7,10 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 - 20 capitoli attraverso i sette regni di Eldoria.
 - 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
 - 20 decisioni narrative permanenti, tre alternative ciascuna, con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
-- 120 missioni secondarie, 100 commissioni rapide e 20 missioni di percorso disponibili in una singola partita: 240 incarichi facoltativi oltre alle 20 missioni principali.
+- 120 missioni secondarie, 100 commissioni rapide, 20 missioni di percorso e 60 incarichi nei dungeon: 300 incarichi facoltativi oltre alle 20 missioni principali.
 - Le 100 commissioni rapide hanno titoli e descrizioni regionali distinti; le missioni di percorso cambiano in base al tratto dominante, con fino a 100 combinazioni tra regioni e percorsi.
 - Obiettivo di durata di progetto: circa 123 ore (48 ore principali + 75 ore facoltative). Le scelte rendono inoltre le partite successive differenti.
-- Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe uniche, quest narrative approfondite, bilanciamento e playtest restano necessari.
+- Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe overworld dedicate, quest narrative ancora più approfondite, bilanciamento e playtest restano necessari. I nuovi dungeon ampliano il contenuto, ma il loro tempo non è ancora incluso nella stima di 123 ore.
 
 ## Sistemi presenti
 
