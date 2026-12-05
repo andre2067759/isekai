@@ -69,7 +69,7 @@ function makeEnemy(index){
  return {x:p[0],y:p[1],hp,max:hp,alive:true,cool:0,phase:index*2+run.chapter,flash:0,kind:"dungeon",isDungeonMob:true,name:index===2?("Elite · "+d.mob):d.mob,speed:25+(run.chapter%5)*3+(index===2?10:0),touchDamage:7+Math.floor(run.chapter/4),attackInterval:1.2,alertRange:260,contactRange:34,bodyColor:d.accent,lightColor:d.trim,bossStyle:run.chapter%5};
 }
 function bossEnemy(){
- const d=cfg(run.chapter),hp=260+run.chapter*28+(run.branch==="resolve"?70:0);
+ const d=cfg(run.chapter),hp=260+run.chapter*28+(run.branch==="resolve"?70:run.branch==="mercy"?-45:0);
  return {x:1090,y:555,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,isDungeonBoss:true,name:d.boss,speed:18+(run.chapter%4)*3,touchDamage:12+Math.floor(run.chapter/3),attackInterval:1.25,alertRange:360,contactRange:48,pattern:run.chapter%5,specialTimer:1.9,bodyColor:d.accent,lightColor:d.trim,bossStyle:run.chapter%5,phaseTwo:false};
 }
 function enemiesClear(){return !core.enemies.some(e=>e.alive);}
@@ -122,7 +122,7 @@ function enter(id){
  const d=cfg(chapter),branch=branchFor(chapter),saved=core.enemies.map(e=>({...e}));
  run={active:true,paused:false,chapter,branch,puzzles:[false,false,false],caches:[false,false,false],cacheCount:0,npcTalked:false,mobsDefeated:0,bossSpawned:false,bossDefeated:false,outcome:null,returnPosition:{x:core.hero.x,y:core.hero.y},savedWorldEnemies:saved,enteredAtChapter:chapter,sceneSeen:false};
  if(branch==="resolve")run.extraTrial=true;
- if(branch==="truth")run.hiddenCache=true;
+ if(branch==="truth"||branch==="secrecy")run.hiddenCache=true;run.secrecyPassage=branch==="secrecy";
  if(branch==="unity")run.allyEcho=true;
  const layout=wallsFor(chapter);
  run.walls=layout;
