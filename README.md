@@ -7,7 +7,7 @@
 Apri [web-client](web-client/) per la versione browser e consulta il suo [README](web-client/README.md).
 
 - **Windows:** avvia `web-client/Avvia-ECLISSI.bat`, poi installa l'app da Chrome o Edge.
-- **Android:** scarica `ECLISSI-Android.apk` dalla sezione [Releases](https://github.com/andre2067759/isekai/releases) e installala. La build Android include i file di gioco e funziona offline.
+- **Android:** scarica l'APK dall'ultimo workflow riuscito [Build ECLISSI Android](https://github.com/andre2067759/isekai/actions/workflows/android-apk.yml), nella sezione **Artifacts**. Estrai lo ZIP e installa `ECLISSI-Android.apk`. La build include il gioco e funziona offline.
 - **Browser/PWA:** GitHub Pages resta un'alternativa web facoltativa; non è necessaria per l'APK Android.
 
 ## Contenuti attuali
