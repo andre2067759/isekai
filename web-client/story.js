@@ -92,10 +92,10 @@ const D=[
 ["remember","Conserva i ricordi","Accetti di affrontare il passato senza cancellare nulla.","memory|truth","","void-memories-kept"],
 ["release","Lascia andare il peso","Non permetti al passato di governare ogni scelta. Una parte dei ricordi verrà affidata al sigillo.","freedom|mercy","","void-memories-released"],
 ["share","Condividi il ricordo","Nessuno dovrà portarlo da solo. La memoria diventa una responsabilità comune.","unity|trust","","void-memory-shared"]]],
-["Il destino che resta","L'Eclissi si ferma. Il marchio offre tre possibilità, ma soltanto una può diventare il futuro di Eldoria.",[
-["share","Condividi il potere","Dividi i sigilli tra i regni e rinunci al controllo assoluto. Eldoria resterà fragile, ma nessuno potrà governarla da solo.","unity|mercy","","ending-shared"],
-["bear","Porta il sigillo con te","Diventi il custode delle due lune. I regni sono protetti, ma il peso della scelta resta tuo.","sacrifice|resolve","","ending-guardian"],
-["release","Libera Eldoria dai sigilli","Rinunci alla magia che ha retto i regni per secoli. Il mondo dovrà costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]],
+["Il primo patto dopo l'Eclissi","L'Eclissi si ferma, ma i regni devono decidere come ricostruire. Quale principio guiderà i primi mesi di pace?",[
+["share","Condividi le responsabilità","Affidi ai regni il compito di ricostruire insieme, con assemblee e verifiche pubbliche.","unity|mercy","","post-eclipse-shared"],
+["bear","Custodisci i sigilli","Accetti di sorvegliare il fragile equilibrio finché i regni non saranno pronti.","sacrifice|resolve","","post-eclipse-guarded"],
+["release","Restituisci autonomia ai regni","Riduci il ruolo dei sigilli e lasci che ogni comunità scelga come organizzarsi.","freedom|truth","","post-eclipse-autonomy"]]],
 ["Le memorie dei compagni","Dopo l'Eclissi, Mira e Sera scoprono che alcune pagine del Codice contengono ricordi incompleti degli alleati. Chi deve custodirli?",[
 ["public","Restituisci i ricordi a tutti","Ogni compagno potrà raccontare la propria versione e correggere il Codice.","truth|unity","Mira","chronicles-shared"],
 ["private","Affida ogni pagina al suo autore","I ricordi resteranno nelle mani di chi li ha vissuti. Proteggi la loro intimità, ma le versioni resteranno separate.","mercy|secrecy","Sera","chronicles-private"],
@@ -235,7 +235,7 @@ function renderDecision(target){
  target.innerHTML='<article class="decision-intro"><div class="decision-kicker">CAPITOLO '+String(pending.chapter).padStart(2,"0")+' · BIVIO NARRATIVO</div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p><small>La scelta sarà permanente in questo salvataggio e potrà cambiare dialoghi, alleati, incarichi, rotte e finale.</small></article><div class="decision-options">'+d[2].map((o,i)=>'<button class="decision-option" type="button" data-story-choice="'+o[0]+'"><span class="decision-number">SCELTA '+(i+1)+'</span><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p><small>Conseguenze: '+esc(o[3].replace("|"," · ").toUpperCase())+(o[4]?" · "+((o[6]??1)>0?"legame con ":"tensione con ")+esc(o[4]):"")+'</small></button>').join("")+'</div>';
 }
 function renderChoices(target){
- const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/24";
  const rows=[];
  for(let n=1;n<=24;n++){
   const d=D[n-1],selected=state.storyChoices[key(n)];
