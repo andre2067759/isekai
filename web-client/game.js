@@ -79,7 +79,8 @@ function initAudio(){
     if(!musicTimer){
       musicTimer=setInterval(()=>{
         if(!soundEnabled || !audioContext) return;
-        const freq=melody[musicIndex%melody.length]; musicIndex++;
+        const theme=window.EclissiCampaign?.getMusicTheme?.()||melody;
+        const freq=theme[musicIndex%theme.length]; musicIndex++;
         tone(freq,0.22,"square",0.018);
         if(musicIndex%4===0) tone(freq/2,0.32,"triangle",0.012);
       },330);
