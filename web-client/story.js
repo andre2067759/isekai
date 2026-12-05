@@ -95,7 +95,23 @@ const D=[
 ["Il destino che resta","L'Eclissi si ferma. Il marchio offre tre possibilità, ma soltanto una può diventare il futuro di Eldoria.",[
 ["share","Condividi il potere","Dividi i sigilli tra i regni e rinunci al controllo assoluto. Eldoria resterà fragile, ma nessuno potrà governarla da solo.","unity|mercy","","ending-shared"],
 ["bear","Porta il sigillo con te","Diventi il custode delle due lune. I regni sono protetti, ma il peso della scelta resta tuo.","sacrifice|resolve","","ending-guardian"],
-["release","Libera Eldoria dai sigilli","Rinunci alla magia che ha retto i regni per secoli. Il mondo dovrà costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]]
+["release","Libera Eldoria dai sigilli","Rinunci alla magia che ha retto i regni per secoli. Il mondo dovrà costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]],
+["Le memorie dei compagni","Dopo l'Eclissi, Mira e Sera scoprono che alcune pagine del Codice contengono ricordi incompleti degli alleati. Chi deve custodirli?",[
+["public","Restituisci i ricordi a tutti","Ogni compagno potrà raccontare la propria versione e correggere il Codice.","truth|unity","Mira","chronicles-shared"],
+["private","Affida ogni pagina al suo autore","I ricordi resteranno nelle mani di chi li ha vissuti. Proteggi la loro intimità, ma le versioni resteranno separate.","mercy|secrecy","Sera","chronicles-private"],
+["weave","Crea una cronaca comune","Unisci le testimonianze senza cancellarne le differenze. Il Codice diventerà un racconto aperto.","unity|memory","Mira","chronicles-woven"]]],
+["Il patto delle maree","Liora e Neris hanno trovato due rotte per salvare i villaggi costieri. Una favorisce i porti grandi, l'altra distribuisce il rischio.",[
+["ports","Dai priorità ai porti maggiori","Metti in sicurezza le rotte commerciali e garantisci rifornimenti rapidi alle città più grandi.","resolve|protection","Neris","tides-major-ports"],
+["villages","Proteggi i villaggi minori","Le comunità più isolate riceveranno aiuto per prime. I viaggi saranno più lenti, ma nessun porto resterà dimenticato.","mercy|trust","Liora","tides-small-villages"],
+["network","Crea una rete condivisa","Ogni porto contribuirà con navi, mappe e riserve. Il patto sarà più difficile da coordinare, ma nessuno lo controllerà da solo.","unity|wisdom","Liora","tides-network"]]],
+["Il giuramento delle radici","Nel giardino sotto Aster, Nyra e Rukh scoprono che il patto originario chiedeva di scegliere tra conservare la memoria o lasciare spazio a una nuova crescita.",[
+["preserve","Conserva ogni memoria","Le radici custodiranno tutte le testimonianze, anche quelle contraddittorie. Il giardino non dimenticherà.","memory|truth","Nyra","roots-preserved"],
+["renew","Lascia spazio alla crescita","Alcuni ricordi verranno affidati alla terra, perché il futuro non sia prigioniero del passato.","nature|freedom","Rukh","roots-renewed"],
+["balance","Unisci memoria e crescita","Crei un ciclo in cui le radici conservano ciò che serve e lasciano andare ciò che non deve governare il domani.","unity|wisdom","Nyra","roots-balanced"]]],
+["L'ultima promessa","Il Sovrano Senza Nome offre ad Andrea il controllo dei sigilli. Leon, Elena e gli alleati attendono una decisione che definirà il futuro di Eldoria.",[
+["share","Affida il potere ai sette regni","I sigilli saranno custoditi insieme. Nessun regno potrà imporre da solo il proprio volere.","unity|mercy","","ending-shared"],
+["bear","Diventa il custode delle Due Lune","Porti il marchio e sorvegli l'equilibrio. Accetti una responsabilità enorme, ma gli alleati potranno consigliarti.","sacrifice|resolve","","ending-guardian"],
+["release","Libera Eldoria dai sigilli","La magia che ha retto i regni si dissolve. Le comunità dovranno costruire un equilibrio nuovo.","freedom|truth","","ending-free"]]]
 ];
 
 const microNames=[
@@ -172,8 +188,16 @@ function dominant(){
 }
 function save(){core.saveState(false);}
 function extraQuests(chapter){
- const region=game.chapters[chapter-1],names=microNames[chapter-1].split("|");
- const descriptions=microDescriptions[chapter-1]||[];
+ const region=game.chapters[chapter-1];
+ const bonusNames={21:"Le lettere di Mira|Il nastro di Sera|La voce di Leon|Le pagine disperse|Una storia da condividere",22:"Le reti di Liora|La bussola di Neris|Il porto silenzioso|Le boe del ritorno|Passi sulle onde",23:"Il seme di Nyra|La scaglia di Rukh|La radice nascosta|Il giardino perduto|Il ritmo della terra",24:"Il messaggio di Elena|La lama di Leon|Le sette promesse|La piazza delle lune|L'ultimo allenamento"};
+ const bonusDescriptions={
+ 21:["Raccogli due diari e riportali a Mira per il confronto delle testimonianze.","Sconfiggi due echi che custodiscono pagine del Codice.","Chiedi a Sera quale ricordo desidera raccontare per prima.","Esplora tre sale della Cittadella del Patto e trova le pagine mancanti.","Usa tre volte spada, magia o scatto per allenarti con gli alleati."],
+ 22:["Raccogli due reti riparabili lungo il molo.","Allontana due predoni del riflusso dalle boe.","Parla con Liora e Neris per confrontare le rotte.","Esplora tre boe sommerse e registra i segnali.","Esegui tre azioni di combattimento senza interrompere il movimento."],
+ 23:["Raccogli due semi antichi vicino alle radici d'argento.","Sconfiggi due guardiani delle radici fuori dal giardino.","Chiedi a Nyra quale memoria non deve essere dimenticata.","Esplora tre cerchi di pietra e cerca il giuramento inciso.","Esercitati tre volte con spada, magia o scatto nel giardino."],
+ 24:["Raccogli due provviste per la riunione dei regni.","Sconfiggi due echi dell'Eclissi nella piazza esterna.","Parla con Elena e ascolta il suo consiglio prima della scelta.","Esplora tre sentieri che conducono alla Piazza delle Due Lune.","Esegui tre tecniche per dimostrare il controllo del Fendente Invisibile."]
+ };
+ const names=(microNames[chapter-1]||bonusNames[chapter]||bonusNames[24]).split("|");
+ const descriptions=microDescriptions[chapter-1]||bonusDescriptions[chapter]||bonusDescriptions[24];
  if(chapter===2&&state.storyFlags.includes("mist-shattered"))descriptions[3]="Raggiungi il vecchio ponte e annota il punto in cui le memorie del cristallo si sono disperse.";
  if(chapter===5&&state.storyFlags.includes("spring-used"))descriptions[2]="Parla con il pescatore e ascolta come il sacrificio della sorgente ha cambiato la sua famiglia.";
  if(chapter===10&&state.storyFlags.includes("orthea-open-archive"))descriptions[2]="Parla con la nuova archivista pubblica e registra una testimonianza che mancava dal Codice.";
@@ -199,7 +223,7 @@ function choose(optionId){
  if(o[5]&&!state.storyFlags.includes(o[5]))state.storyFlags.push(o[5]);
  state.storyChoices[k]={chapter:pending.chapter,optionId:o[0],title:o[1],body:o[2],traits,ally:o[4]||"",flag:o[5]||""};
  state.storyJournal.unshift({chapter:pending.chapter,title:o[1],body:o[2]});
- const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
+ const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/24";
  const callback=pending.after;pending=null;save();
  core.showDialogue([o[2],"La decisione è stata annotata nel Diario delle Scelte. I suoi effetti potranno riemergere molti capitoli dopo."],"SCELTA DI ANDREA",()=>{
   game.closePanel();if(callback)callback();
@@ -213,7 +237,7 @@ function renderDecision(target){
 function renderChoices(target){
  const badge=document.getElementById("choiceBadge");if(badge)badge.textContent=Object.keys(state.storyChoices).length+"/20";
  const rows=[];
- for(let n=1;n<=20;n++){
+ for(let n=1;n<=24;n++){
   const d=D[n-1],selected=state.storyChoices[key(n)];
   rows.push('<article class="choice-history '+(selected?"chosen":"pending")+'"><div class="choice-history-head"><span>CAP. '+String(n).padStart(2,"0")+' · BIVIO</span><b>'+(selected?"DECISA":"NON ANCORA DECISA")+'</b></div><h3>'+esc(d[0])+'</h3><p>'+esc(d[1])+'</p>'+(selected?'<div class="chosen-answer"><strong>'+esc(selected.title)+'</strong><small>'+esc(selected.body)+'</small></div>':'<small>La decisione apparirà durante il capitolo.</small>')+'</article>');
  }
@@ -240,7 +264,11 @@ function echo(chapter){
   const friends=Object.entries(state.relationships).filter(x=>x[1]>0).map(x=>x[0]);
   lines.push(friends.length>=4?"Molti alleati hanno risposto alla chiamata: "+friends.slice(0,5).join(", ")+".":"Solo alcuni alleati hanno confermato il proprio aiuto. Dovrai proteggere la capitale con le forze che hai.");
  }
- if(chapter===20)lines.push("Il destino finale dipenderà dalle promesse mantenute, dalle verità rivelate e dalle persone che hanno scelto di restare al tuo fianco.");
+ if(chapter===20)lines.push("L'Eclissi è stata fermata, ma la pace è soltanto all'inizio: i regni dovranno imparare a vivere con le conseguenze delle proprie scelte.");
+ if(chapter===21)lines.push("Mira e Sera hanno bisogno di testimonianze diverse: il modo in cui hai trattato gli alleati cambierà ciò che ciascuno sarà disposto a raccontare.");
+ if(chapter===22)lines.push("Liora e Neris non sono d'accordo su quale rotta salvare per prima. Le scelte precedenti sui patti e sulle sorgenti peseranno sulle trattative.");
+ if(chapter===23)lines.push("Nyra riconosce le decisioni prese a Sylvar; Rukh ricorda ciò che hai scelto ad Ashkar. Il giardino risponderà a entrambi.");
+ if(chapter===24)lines.push("Il finale terrà conto dei legami, delle promesse e delle cronache raccolte durante il viaggio.");
  return lines;
 }
 function chapterVariant(chapter){
@@ -406,7 +434,21 @@ function chapterVariant(chapter){
   if(state.storyFlags.includes("capital-evacuated"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" I cittadini salvati nella capitale hanno raggiunto il trono e chiedono di partecipare alla decisione finale.";
   else if(state.storyFlags.includes("capital-herald-pursued"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" Gli alleati hanno trattenuto l'Araldo mentre Andrea raggiunge il trono: ora la decisione è anche loro.";
   else if(state.storyFlags.includes("capital-center-defended"))v.intro=(v.intro||"Il Trono delle Due Lune attende Andrea.")+" Il centro della capitale è ancora protetto, ma i quartieri esterni aspettano la scelta di Andrea.";
+ } 
+ if(chapter===21){
+  if(state.storyFlags.includes("aster-page-public")||state.storyFlags.includes("chronicles-shared")){v.intro="Le cronache sono già circolate tra i regni. Mira vuole confrontare le testimonianze pubbliche con i ricordi personali di Sera.";v.mission="Confronta le cronache pubbliche e restituisci ai compagni le pagine mancanti.";}
+  else if(state.storyFlags.includes("aster-page-sealed")||state.storyFlags.includes("chronicles-private")){v.intro="Le cronache sono rimaste frammentarie e custodite da pochi. Sera chiede che ogni compagno possa scegliere cosa raccontare.";v.mission="Raccogli testimonianze private e ricostruisci il Codice senza forzare nessuno.";}
  }
+ if(chapter===22){
+  if(state.storyFlags.includes("spring-spared")||state.storyFlags.includes("tides-small-villages")){v.intro="I villaggi ricordano che hai protetto le sorgenti. Liora vuole estendere quel principio a tutte le rotte.";v.mission="Riapri le rotte minori e garantisci rifornimenti ai villaggi costieri.";}
+  else if(state.storyFlags.includes("spring-used")||state.storyFlags.includes("tides-major-ports")){v.intro="I porti maggiori chiedono priorità, ma alcune comunità ricordano i sacrifici già sostenuti.";v.mission="Rinegozia il patto delle maree e ripara le rotte commerciali.";}
+ }
+ if(chapter===23){
+  if(state.storyFlags.includes("sylvar-seed-returned")||state.storyFlags.includes("roots-preserved")){v.intro="Le radici conservano le memorie che hai restituito a Sylvar. Nyra riconosce il tuo rispetto per il giardino.";v.mission="Proteggi le memorie delle radici e affronta il Colosso senza spezzare il giardino.";}
+  else if(state.storyFlags.includes("dragon-soothed")||state.storyFlags.includes("roots-renewed")){v.intro="Il giardino ha percepito che hai cercato un accordo con ciò che era antico. Rukh ti aiuta ad ascoltare la terra.";v.mission="Rinnova il patto delle radici e lascia spazio alla nuova crescita.";}
+ }
+ if(chapter===24){v.intro="Il Sovrano Senza Nome ha raccolto le versioni contraddittorie del patto e vuole riscriverle in un unico comando. Leon, Elena e gli alleati sono arrivati alla Piazza delle Due Lune.";v.mission="Riunisci gli alleati, supera la prova delle Due Lune e scegli il futuro di Eldoria.";}
+
  return v;
 }
 function onChapterStart(chapter){if(!state.storyChoices[key(chapter)])prompt(chapter);}
@@ -414,8 +456,8 @@ function onPrologueComplete(){prompt(1,()=>{core.setMode("game");core.toast("Il 
 function beforeChapterFinish(after){prompt(game.currentChapter,after);}
 function onResume(chapter,mainReady){if(!state.storyChoices[key(chapter)])prompt(chapter);else if(mainReady&&!pending)prompt(chapter,()=>{});}
 function ending(chapter){
- if(chapter.id!==20)return chapter.ending;
- const final=state.storyChoices["c20"];
+ if(chapter.id!==24)return chapter.ending;
+ const final=state.storyChoices["c24"];
  if(final?.optionId==="share")return "L'Eredità Condivisa. I sigilli vengono affidati ai sette regni e nessuno possiede più il potere assoluto. Gli alleati restano custodi di un patto che dovrà essere rinnovato da ogni generazione.";
  if(final?.optionId==="bear")return "Il Custode delle Due Lune. Andrea porta il marchio oltre il trono e veglia sull'equilibrio. Eldoria è protetta, ma il suo futuro dipenderà da chi saprà mantenere viva la memoria.";
  if(final?.optionId==="release")return "Un'Alba Senza Sigilli. La magia che teneva uniti i regni si dissolve. Le persone dovranno ricostruire il proprio equilibrio, senza attendere un eroe eterno.";
