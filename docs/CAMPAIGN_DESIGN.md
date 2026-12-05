@@ -533,3 +533,12 @@ Ogni dungeon propone:
 - ricompense e decisioni permanenti per quel salvataggio.
 
 **Stato QA:** sintassi JavaScript controllata per `game.js`, `campaign.js`, `dungeons.js` e `story.js`. Non è ancora stato eseguito un playtest umano nel browser; collisioni, percorsi, bilanciamento, mobile e durata effettiva restano da verificare. La stima di 123 ore è un obiettivo di progetto, non una misurazione.
+
+
+## Atlante esplorabile: città, villaggi e dungeon
+
+Il modulo `web-client/worldmaps.js` collega 18 profili regionali, dal nucleo dei Sette Regni ai domini antichi della parte finale. Per ogni regione vengono generate cinque destinazioni esplorabili: città, villaggio, primo livello sotterraneo, livello profondo e area segreta. L'insieme comprende 90 destinazioni accessibili dall'Atlante, con sblocco legato al capitolo.
+
+Le città e i villaggi hanno geometrie di edifici e percorsi differenti e un personaggio locale con dialoghi. I due livelli del dungeon sono aree distinte: il primo ospita gruppi di creature regionali e, una volta liberato, apre la scala al livello profondo. Le camere segrete si rivelano interagendo con un punto nascosto e possono aprire anche l'accesso al livello inferiore. Ogni regione usa una palette, un terreno, un'architettura e una descrizione propri.
+
+I luoghi visitati, le conversazioni e i passaggi segreti sono registrati nel salvataggio. Le mappe sono attualmente generate da profili e modelli procedurali: non sono 90 mappe disegnate singolarmente. La verifica tecnica comprende il caricamento del modulo, la generazione delle 90 voci nell'Atlante, ingresso in città, dialogo con il PNG, combattimenti del primo livello, sblocco e accesso al secondo livello e rivelazione del passaggio segreto. La verifica nel browser reale, il bilanciamento e il controllo di tutte le collisioni restano da fare.
