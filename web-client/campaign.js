@@ -133,8 +133,12 @@ const bossIntros=[
  "Il Custode delle Cronache si forma da pagine e voci discordanti. Non vuole distruggere la memoria: vuole imporre una sola versione del passato.",
  "L'Abissarca delle Correnti emerge dove due maree si scontrano. Ogni suo movimento altera il terreno e divide il campo in correnti opposte.",
  "Il Colosso della Memoria si solleva tra le radici. Le sue corazze custodiscono ricordi antichi e cambiano ritmo a ogni fase dello scontro.",
- "Il Sovrano Senza Nome appare tra le due lune. Non cerca un regno: vuole cancellare ogni scelta diversa dalla propria."
+ "Il Sovrano Senza Nome appare tra le due lune. Non cerca un regno: vuole cancellare ogni scelta diversa dalla propria.",
 
+ "La Maestra delle Maschere cambia volto a ogni passo. Le immagini rivelano ricordi che non appartengono a nessuno dei presenti.",
+ "Il Cartografo del Firmamento dispiega una volta stellata. Le costellazioni si muovono come mappe vive.",
+ "La Locomotiva del Vuoto avanza senza binari visibili. Il suo fischio richiama echi delle stazioni liberate.",
+ "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri."
 ];
 chapters.forEach((c,i)=>{
  c.guideDialogue=guideDialogue[i];
@@ -189,7 +193,7 @@ const palettes=[
 {ground1:"#37365e",ground2:"#4a4778",grass:"#6d68a2",path:"#9890a5",treeDark:"#292847",tree:"#494771",treeLight:"#8984bb",enemy:"#8d7bd1",enemyLight:"#ded0ff"},
 {ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
 ];
-palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
+while(palettes.length<28)palettes.push(palettes[palettes.length%20]);\npalettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
 let current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
