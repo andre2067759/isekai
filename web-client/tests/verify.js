@@ -5,6 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(root, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const jsFiles = ["game.js", "campaign.js", "dungeons.js", "worldmaps.js", "story.js", "items.js", "pwa.js", "sw.js"];
 
@@ -83,9 +84,11 @@ assert.ok(read("sw.js").includes('"./items.js"'), "Consumables are not cached fo
 assert.ok(fs.existsSync(path.join(root, "Avvia-ECLISSI.bat")), "Windows launcher is missing");
 assert.ok(fs.existsSync(path.join(root, "start-eclissi.ps1")), "Windows local server is missing");
 assert.ok(fs.existsSync(path.join(root, "Chiudi-ECLISSI.bat")), "Windows server stop script is missing");
+assert.ok(fs.existsSync(path.join(repoRoot, "android-app/app/src/main/java/com/eclissi/game/MainActivity.java")), "Android app shell is missing");
+assert.ok(fs.existsSync(path.join(repoRoot, ".github/workflows/android-apk.yml")), "Android APK workflow is missing");
 assert.ok(read("index.html").includes('data-tap="item"'), "Touch quick-item control is missing");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
-assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(root)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the game files");
+assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");
 
 console.log("OK HTML, CSS, PWA manifest and cached assets");
