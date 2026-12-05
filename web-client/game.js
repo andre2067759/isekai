@@ -510,7 +510,6 @@ function updateEnemies(dt){
     if(target){damageEnemy(target,getBattleStats().magicDamage);p.life=0;}
     if(p.life<=0||p.x<0||p.x>MAP_W*TILE)projectiles.splice(i,1);
   }
-  state.mp=Math.min(state.maxMp,state.mp+4*dt);
 }
 function drawPixelPerson(x,y,palette,frame,face){
   const px=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(x+a),Math.round(y+b),w,h);};
@@ -706,6 +705,10 @@ function draw(time){
 }
 function loop(time){
   const dt=Math.min(.04,(time-previous)/1000||0);previous=time;
+  if(mode==="game"){
+    state.mp=Math.min(state.maxMp,(Number(state.mp)||0)+4*dt);
+    state.playSeconds=(Number(state.playSeconds)||0)+dt;
+  }
   if(mode==="game" && $("dialogueBox").hidden){
     moveHero(dt);
     attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);ultimateCooldown=Math.max(0,ultimateCooldown-dt);
