@@ -326,7 +326,8 @@ function nearestQuestMarker(){
 function collision(x,y){
   if(x<18||y<40||x>MAP_W*TILE-18||y>MAP_H*TILE-20)return true;
   const blocks=state.map==="village"?blockedVillage:blockedForest;
-  return blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
+  const blockedByTrees=blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
+  return blockedByTrees||(window.EclissiCampaign?.isBlocked?.(x,y)||false);
 }
 function moveHero(dt){
   let dx=0,dy=0;
