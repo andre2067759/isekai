@@ -8,6 +8,7 @@ const miniCtx = miniCanvas ? miniCanvas.getContext("2d") : null;
 ctx.imageSmoothingEnabled = false;
 const VIEW_W = 960, VIEW_H = 540, TILE = 32, MAP_W = 40, MAP_H = 24;
 const SAVE_KEY = "eclissi-pixel-save-v1";
+const MAX_LEVEL = 100;
 const defaults = {
   age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
   quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
@@ -59,8 +60,43 @@ const blockedVillage = [
 ];
 const blockedForest = forestTrees.map(([x,y])=>({x:x*TILE+2,y:y*TILE+4,w:28,h:28}));
 function loadState(){
-  try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY)); return saved ? {...structuredClone(defaults),...saved,inventory:[...(saved.inventory||defaults.inventory)],skill:[...(saved.skill||defaults.skill)],log:[...(saved.log||defaults.log)]} : structuredClone(defaults); }
-  catch { return structuredClone(defaults); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if(!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
+    const loaded = {...structuredClone(defaults), ...saved};
+    const safeArray = (value, fallback) => Array.isArray(value) ? value.filter(x => typeof x === "string") : [...fallback];
+    loaded.inventory = safeArray(saved.inventory, defaults.inventory);
+    loaded.skill = [...new Set(safeArray(saved.skill, defaults.skill))];
+    loaded.log = safeArray(saved.log, defaults.log).slice(0, 40);
+    loaded.companions = safeArray(saved.companions, defaults.companions);
+    loaded.chaptersCompleted = Array.isArray(saved.chaptersCompleted) ? saved.chaptersCompleted.filter(Number.isInteger) : [];
+    loaded.sideCompleted = safeArray(saved.sideCompleted, []);
+    loaded.activeSideQuests = Array.isArray(saved.activeSideQuests) ? saved.activeSideQuests.filter(q => q && typeof q === "object") : [];
+    loaded.storyFlags = safeArray(saved.storyFlags, []);
+    loaded.level = Math.max(1, Math.min(MAX_LEVEL, Math.floor(Number(saved.level) || 1)));
+    loaded.xp = Math.max(0, Number(saved.xp) || 0);
+    loaded.maxHp = Math.max(1, Number(saved.maxHp) || defaults.maxHp);
+    loaded.maxMp = Math.max(1, Number(saved.maxMp) || defaults.maxMp);
+    loaded.hp = Math.max(0, Math.min(loaded.maxHp, Number(saved.hp ?? loaded.maxHp) || 0));
+    loaded.mp = Math.max(0, Math.min(loaded.maxMp, Number(saved.mp ?? loaded.maxMp) || 0));
+    loaded.x = Number.isFinite(Number(saved.x)) ? Number(saved.x) : defaults.x;
+    loaded.y = Number.isFinite(Number(saved.y)) ? Number(saved.y) : defaults.y;
+    loaded.settings = {...defaults.settings, ...(saved.settings && typeof saved.settings === "object" ? saved.settings : {})};
+    loaded.settings.volume = Math.max(0, Math.min(1, Number(loaded.settings.volume) || 0));
+    loaded.settings.uiScale = Math.max(.8, Math.min(1.3, Number(loaded.settings.uiScale) || 1));
+    loaded.settings.difficulty = ["story","normal","hard"].includes(loaded.settings.difficulty) ? loaded.settings.difficulty : "normal";
+    loaded.equipment = {...defaults.equipment, ...(saved.equipment && typeof saved.equipment === "object" ? saved.equipment : {})};
+    loaded.equipmentStats = {...defaults.equipmentStats, ...(saved.equipmentStats && typeof saved.equipmentStats === "object" ? saved.equipmentStats : {})};
+    loaded.equipmentStats.attack = Math.max(0, Math.min(68, Number(loaded.equipmentStats.attack) || 0));
+    loaded.equipmentStats.magic = Math.max(0, Math.min(68, Number(loaded.equipmentStats.magic) || 0));
+    loaded.equipmentStats.defense = Math.max(0, Math.min(.5, Number(loaded.equipmentStats.defense) || 0));
+    loaded.materials = {...defaults.materials, ...(saved.materials && typeof saved.materials === "object" ? saved.materials : {})};
+    if(loaded.level >= MAX_LEVEL) loaded.xp = 0;
+    else loaded.xp = Math.min(loaded.xp, xpForNextLevel(loaded.level) - 1);
+    return loaded;
+  } catch {
+    return structuredClone(defaults);
+  }
 }
 function saveState(showToast){
   state.x = hero.x; state.y = hero.y; state.sound = soundEnabled;
@@ -195,13 +231,15 @@ function changeMap(name,save){
   if(save) saveState(false);
 }
 function updateUI(){
-  $("hpBar").style.width=(state.hp/state.maxHp*100)+"%";
-  $("mpBar").style.width=(state.mp/state.maxMp*100)+"%";
-  $("xpBar").style.width=(state.xp/100*100)+"%";
-  $("hpText").textContent=state.hp+"/"+state.maxHp;
-  $("mpText").textContent=state.mp+"/"+state.maxMp;
-  $("xpText").textContent=state.xp+"/100";
-  $("levelLabel").textContent="LV "+state.level+" · "+state.age+" ANNI";
+  const hpMax=Math.max(1,Number(state.maxHp)||100),mpMax=Math.max(1,Number(state.maxMp)||60);
+  const xpNeed=xpForNextLevel(state.level);
+  $("hpBar").style.width=(Math.max(0,Math.min(hpMax,Number(state.hp)||0))/hpMax*100)+"%";
+  $("mpBar").style.width=(Math.max(0,Math.min(mpMax,Number(state.mp)||0))/mpMax*100)+"%";
+  $("xpBar").style.width=(state.level>=MAX_LEVEL?100:Math.max(0,Math.min(100,(state.xp/xpNeed)*100)))+"%";
+  $("hpText").textContent=Math.ceil(state.hp)+"/"+hpMax;
+  $("mpText").textContent=Math.floor(state.mp)+"/"+mpMax;
+  $("xpText").textContent=state.level>=MAX_LEVEL?"MAX":Math.floor(state.xp)+"/"+xpNeed;
+  $("levelLabel").textContent="LV "+state.level+(state.level>=MAX_LEVEL?" · MAX":" · "+state.age+" ANNI");
   const activeCampaign=window.EclissiCampaign;
   if(activeCampaign && (activeCampaign.currentChapter>1 || state.chaptersCompleted?.includes(1))){
     const c=activeCampaign.chapters[activeCampaign.currentChapter-1];
@@ -213,9 +251,45 @@ function updateUI(){
   }
   $("inventoryText").textContent="BORSA · "+state.inventory.length+" OGGETTI";
 }
+function xpForNextLevel(level=state.level){
+  return 100 + Math.max(0, Math.floor(Number(level)||1)-1)*15;
+}
+function getBattleStats(){
+  const level=Math.max(1,Math.min(MAX_LEVEL,Math.floor(Number(state.level)||1)));
+  const skills=Math.min(24,new Set((state.skill||[]).filter(Boolean)).size);
+  const attack=Math.max(0,Math.min(68,Number(state.equipmentStats?.attack)||0));
+  const magic=Math.max(0,Math.min(68,Number(state.equipmentStats?.magic)||0));
+  const defense=Math.max(0,Math.min(.5,Number(state.equipmentStats?.defense)||0));
+  return {
+    swordDamage:Math.round(18+Math.min(level,50)*.8+skills*.75+attack*.4),
+    magicDamage:Math.round(28+Math.min(level,50)*.65+skills*.6+magic*.4),
+    ultimateDamage:Math.round(100+Math.min(level,60)*2+attack),
+    damageReduction:Math.round(defense*100),
+    uniqueSkills:skills,
+    level,
+    maxLevel:MAX_LEVEL
+  };
+}
+function incomingDamage(raw){
+  const difficulty=window.EclissiCampaign?.getDamageMultiplier?.()??1;
+  const reduction=Math.max(0,Math.min(.5,Number(state.equipmentStats?.defense)||0));
+  const multiplier=Math.max(.55,Math.min(1.45,Number(difficulty)||1));
+  return Math.max(.1,Math.round(Math.max(0,Number(raw)||0)*multiplier*(1-reduction)*10)/10);
+}
 function gainXP(amount){
-  state.xp+=amount;
-  while(state.xp>=100){state.xp-=100;state.level++;state.maxHp+=12;state.maxMp+=8;state.hp=state.maxHp;state.mp=state.maxMp;logEvent("Andrea è salito al livello "+state.level+".");sfx("level");}
+  if(state.level>=MAX_LEVEL){state.level=MAX_LEVEL;state.xp=0;updateUI();return;}
+  state.xp+=Math.max(0,Number(amount)||0);
+  while(state.xp>=xpForNextLevel()&&state.level<MAX_LEVEL){
+    state.xp-=xpForNextLevel();
+    state.level++;
+    state.maxHp+=8;
+    state.maxMp+=5;
+    state.hp=state.maxHp;
+    state.mp=state.maxMp;
+    logEvent("Andrea è salito al livello "+state.level+".");
+    sfx("level");
+  }
+  if(state.level>=MAX_LEVEL)state.xp=0;
   updateUI();
 }
 function checkFamily(){
@@ -297,11 +371,11 @@ function startAttack(){
         });
       }
     } else toast("Sei troppo lontano o stai guardando dalla parte sbagliata.");
-  } else if(state.map==="forest"){
-    const enemy=enemies.find(e=>e.alive && Math.hypot(e.x-hero.x,e.y-hero.y)<88 && Math.sign(e.x-hero.x||1)===hero.face);
-    if(enemy){damageEnemy(enemy,26+state.skill.length*2+(state.equipmentStats?.attack||0));}
+  } else if(state.map==="forest"||window.EclissiCampaign?.worldMapCombat||window.EclissiCampaign?.dungeonActive){
+    const enemy=enemies.find(e=>e.alive && Math.hypot(e.x-hero.x,e.y-hero.y)<92 && Math.sign(e.x-hero.x||1)===hero.face);
+    if(enemy){damageEnemy(enemy,getBattleStats().swordDamage);}
     else toast("Il colpo non raggiunge nessun bersaglio.");
-  } else toast("La spada da allenamento è pronta. Cerca il bersaglio nel cortile.");
+  } else toast("Non ci sono bersagli da colpire in quest'area.");
 }
 function damageEnemy(enemy,damage){
   enemy.hp=Math.max(0,enemy.hp-damage);enemy.flash=.18;sfx("hit");
@@ -323,10 +397,12 @@ function startUltimate(){
   if(mode!=="game"||!$("dialogueBox").hidden||ultimateCooldown>0)return;
   if(!state.skill.includes("Fendente Invisibile")){toast("Il Fendente Invisibile sarà sbloccato nella storia avanzata.");return;}
   if(state.mp<40){toast("Mana insufficiente: il Fendente richiede 40 MP.");return;}
-  state.mp-=40;ultimateCooldown=9;sfx("magic");
   const targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-hero.x,e.y-hero.y)<290);
-  if(!targets.length){toast("Nessun bersaglio nel raggio del Fendente.");updateUI();return;}
-  targets.forEach(e=>damageEnemy(e,150+state.level*8+(state.equipmentStats?.attack||0)*2));
+  if(!targets.length){toast("Nessun bersaglio nel raggio del Fendente.");return;}
+  if(state.mp<40){toast("Mana insufficiente: il Fendente richiede 40 MP.");return;}
+  state.mp-=40;ultimateCooldown=9;sfx("magic");
+  const damage=getBattleStats().ultimateDamage;
+  targets.forEach(e=>damageEnemy(e,damage));
   hero.attack=.55;toast("FENDENTE INVISIBILE · "+targets.length+" bersagli colpiti");
   updateUI();
 }
@@ -384,7 +460,7 @@ function updateEnemies(dt){
       if(window.EclissiCore)window.EclissiCore.toast("Il custode cambia schema: osserva il nuovo ritmo!");
     }
     if(d<(e.contactRange||34) && e.cool<=0 && hero.invuln<=0){
-      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1)*(1-(state.equipmentStats?.defense||0));state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
+      const incoming=incomingDamage(e.touchDamage||8);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
       if(state.hp===0){
@@ -419,7 +495,7 @@ function updateEnemies(dt){
   for(let i=enemyProjectiles.length-1;i>=0;i--){
     const p=enemyProjectiles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
     if(Math.hypot(hero.x-p.x,hero.y-25-p.y)<17&&hero.invuln<=0){
-      const incoming=p.damage* (window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1)*(1-(state.equipmentStats?.defense||0));
+      const incoming=incomingDamage(p.damage);
       state.hp=Math.max(0,state.hp-incoming);hero.hurt=.18;hero.invuln=.55;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
@@ -431,7 +507,7 @@ function updateEnemies(dt){
   for(let i=projectiles.length-1;i>=0;i--){
     const p=projectiles[i];p.x+=p.vx*dt;p.life-=dt;
     const target=enemies.find(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<22);
-    if(target){damageEnemy(target,40+state.skill.length*2+(state.equipmentStats?.magic||0));p.life=0;}
+    if(target){damageEnemy(target,getBattleStats().magicDamage);p.life=0;}
     if(p.life<=0||p.x<0||p.x>MAP_W*TILE)projectiles.splice(i,1);
   }
   state.mp=Math.min(state.maxMp,state.mp+4*dt);
@@ -539,7 +615,11 @@ function drawWisp(e){
   ctx.restore();
   const barW=e.isBoss?76:44;
   ctx.fillStyle="#f0ead4";ctx.fillRect(x-barW/2,y-(e.isBoss?60:42),barW,4);
-  ctx.fillStyle=e.isBoss?"#b48de0":"#d77e7e";ctx.fillRect(x-barW/2+1,y-(e.isBoss?59:41),(barW-2)*e.hp/e.max,2);
+  ctx.fillStyle=e.isBoss?"#b48de0":"#d77e7e";ctx.fillRect(x-barW/2+1,y-(e.isBoss?59:41),(barW-2)*Math.max(0,e.hp/e.max),2);
+  if(e.isBoss||e.hp<e.max){
+    ctx.font="8px Courier New";ctx.textAlign="center";ctx.fillStyle="#f5ead0";
+    ctx.fillText("HP "+Math.ceil(e.hp)+"/"+e.max,x,y-(e.isBoss?66:48));
+  }
 }
 function drawAltar(){
   const x=1110,y=350;
@@ -690,7 +770,7 @@ updateUI();
 window.EclissiCore = {
   get state(){return state;}, get saveKey(){return SAVE_KEY;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;}, get enemyProjectiles(){return enemyProjectiles;},
   get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
-  showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx, playCinematic,
+  showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx, playCinematic, getBattleStats, xpForNextLevel,
   setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();const b=$("soundBtn");if(b)b.textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";},
   setVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)));state.settings=state.settings||{};state.settings.volume=masterVolume;},
   get notes(){return notes;}, get questNames(){return questNames;}
