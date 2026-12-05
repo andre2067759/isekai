@@ -688,7 +688,7 @@ $("continueBtn").hidden=!localStorage.getItem(SAVE_KEY);
 $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
 updateUI();
 window.EclissiCore = {
-  get state(){return state;}, get saveKey(){return KEY;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;}, get enemyProjectiles(){return enemyProjectiles;},
+  get state(){return state;}, get saveKey(){return SAVE_KEY;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;}, get enemyProjectiles(){return enemyProjectiles;},
   get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
   showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx, playCinematic,
   setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();const b=$("soundBtn");if(b)b.textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";},
