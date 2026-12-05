@@ -178,6 +178,24 @@ function progress(type,n=1){
  state.activeSideQuests.forEach(q=>{if(q.chapter===current&&q.type===type&&!q.done){q.progress=Math.min(q.target,q.progress+n);if(q.progress>=q.target)completeSide(q);}});
  refresh();
 }
+function slotForItem(item){
+ const name=String(item).toLowerCase();
+ if(name.includes("lama")||name.includes("spada")||name.includes("arma"))return "weapon";
+ if(name.includes("armatura")||name.includes("abiti")||name.includes("corazza"))return "armor";
+ return "accessory";
+}
+function equipItem(index){
+ const item=state.inventory[Number(index)];if(!item)return;
+ const slot=slotForItem(item);
+ state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
+ state.equipmentStats=state.equipmentStats||{attack:0,defense:0,magic:0};
+ const tier=Math.min(20,Math.max(current,Math.floor(Number(index)/3)+1));
+ state.equipment[slot]=item;
+ if(slot==="weapon")state.equipmentStats.attack=4+tier*2;
+ if(slot==="armor")state.equipmentStats.defense=Math.min(.35,.05+tier*.012);
+ if(slot==="accessory")state.equipmentStats.magic=4+tier*2;
+ save();render("inventory");core.toast(item+" equipaggiato.");
+}
 function completeSide(q){
  if(q.done)return;q.done=true;
  if(!state.sideCompleted.includes(q.id))state.sideCompleted.push(q.id);
@@ -407,7 +425,7 @@ function render(type){
   target.innerHTML='<div class="journal-grid"><article class="info-card"><h3>MISSIONE ATTUALE</h3><p>'+esc(ch().mission)+'</p><small>'+esc(ch().region)+'</small></article><article class="info-card"><h3>IL MARCHIO</h3><p>Il rombo nero sulla mano di Andrea appartiene al Primo Spadaccino. I venti sigilli custodiscono l armonia dei sette regni.</p></article><article class="info-card"><h3>CRONACA</h3><div class="log-list">'+(state.log||[]).slice(0,30).map(x=>'<p>✦ '+esc(x)+'</p>').join("")+'</div></article><article class="info-card"><h3>TEMPO DI GIOCO</h3><b>'+Math.floor((state.playSeconds||0)/3600)+' h '+Math.floor((state.playSeconds||0)%3600/60)+' min</b><small>Tempo registrato da questa versione in poi</small></article></div>';
  }else if(type==="inventory"){
   header(type,"Inventario e materiali","BORSA DI ANDREA");
-  target.innerHTML='<div class="inventory-stats"><span>MONETE <b>'+(state.coins||0)+'</b></span><span>OGGETTI <b>'+state.inventory.length+'</b></span></div><h3 class="subheading">MATERIALI</h3><div class="material-grid">'+Object.entries(state.materials).map(x=>'<div class="material-card"><b>'+esc(x[0].toUpperCase())+'</b><strong>'+x[1]+'</strong></div>').join("")+'</div><h3 class="subheading">EQUIPAGGIAMENTO E OGGETTI</h3><div class="inventory-list">'+state.inventory.map((x,i)=>'<div class="inventory-item"><span>◆</span><b>'+esc(x)+'</b><small>#'+(i+1)+'</small></div>').join("")+'</div><p class="hours-note">Raccogli materiali luminosi e visita il campo artigianale per creare oggetti da spedizione.</p>';
+  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};state.equipmentStats=state.equipmentStats||{attack:0,defense:0,magic:0};target.innerHTML='<div class="inventory-stats"><span>MONETE <b>'+(state.coins||0)+'</b></span><span>OGGETTI <b>'+state.inventory.length+'</b></span></div><h3 class="subheading">MATERIALI</h3><div class="material-grid">'+Object.entries(state.materials).map(x=>'<div class="material-card"><b>'+esc(x[0].toUpperCase())+'</b><strong>'+x[1]+'</strong></div>').join("")+'</div><h3 class="subheading">SLOT EQUIPAGGIAMENTO</h3><div class="equipment-grid">'+Object.entries(state.equipment).map(x=>'<div class="equipment-slot"><small>'+esc(x[0].toUpperCase())+'</small><b>'+esc(x[1]||"Vuoto")+'</b></div>').join("")+'</div><div class="attribute-grid gear-stats"><div class="attribute-card"><small>BONUS ATTACCO</small><b>+'+(state.equipmentStats.attack||0)+'</b></div><div class="attribute-card"><small>DIFESA</small><b>'+Math.round((state.equipmentStats.defense||0)*100)+'%</b></div><div class="attribute-card"><small>BONUS MAGIA</small><b>+'+(state.equipmentStats.magic||0)+'</b></div></div><h3 class="subheading">OGGETTI · EQUIPAGGIA</h3><div class="inventory-list">'+state.inventory.map((x,i)=>'<div class="inventory-item"><span>◆</span><b>'+esc(x)+'</b><small>#'+(i+1)+'</small><button class="pixel-btn tiny" data-equip-item="'+i+'">EQUIP.</button></div>').join("")+'</div><p class="hours-note">Lame: bonus attacco. Armature: riduzione danni. Talismani: bonus magia.</p>';
  }else if(type==="companions"){
   header(type,"Compagni di viaggio","ALLEATI E LEGAMI");
   const people=state.companions||[];
@@ -431,6 +449,7 @@ function applySettings(){
 }
 function resetSettings(){state.settings=Object.assign({},defaults);core.setVolume(state.settings.volume);save();render("settings");core.toast("Impostazioni ripristinate.");}
 function clickPanel(e){
+ const equip=e.target.closest("[data-equip-item]");if(equip){equipItem(equip.dataset.equipItem);return;}
  const accept=e.target.closest("[data-accept-side]");if(accept){acceptSide(accept.dataset.acceptSide);return;}
  const start=e.target.closest("[data-start-chapter]");if(start){startChapter(start.dataset.startChapter);return;}
  if(e.target.closest("#settingsSave")){applySettings();return;}
