@@ -9,8 +9,8 @@ const R=[
  {id:"nymira",name:"Nymira",chapter:3,city:"Porto delle Maree",village:"Borgo delle Chiuse",npc:"Maelis",role:"custode dei canali",accent:"#8ed5dc",ground:"#426d70",path:"#a5a17d",water:"#398da5",wall:"#526e79",mob:"Spora abissale",secret:"Cisterna della Luna",line:"La corrente nasconde una porta quando la marea si ritira."},
  {id:"sylvar",name:"Sylvar",chapter:4,city:"Corte delle Fronde",village:"Villaggio dei Germogli",npc:"Talin",role:"guida dei sentieri",accent:"#a8d58e",ground:"#3e694a",path:"#a18b60",water:"#477f78",wall:"#536d4c",mob:"Radice inquieta",secret:"Nido del Seme",line:"Gli alberi si spostano, ma le radici ricordano ogni passo."},
  {id:"bronzacava",name:"Bronzacava",chapter:5,city:"Città della Forgia",village:"Borgo dei Minatori",npc:"Dorga",role:"ingegnera",accent:"#e3a16b",ground:"#62584b",path:"#aa865e",water:"#477b82",wall:"#765b48",mob:"Scoria animata",secret:"Condotto del Tuono",line:"Sotto la fucina c'è un condotto che nessuno ha più il coraggio di aprire."},
- {id:"aerth",name:"Aerth",chapter:6,city:"Altopiano delle Vele",village:"Borgo dei Mulini",npc:"Eris",role:"pilota",accent:"#b9d9ed",ground:"#627c83",path:"#b6a77d",water:"#6795aa",wall:"#6c7180",mob:"Scheggia di vento",secret:"Nido delle Correnti",line:"Una corrente invisibile attraversa la parete orientale."},
- {id:"sahr",name:"Sahr",chapter:7,city:"Oasi del Vetro",village:"Villaggio delle Dune",npc:"Nadir",role:"studioso delle lenti",accent:"#efc879",ground:"#9a784f",path:"#c6a06a",water:"#4e8d9c",wall:"#80634b",mob:"Miraggio tagliente",secret:"Archivio sotto la Sabbia",line:"La sabbia si apre soltanto quando la luce colpisce la pietra da nord."},
+ {id:"aerth",name:"Aerth",chapter:8,city:"Altopiano delle Vele",village:"Borgo dei Mulini",npc:"Eris",role:"pilota",accent:"#b9d9ed",ground:"#627c83",path:"#b6a77d",water:"#6795aa",wall:"#6c7180",mob:"Scheggia di vento",secret:"Nido delle Correnti",line:"Una corrente invisibile attraversa la parete orientale."},
+ {id:"sahr",name:"Sahr",chapter:9,city:"Oasi del Vetro",village:"Villaggio delle Dune",npc:"Nadir",role:"studioso delle lenti",accent:"#efc879",ground:"#9a784f",path:"#c6a06a",water:"#4e8d9c",wall:"#80634b",mob:"Miraggio tagliente",secret:"Archivio sotto la Sabbia",line:"La sabbia si apre soltanto quando la luce colpisce la pietra da nord."},
  {id:"orthea",name:"Orthea",chapter:10,city:"Archivio di Orthea",village:"Borgo degli Scrivani",npc:"Elyra",role:"archivista",accent:"#c4b5e5",ground:"#625e70",path:"#aa9a82",water:"#687f9a",wall:"#77708b",mob:"Pagina divoratrice",secret:"Indice Proibito",line:"Una pagina mancante lascia sempre un'ombra sullo scaffale."},
  {id:"valedorn",name:"Valedorn",chapter:11,city:"Osservatorio Lunare",village:"Borgo del Crepuscolo",npc:"Oren",role:"astronomo",accent:"#b5a8e8",ground:"#454a6d",path:"#8c82a0",water:"#586a9c",wall:"#5d5c83",mob:"Eco orbitale",secret:"Camera della Seconda Luna",line:"La seconda luna proietta un'ombra anche quando il cielo è coperto."},
  {id:"pelagia",name:"Pelagia",chapter:12,city:"Città delle Maree Alte",village:"Porto delle Conchiglie",npc:"Neris",role:"capitana",accent:"#83d6e5",ground:"#426c79",path:"#a9a07c",water:"#348da9",wall:"#527b8b",mob:"Guardiano di corallo",secret:"Rotta sommersa",line:"Le vecchie carte indicano una scala sotto il molo orientale."},
@@ -64,11 +64,12 @@ function portalList(r,type){
  const p=[];
  if(type==="city")p.push({x:1140,y:585,to:mapId(r,"village"),label:"VILLAGGIO"});
  if(type==="village")p.push({x:1135,y:585,to:mapId(r,"city"),label:"CITTÀ"});
- if(type==="city"||type==="village")p.push({x:640,y:115,to:mapId(r,"depth1"),label:"DUNGEON"});
- if(type==="depth1")p.push({x:1130,y:580,to:mapId(r,"depth2"),label:"LIVELLO II",condition:()=>!!state.worldDungeonFloors?.[r.id]});
+ if(type==="city")p.push({x:640,y:260,to:mapId(r,"depth1"),label:"DUNGEON"});
+ if(type==="village")p.push({x:640,y:115,to:mapId(r,"depth1"),label:"DUNGEON"});
+ if(type==="depth1"){p.push({x:1130,y:580,to:mapId(r,"depth2"),label:"LIVELLO II",condition:()=>!!state.worldDungeonFloors?.[r.id]});p.push({x:130,y:650,to:mapId(r,"village"),label:"USCITA"});}
  if(type==="depth2")p.push({x:130,y:650,to:mapId(r,"depth1"),label:"RISALITA"});
  if(type==="secret")p.push({x:130,y:650,to:mapId(r,"village"),label:"RITORNO"});
- if(isSecretOpen(r)&&type!=="secret")p.push({x:1040,y:180,to:mapId(r,"secret"),label:"PASSAGGIO SEGRETO"});
+ if(isSecretOpen(r)&&type!=="secret")p.push({x:1100,y:300,to:mapId(r,"secret"),label:"PASSAGGIO SEGRETO"});
  return p;
 }
 function revealSecret(r){
@@ -97,7 +98,7 @@ function interact(){
   state.worldDungeonFloors=state.worldDungeonFloors||{};state.worldDungeonFloors[r.id]=true;
   core.gainXP(18);core.toast("La scala per il livello successivo si è sbloccata.");core.saveState(false);return true;
  }
- if(dist(1040,180)<95&&!isSecretOpen(r)){revealSecret(r);return true;}
+ if(dist(1100,300)<95&&!isSecretOpen(r)){revealSecret(r);return true;}
  core.toast("Esplora la zona, parla con "+r.npc+" o avvicinati a un varco.");return true;
 }
 function onEnemyDefeated(e){
@@ -156,7 +157,7 @@ function draw(cameraX,cameraY){
  // NPC and portals.
  const npcX=390,npcY=365;ctx.fillStyle="#171b2a";ctx.fillRect(npcX-8,npcY-3,16,5);ctx.fillStyle=r.accent;ctx.fillRect(npcX-7,npcY-38,14,30);ctx.fillStyle="#e1b990";ctx.fillRect(npcX-6,npcY-53,12,14);ctx.fillStyle="#28233b";ctx.fillRect(npcX-8,npcY-57,16,6);ctx.fillStyle="#fff0cc";ctx.font="10px Courier New";ctx.textAlign="center";ctx.fillText(r.npc.toUpperCase(),npcX,npcY-68);
  portalList(r,type).forEach(p=>{ctx.fillStyle=r.accent+"55";ctx.fillRect(p.x-27,p.y-48,54,54);ctx.fillStyle=r.accent;ctx.fillRect(p.x-19,p.y-40,38,38);ctx.fillStyle="#171b2a";ctx.fillRect(p.x-11,p.y-32,22,30);ctx.fillStyle="#fff0cc";ctx.font="9px Courier New";ctx.fillText(p.label,p.x,p.y-56);});
- if(!isSecretOpen(r)&&type!=="secret"){ctx.fillStyle="#222337";ctx.fillRect(1018,150,44,55);ctx.fillStyle=r.accent+"66";ctx.fillRect(1028,160,24,35);ctx.fillStyle="#fff0cc";ctx.font="9px Courier New";ctx.fillText("?",1040,142);}
+ if(!isSecretOpen(r)&&type!=="secret"){ctx.fillStyle="#222337";ctx.fillRect(1078,270,44,55);ctx.fillStyle=r.accent+"66";ctx.fillRect(1088,280,24,35);ctx.fillStyle="#fff0cc";ctx.font="9px Courier New";ctx.fillText("?",1100,262);}
  // Region signature landmark.
  ctx.fillStyle=r.accent;ctx.fillRect(900,600,4,70);ctx.fillRect(880,620,44,5);ctx.fillRect(888,605,28,5);
  ctx.fillStyle="#fff0cc";ctx.font="11px Courier New";ctx.textAlign="left";ctx.fillText(r.name.toUpperCase()+" · "+type.toUpperCase(),cameraX+28,cameraY+34);
@@ -185,7 +186,7 @@ function handleClick(e){
 function tick(){
  if(!active())return;
  const r=current.r,type=current.type,h=core.hero;
- if(!isSecretOpen(r)&&type!=="secret"&&Math.hypot(h.x-1040,h.y-180)<60)nearby="secret";else nearby=null;
+ if(!isSecretOpen(r)&&type!=="secret"&&Math.hypot(h.x-1100,h.y-300)<60)nearby="secret";else nearby=null;
 }
 function restore(){if(active()){current={r:currentRegion(),type:typeOf()};}}
 function register(){game.registerWorldMaps({draw,isBlocked,interact,tick,onEnemyDefeated,handleClick,panelHTML,spawnMap,restore,get active(){return active();},get combatEnabled(){return active()&&(current.type.startsWith("depth")||current.type==="secret");},drawMiniMap});}
