@@ -399,7 +399,7 @@ function handleInteract(){
  }
  core.toast("Avvicinati alla guida, al campo, a un materiale o al sigillo.");return true;
 }
-function onAction(action){if(current>1&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
+function onAction(action){if((current>1||state.chaptersCompleted.includes(1))&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
 function tick(dt){
  state.playSeconds=(state.playSeconds||0)+dt;
  if(current>1||state.chaptersCompleted.includes(1)){
