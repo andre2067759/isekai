@@ -38,10 +38,28 @@ Il capitolo XXXII contiene la decisione conclusiva. I salvataggi che avevano gi�
 - Tratti narrativi, legami con i personaggi e flag persistenti.
 - Raccolta di materiali, creazione di equipaggiamento e salvataggi locali.
 - Controlli touch e tastiera; impostazioni per difficoltà, volume, scala UI ed effetti.
+- PWA installabile da browser desktop e Android, con icona dedicata, avvio standalone e cache offline dei file principali.
 
-## Avvio
+## Avvio e installazione come app
 
-Apri `web-client/index.html` in un browser moderno. Non è richiesta una connessione a servizi esterni per il gameplay. Per pubblicare GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions; il deployment resta manuale e non è stato eseguito.
+Per una prova locale, apri `web-client/index.html` in un browser moderno. In questa modalità il gioco funziona come pagina web, ma **l'installazione PWA e la modalità offline richiedono un sito servito via HTTPS** (per esempio GitHub Pages).
+
+### Installazione su PC (Windows, macOS o Linux)
+
+1. Pubblica il sito su GitHub Pages usando il workflow manuale `Deploy ECLISSI web demo` nelle Actions del repository.
+2. Apri l'indirizzo HTTPS pubblicato con Chrome o Edge.
+3. Premi **INSTALLA APP** nel gioco, oppure usa l'icona Installa nella barra degli indirizzi / il menu del browser e scegli **Installa ECLISSI**.
+4. Avvia ECLISSI dal collegamento creato nel menu Start, nel Dock o nell'elenco delle app.
+
+### Installazione su Android
+
+1. Pubblica il sito su GitHub Pages e apri il suo indirizzo HTTPS con Chrome.
+2. Tocca **INSTALLA APP** nel gioco. Se Chrome non mostra ancora il comando automatico, apri il menu ⋮ e scegli **Installa app** oppure **Aggiungi a schermata Home**.
+3. Conferma: comparirà l'icona ECLISSI tra le app o nella schermata Home.
+
+La prima apertura richiede Internet. Dopo che la pagina è stata caricata una volta, il service worker mette in cache i file del gioco e permette di riaprire l'app offline. I salvataggi restano nel browser di quel dispositivo: per trasferirli su un altro dispositivo servirà una futura funzione di esportazione/importazione, perché la sincronizzazione cloud non è attualmente implementata. La PWA non è un APK e non viene installata dal file `index.html` aperto direttamente.
+
+Per GitHub Pages occorre abilitare Pages nelle impostazioni del repository con sorgente GitHub Actions. Il workflow resta manuale: il deployment non è stato eseguito.
 
 ## Comandi
 
