@@ -1,24 +1,32 @@
 # ECLISSI — Rebirth of the Sword
 
-Prima demo giocabile del progetto: RPG fantasy isekai single-player, interfaccia 2D anime-inspired, ottimizzata per browser desktop e mobile.
+Un'avventura fantasy single-player in pixel art, giocabile nel browser su desktop e smartphone.
 
-## Avvio
-Apri `index.html` in un browser oppure pubblica la cartella con GitHub Pages.
+## Avvio rapido
+Apri `web-client/index.html` in un browser moderno oppure usa GitHub Pages dopo aver abilitato Pages nelle impostazioni del repository (sorgente GitHub Actions).
 
-## Funzioni presenti
-- Prologo narrativo con Andrea appena nato.
-- Quattro scelte iniziali con conseguenze su esperienza, statistiche e registro eventi.
-- Azione personalizzata.
-- Scheda personaggio, abilità potenziali e inventario.
-- Salvataggio locale tramite localStorage.
-- Layout responsive per smartphone e desktop.
+## Contenuto del Capitolo I
+- Prologo narrativo: la nascita di Andrea, il marchio del Primo Spadaccino e il salto temporale ai suoi sei anni.
+- Villaggio di Lyth esplorabile, con casa, fucina, sentiero, personaggi e dialoghi.
+- Missione introduttiva con Leon ed Elena.
+- Addestramento in tempo reale con spada e manichino.
+- Risveglio della magia, proiettili arcani e mana.
+- Bosco di Lyth con tre scintille oscure, combattimento, altare antico e finale del capitolo.
+- Progressione esperienza/livelli, punti vita, mana, inventario, abilità e salvataggio locale.
+- Grafica pixel art disegnata su Canvas; musica chiptune ed effetti sonori sintetizzati via Web Audio, senza file audio o immagini esterne.
+- Comandi touch per smartphone e controlli tastiera per desktop.
 
-## Roadmap
-1. Crescita e calendario con età, mesi e anni.
-2. Esplorazione 2D e scene illustrate.
-3. Sistema di combattimento, spada e magia.
-4. Equipaggiamento, inventario e albero abilità.
-5. NPC, relazioni, missioni, gilde e dungeon.
-6. Salvataggi esportabili e sincronizzazione opzionale.
+## Comandi
+| Azione | Tastiera | Touch |
+|---|---|---|
+| Muovi | WASD / frecce | D-pad |
+| Interagisci | E | PARLA |
+| Spada | Spazio / J | SPADA |
+| Magia | Q / K | MAGIA |
+| Scatto | Shift / L | SCATTO |
 
-Questa è una demo iniziale: non rappresenta ancora il gioco completo.
+## Salvataggi e audio
+I progressi vengono salvati nel local storage del browser. I dati restano sul dispositivo e sul browser in cui giochi. La musica si avvia dopo un'interazione iniziale, per rispettare le regole di autoplay dei browser. Il pulsante AUDIO attiva o disattiva musica ed effetti.
+
+## Nota sul progetto
+Questo rilascio contiene un'avventura breve ma completa (Capitolo I) con inizio, progressione, obiettivo e finale. Non è ancora l'intera saga dei sette regni: il Fendente Invisibile resta bloccato e la storia principale può continuare con capitoli successivi.
