@@ -1,0 +1,24 @@
+name: Verify ECLISSI
+on:
+  push:
+    branches:
+      - main
+      - isekai-full-rework
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify browser game files
+        run: node web-client/tests/verify.js
