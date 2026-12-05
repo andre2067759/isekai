@@ -158,9 +158,10 @@ function extraQuests(chapter){
  "Usa tre volte una tecnica per allenare il controllo."
  ];
  const quick=names.map((name,i)=>Object.assign({id:"c"+chapter+"-m"+(i+1),chapter,name,desc:descriptions[i],kind:"quick"},microTypes[i]));
- const route=dominant(),idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4,power:4,freedom:2,memory:1,nature:0,wisdom:1,sacrifice:0})[route]??2;
+ const route=dominant(),routeKey=({mercy:"mercy",nature:"mercy",sacrifice:"mercy",truth:"truth",memory:"truth",wisdom:"truth",unity:"unity",freedom:"unity",secrecy:"secrecy",resolve:"resolve",power:"resolve",protection:"resolve",trust:"unity",bond:"unity"})[route]||"unity";
+ const idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4})[routeKey]??2;
  const type=["talk","explore","talk","explore","hunt"][idx];
- return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[route]+" · "+region.region,type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[route],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
+ return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[routeKey]+" · "+region.region,type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[routeKey],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
 }
 function prompt(chapter,after){
  if(state.storyChoices[key(chapter)]){if(after)after();return;}
