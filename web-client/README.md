@@ -6,8 +6,8 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 - 20 capitoli attraverso i sette regni di Eldoria.
 - 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
-- 120 incarichi secondari progettati, sei per capitolo; 114 sono previsti come accessibili nei capitoli 2–20, mentre i sei del prologo restano segnati come contenuto futuro.
-- Obiettivo di durata di progetto: circa 105 ore (48 ore di trama principale + 57 ore di secondarie).
+- 120 incarichi secondari, sei per capitolo; quelli di Lyth si sbloccano dopo aver completato il Capitolo I e si affrontano tornando a Lyth dal registro dei capitoli.
+- Obiettivo di durata di progetto: circa 108 ore (48 ore di trama principale + 60 ore di missioni secondarie).
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe uniche, quest narrative approfondite, bilanciamento e playtest restano necessari.
 
 ## Sistemi presenti
