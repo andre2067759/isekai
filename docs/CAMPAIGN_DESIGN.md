@@ -16,11 +16,12 @@ La stima di progetto è:
 | Missioni secondarie | 120 × 30 minuti | 60 ore |
 | Commissioni rapide | 100 × 7 minuti | 11 h 40 min |
 | Missioni di percorso | 20 × 10 minuti | 3 h 20 min |
-| **Totale obiettivo** | **260 incarichi in un percorso** | **circa 123 ore** |
+| Incarichi facoltativi nei dungeon | 60 (3 × 20 dungeon) | **non ancora stimato** |
+| **Totale contenuti** | **320 incarichi in un percorso** | **123 ore per il piano originario + dungeon non stimati** |
 
-Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 20 capitoli: 120 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 240 incarichi facoltativi oltre alle 20 missioni principali.
+Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 20 capitoli: 120 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 300 incarichi facoltativi oltre alle 20 missioni principali, includendo i 60 incarichi dei dungeon.
 
-**Trasparenza:** 123 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 100 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe e dungeon unici, test di durata e revisione della ripetitività. Non bisogna confondere una stima con 100 ore già collaudate.
+**Trasparenza:** 123 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 100 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe overworld dedicate, test di durata e revisione della ripetitività. I 20 dungeon sono ora implementati come contenuti separati; il loro tempo non è ancora incluso nelle 123 ore. Non bisogna confondere una stima con 100 ore già collaudate.
 
 ## Sistemi previsti nella build web
 
@@ -29,7 +30,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
 - Motore di storia ramificata con 20 decisioni permanenti e tre esiti possibili per capitolo (60 esiti scritti).
-- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 20 missioni di percorso per run e sei categorie di obiettivi.
+- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 20 missioni di percorso per run, 20 dungeon con 60 incarichi facoltativi e sei categorie di obiettivi.
 - Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, le scene e gli obiettivi principali dei capitoli successivi (2–20), il tipo di missione di percorso e l'epilogo del capitolo 20. Le scelte di un regno possono riemergere in un altro: ad esempio le mappe di Sahr influenzano Orthea, il patto di Auralis riemerge al confine, e la scelta su Ashkar ha conseguenze al Trono delle Due Lune.
 - Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
