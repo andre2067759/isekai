@@ -1,0 +1,243 @@
+(() => {
+"use strict";
+const core=window.EclissiCore;if(!core)return;
+const $=id=>document.getElementById(id),state=core.state;
+state.settings=Object.assign({volume:.65,particles:true,screenShake:true,autosave:true,uiScale:1,difficulty:"normal"},state.settings||{});
+state.materials=state.materials||{legno:0,minerale:0,erbe:0,cristalli:0};
+state.chaptersCompleted=Array.isArray(state.chaptersCompleted)?state.chaptersCompleted:[];
+state.sideCompleted=Array.isArray(state.sideCompleted)?state.sideCompleted:[];
+state.activeSideQuests=Array.isArray(state.activeSideQuests)?state.activeSideQuests:[];
+const S=[
+["Il Marchio Risvegliato","Villaggio di Lyth","Lyth","Leon ed Elena","Scintilla oscura","Custode della Nebbia",7,"Il marchio si è risvegliato. Il viaggio di Andrea inizia tra i sentieri di casa.","Scopri l'origine del marchio e raggiungi l'altare antico.","L'altare ha riconosciuto Andrea. I sette regni attendono.","Le provviste di Elena|Il ferro della fucina|Le storie di Sera|I sentieri di Lyth|La lama ben bilanciata|Primi passi da spadaccino"],
+["Il Sentiero delle Nebbie","Bosco di Lyth","Lyth","Sera","Predatore di bruma","Custode della Nebbia",7,"Sera ti accompagna a un ponte dimenticato. La nebbia custodisce un cristallo che protegge il bosco.","Raggiungi il santuario della bruma e stabilizza il suo cristallo.","La nebbia si apre. Il marchio proietta una mappa con sette simboli.","Le impronte nella rugiada|Erbe per l'infermeria|Il diario di Sera|Tre scorci del bosco|Una lanterna resistente|Controllo del passo leggero"],
+["Le Rovine di Aster","Rovine di Aster","Lyth","Mira, archivista","Sentinella di pietra","Guardiano della Meridiana",8,"Mira riconosce il simbolo sulla tua mano: appartiene all'ordine che custodiva la memoria delle lune.","Ricostruisci la meridiana e recupera la prima pagina del Codice.","La meridiana rivela il nome del Primo Spadaccino: Asterion.","Frammenti d'archivio|Minerali delle mura|Il taccuino di Mira|Le terrazze|Ripara la meridiana|La precisione del fendente"],
+["Le Sette Campane","Città di Auralis","Auralis","Kael, corriere","Ombra risonante","Araldo delle Campane",9,"Una delle sette campane di Auralis ha smesso di suonare. Il silenzio sta alterando la città.","Riacquista il diapason perduto e riattiva le sette campane.","Le sette campane risuonano insieme. Una voce pronuncia il nome di Nymira.","Messaggi tra i quartieri|Cristalli per il liutaio|La promessa di Kael|I sette ponti|Ripara il diapason|Ritmo e contrattacco"],
+["Il Patto delle Acque","Canali di Nymira","Nymira","Liora, guardiana","Predone di marea","Sentinella dell'Abisso Chiaro",9,"L'acqua di Nymira si sta ritirando. Liora racconta di un patto dimenticato tra le sorgenti e gli abitanti.","Riapri le tre chiuse e rinnova il patto delle sorgenti.","Le acque tornano a scorrere e il sigillo mostra una foresta mutevole.","Le reti dei pescatori|Alghe curative|Il canto di Liora|Le passerelle sommerse|Un filtro per l'acqua|Magia di precisione"],
+["La Foresta che Ricorda","Bosco di Sylvar","Sylvar","Nyra, custode dei semi","Spina errante","Cuore di Radice",10,"I sentieri di Sylvar si spostano quando nessuno li osserva. Nyra ti insegna ad ascoltare la memoria degli alberi.","Raccogli tre semi antichi e risveglia il Cuore di Radice.","Il Cuore di Radice consegna ad Andrea un ramo d'argento.","Semi dispersi|Corteccia per gli artigiani|Il consiglio di Nyra|Le radure nascoste|Un talismano di corteccia|Passi senza rumore"],
+["Le Miniere del Tuono","Bronzacava","Bronzacava","Tarek, minatore","Costrutto ferreo","Colosso del Fulmine",10,"Fulmini attraversano i tunnel di Bronzacava. Un macchinario assorbe il mana dalle vene minerarie.","Disattiva il conduttore sotterraneo e stabilizza la vena di tuono.","Il minerale si stabilizza. Leon riceve un progetto per una nuova spada.","Attrezzi per Tarek|Schegge di minerale|Il turno dei minatori|I tunnel laterali|Forgia una guardia|La resistenza della lama"],
+["La Torre del Vento","Altopiano di Aerth","Aerth","Eris, messaggera","Spirito di corrente","Falco delle Quattro Vele",11,"La torre di Aerth si apre solo con il vento giusto. Eris ha perduto la chiave delle correnti.","Allinea le quattro vele e raggiungi la camera del vento.","Dalla torre vedi il Deserto di Vetro e una stella che si muove contro il cielo.","Lettere perdute|Piume conduttrici|La rotta di Eris|Le piattaforme|Un gancio da scalata|Scatto tra le correnti"],
+["Il Deserto di Vetro","Dune di Sahr","Sahr","Samir, cartografo","Custode delle dune","Miraggio del Sole",11,"Le città sepolte di Sahr appaiono soltanto all'alba. La mappa di Samir cambia quando il marchio si illumina.","Trova la città sepolta e recupera la lente solare.","La lente rivela che l'eclissi è un sigillo che si sta consumando.","Otri per i viandanti|Vetro lunare|La mappa di Samir|Le pietre miliari|Una bussola solare|Mirare senza sprecare mana"],
+["La Biblioteca Sepolta","Catacombe di Orthea","Orthea","Mira, archivista","Custode delle pergamene","Bibliotecario Senza Volto",12,"Sotto Orthea si trova una biblioteca che nessun sovrano ha mai dichiarato propria. Le porte reagiscono alla memoria.","Risolvi gli enigmi dell'archivio e trova il secondo volume del Codice.","Il Codice racconta che il Primo divise il proprio potere in venti sigilli.","Pagine fuori posto|Inchiostro di quarzo|Una lettera per Mira|Le sale dimenticate|Rilega il Codice|Equilibrio tra spada e magia"],
+["La Luna Spezzata","Valedorn","Valedorn","Ayla, osservatrice","Eco crepuscolare","Riflesso della Luna",12,"La seconda luna appare incrinata. Ayla studia il cielo da una torre di vetro e il marchio mostra ricordi lontani.","Riallinea l'osservatorio e ricomponi il frammento lunare.","La luna si ricompone per un istante. Asterion indica il mare.","Vetri per l'osservatorio|Polvere di stella|Le osservazioni di Ayla|Il crinale argentato|Un prisma lunare|Tempismo del contrattacco"],
+["Le Isole Erranti","Arcipelago di Pelagia","Pelagia","Neris, capitana","Predone delle correnti","Leviatano delle Nebbie",13,"Le isole di Pelagia cambiano posizione seguendo le correnti magiche. Neris deve recuperare le bussole rubate.","Riunisci le bussole e raggiungi l'isola che non compare sulle carte.","La rotta conduce a un antico confine: i regni erano uniti da un giuramento.","Provviste per la nave|Conchiglie risonanti|Il diario di bordo|Le scogliere mobili|Ripara la bussola|Magia sopra le onde"],
+["La Guerra dei Sigilli","Confine dei Sette Regni","Alleanza","Kael e Nyra","Sentinella dissonante","Maestro delle Catene",13,"Una forza sconosciuta alimenta la diffidenza tra i regni. Kael e Nyra chiedono prove prima che l'alleanza si spezzi.","Riunisci le prove e proteggi il Patto dei Sette.","I regni firmano una nuova alleanza. Il sigillo successivo si trova a Noctis.","Rifornimenti di frontiera|Frammenti dei trattati|La fiducia di due regni|I tre avamposti|Crea un emblema comune|Tecniche senza rancore"],
+["Il Regno Senza Alba","Noctis","Noctis","Vesper, custode","Ombra del crepuscolo","Cavaliere dell'Alba Perduta",14,"Noctis vive sotto un cielo che non conosce il mattino. Le sue lanterne conservano i ricordi dei viandanti.","Riaccendi le lanterne e libera il campanile dalla notte immobile.","Nel campanile trovi una frase: il potere del Primo nacque da una promessa.","Olio per le lanterne|Ceneri luminose|I ricordi di Vesper|Le piazze silenziose|Una lanterna del viandante|Luce e oscurità"],
+["Il Drago delle Ceneri","Vulcani di Ashkar","Ashkar","Rukh, custode","Guardiano di cenere","Drago delle Ceneri",14,"Un drago antico dorme sotto il vulcano di Ashkar. Il suo respiro agita la montagna; Rukh conosce un sentiero sicuro.","Raggiungi il cratere e placa il Drago delle Ceneri.","Il drago ti consegna una scaglia che ricorda il colore del marchio.","Acqua per i rifugi|Minerale vulcanico|La promessa di Rukh|I ponti di lava|Un talismano termico|Schivare il respiro ardente"],
+["La Prova dei Maestri","Santuario di Eidon","Eidon","Leon, Elena e i maestri","Eco del duellante","Maestro delle Tre Lame",15,"I maestri dei sette regni si riuniscono a Eidon. La prova misura forza, ascolto, movimento e controllo.","Supera le tre prove e unisci lama, mana e giudizio.","I maestri riconoscono la tua crescita. Il Fendente Invisibile è vicino.","Preparare il santuario|Cristalli per gli istruttori|Le lezioni di Elena|I tre cortili|Il set da viaggio|Una sequenza senza errori"],
+["Il Nome del Primo","Tempio di Asterion","Antico Eldoria","La memoria di Asterion","Custode del giuramento","Ombra di Asterion",15,"Il tempio sorge dove le mappe dei sette regni si incontrano. La storia sulle pareti contraddice quella dei sovrani.","Ricostruisci il giuramento originario e affronta l'ombra del Primo.","Il Fendente Invisibile recide i legami della corruzione, non le persone.","Incisioni da tradurre|Pietra di memoria|Le domande di Mira|Le sale del tempio|Il mantello del Primo|Controllo del mana"],
+["L'Eclissi Imminente","Capitale di Eldoria","Alleanza","Gli alleati dei sette regni","Frammento del Vuoto","Araldo dell'Eclissi",16,"Le due lune si avvicinano. Un'ombra attraversa la capitale e i sigilli si spengono uno dopo l'altro.","Difendi la capitale e riattiva i sette pilastri dell'alleanza.","I sette pilastri si accendono. L'ombra si ritira oltre il cielo.","Rifornimenti per la capitale|Schegge dei pilastri|Le lettere degli alleati|I sette quartieri|L'armatura finale|La guardia dell'Eclissi"],
+["La Lama e il Vuoto","Soglia Astrale","Oltre Eldoria","La voce del sigillo","Frammento astrale","Il Vuoto Insonne",17,"Oltre la soglia restano ricordi sospesi. Il Vuoto mostra una versione di Andrea priva di legami.","Ricomponi i ricordi e raggiungi il nucleo del Vuoto.","Il Fendente Invisibile si manifesta. Ora sai cosa protegge davvero.","Ricordi dispersi|Cristalli astrali|Le voci dei compagni|I frammenti del cielo|Il sigillo completo|La prova della lama invisibile"],
+["Rebirth of the Sword","Trono delle Due Lune","Eldoria","Tutti gli alleati","Custode dell'Eclissi","L'Eclissi Vivente",18,"Le due lune si fermano sopra Eldoria. Il trono antico appare tra le stelle e venti sigilli attendono la scelta di Andrea.","Affronta l'Eclissi Vivente e scegli il destino dei sette regni.","L'Eclissi si dissolve. Il futuro di Eldoria appartiene a tutti i suoi abitanti.","L'ultimo rifornimento|Le reliquie dei sette regni|Un messaggio per ogni alleato|Il percorso delle due lune|L'equipaggiamento del Primo|La tecnica senza esitazione"]
+];
+const chapters=S.map((r,i)=>({id:i+1,title:r[0],region:r[1],kingdom:r[2],guide:r[3],enemy:r[4],boss:r[5],count:r[6],intro:r[7],mission:r[8],ending:r[9],side:r[10].split("|")}));
+const types=[
+ {type:"hunt",label:"CACCIA",desc:"Sconfiggi {n} avversari nella regione.",target:4},
+ {type:"gather",label:"RACCOLTA",desc:"Raccogli {n} materiali dai punti luminosi.",target:4},
+ {type:"talk",label:"LEGAMI",desc:"Parla con la guida della regione.",target:1},
+ {type:"explore",label:"ESPLORAZIONE",desc:"Raggiungi tre punti segnati nella regione.",target:3},
+ {type:"craft",label:"ARTIGIANATO",desc:"Raccogli risorse e crea un oggetto al campo.",target:1},
+ {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
+];
+const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
+let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function ch(){return chapters[current-1];}
+function sideId(c,i){return "c"+c+"-s"+(i+1);}
+function quests(c){return chapters[c-1].side.map((name,i)=>({id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:types[i].desc,target:types[i].target,reward:40+c*3+i*5}));}
+function save(){state.settings=state.settings||defaults;core.saveState(false);}
+function active(qid){return state.activeSideQuests.find(q=>q.id===qid);}
+function progress(type,n=1){
+ state.activeSideQuests.forEach(q=>{if(q.type===type&&!q.done){q.progress=Math.min(q.target,q.progress+n);if(q.progress>=q.target)completeSide(q);}});
+ refresh();
+}
+function completeSide(q){
+ if(q.done)return;q.done=true;
+ if(!state.sideCompleted.includes(q.id))state.sideCompleted.push(q.id);
+ state.coins=(state.coins||0)+45+current*4;state.inventory.push("Ricompensa · "+q.name);
+ core.gainXP(q.reward);core.logEvent("Missione secondaria completata: "+q.name+".");
+ core.toast("Missione completata: "+q.name+" · ricompensa ottenuta");
+ state.activeSideQuests=state.activeSideQuests.filter(a=>a.id!==q.id);save();refresh();
+}
+function acceptSide(id){
+ const q=quests(current).find(x=>x.id===id);
+ if(!q||state.sideCompleted.includes(id)||active(id))return;
+ state.activeSideQuests.push(Object.assign({progress:0,done:false},q));save();render("missions");
+ core.toast("Missione accettata: "+q.name);
+}
+function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
+function makeEnemies(n){
+ const a=[];for(let i=0;i<n;i++){const row=Math.floor(i/5),col=i%5,hp=44+current*2;
+ a.push({x:330+col*175,y:350+row*150+(col%2)*30,hp,max:hp,alive:true,cool:0,phase:i,flash:0,kind:"normal",name:ch().enemy});}
+ return a;
+}
+function spawnBoss(){
+ const hp=180+current*16;
+ core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss});
+ bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
+}
+function startChapter(id){
+ const n=Number(id);if(!Number.isInteger(n)||n<2||n>20||n>Number(state.unlockedChapter||1))return;
+ current=n;state.campaignChapter=n;state.map="forest";state.quest=7;state.activeSideQuests=[];
+ mainKills=0;mainReady=false;bossSpawned=false;guideTalked=false;visited=new Set();
+ nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
+ core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;core.hero.face=1;
+ core.enemies.splice(0,core.enemies.length,...makeEnemies(ch().count));
+ core.projectiles.splice(0);core.setMode("game");$("endScreen").hidden=true;$("startScreen").hidden=true;
+ $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
+ $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(n).padStart(2,"0")+" · "+ch().title.toUpperCase();
+ core.showDialogue([ch().intro,"Il tuo obiettivo: "+ch().mission],ch().guide);
+ core.updateUI();save();render("missions");
+}
+function onChapterOneComplete(){
+ if(!state.chaptersCompleted.includes(1))state.chaptersCompleted.push(1);
+ state.unlockedChapter=Math.max(2,Number(state.unlockedChapter)||1);state.campaignChapter=1;save();refresh();
+ $("questText").textContent="Capitolo I completato · scegli il prossimo viaggio";
+}
+function finishChapter(){
+ const finished=ch();
+ if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
+ state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(20,finished.id+1));
+ state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
+ core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
+ core.gainXP(90+finished.id*4);core.updateUI();save();
+ const last=finished.id===20;
+ core.showDialogue([finished.ending,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
+   core.setMode(last?"ending":"game");
+   if(last)$("endScreen").hidden=false;
+   render("chapters");$("campaignPanel").hidden=false;
+ });
+}
+function onEnemyDefeated(enemy){
+ if(current<=1)return;
+ if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
+ else{
+  mainKills++;progress("hunt",1);
+  if(core.enemies.every(e=>!e.alive)&&!bossSpawned)spawnBoss();
+  else if(!bossSpawned)core.toast("Progresso trama: "+mainKills+"/"+ch().count);
+ }
+ save();
+}
+function drawWorldOverlay(cameraX,cameraY){
+ if(current<=1||state.map!=="forest")return;
+ const ctx=$("gameCanvas").getContext("2d");
+ ctx.fillStyle=colors[current-1]||"rgba(100,100,140,.12)";ctx.fillRect(cameraX,cameraY,960,540);
+ function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+ function label(x,y,t,color){ctx.fillStyle=color||"#f7e6bd";ctx.font="10px Courier New";ctx.textAlign="center";ctx.fillText(t,x,y);}
+ rect(275,443,18,19,"#29334b");rect(280,429,9,13,"#e1b990");rect(277,425,15,7,"#423449");rect(281,446,4,8,"#d4b8e4");
+ label(284,418,ch().guide.toUpperCase().slice(0,22));
+ rect(790,463,30,7,"#4d3b39");rect(802,443,7,22,"#76513e");rect(794,440,23,5,"#b68a65");rect(801,430,8,12,"#f4a65e");label(806,420,"CAMPO");
+ nodes.forEach(n=>{if(!n.active)return;const p={erbe:"#80ca8a",minerale:"#9faab8",legno:"#c39160",cristalli:"#8bd9ed"};rect(n.x-7,n.y-9,14,14,p[n.kind]);rect(n.x-3,n.y-14,6,6,"#eff4dc");label(n.x,n.y-20,n.kind.toUpperCase());});
+ rect(1097,325,27,42,"#30354b");rect(1106,311,9,16,"#ae8bdf");rect(1097,331,27,5,"#e0ca91");label(1110,300,mainReady?"SIGILLO PRONTO":"SIGILLO");
+ label(cameraX+480,cameraY+34,"CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase(),"#f3d9a0");
+ if(core.enemies.some(e=>e.isBoss&&e.alive)){label(1085,370,ch().boss,"#f2d89d");ctx.strokeStyle="#d2a7f1";ctx.lineWidth=2;ctx.strokeRect(1055,380,60,55);}
+ if(state.settings.particles){for(let i=0;i<8;i++){const x=cameraX+((i*137+Math.floor(performance.now()/90))%900),y=cameraY+65+((i*71)%410);rect(x,y,2,2,"#e8d8a8aa");}}
+}
+function handleInteract(){
+ if(current<=1)return false;
+ const h=core.hero,dist=(x,y)=>Math.hypot(h.x-x,h.y-y);
+ const node=nodes.filter(n=>n.active).sort((a,b)=>dist(a.x,a.y)-dist(b.x,b.y))[0];
+ if(node&&dist(node.x,node.y)<65){
+  node.active=false;state.materials[node.kind]=(state.materials[node.kind]||0)+1;progress("gather",1);core.gainXP(5);
+  core.logEvent("Materiale raccolto: "+node.kind+".");core.sfx("confirm");
+  core.toast("Raccolto: "+node.kind+". Torna al campo artigianale.");save();return true;
+ }
+ if(dist(284,445)<90){
+  if(!guideTalked){guideTalked=true;progress("talk",1);core.gainXP(12);core.showDialogue(["«Non sei qui soltanto per combattere», dice "+ch().guide+". «Ascolta le persone e capisci cosa minaccia questo luogo».","La guida indica il sigillo oltre la radura. «Quando avrai liberato il passaggio, potrai attivarlo»."],ch().guide);}
+  else core.showDialogue(["«Il cammino è ancora lungo. Il sigillo è il tuo prossimo obiettivo», ricorda "+ch().guide+"."],ch().guide);
+  save();return true;
+ }
+ if(dist(805,455)<92){
+  const m=state.materials,total=(m.legno||0)+(m.minerale||0)+(m.erbe||0)+(m.cristalli||0);
+  if(total<3)core.showDialogue(["Il campo artigianale è pronto. Per creare un oggetto servono tre materiali qualsiasi.","Cerca i frammenti luminosi nella regione e torna qui."],"CAMPO ARTIGIANALE");
+  else{
+   let left=3;["legno","minerale","erbe","cristalli"].forEach(k=>{const take=Math.min(left,m[k]||0);m[k]-=take;left-=take;});
+   const item="Equipaggiamento da spedizione · "+ch().region;state.inventory.push(item);progress("craft",1);core.gainXP(20);
+   core.showDialogue(["Hai creato: "+item+".","Ogni regione offre materiali diversi; completa gli incarichi per trovare reliquie migliori."],"ARTIGIANATO");save();
+  }
+  return true;
+ }
+ if(dist(1110,350)<125){
+  if(mainReady)finishChapter();
+  else core.showDialogue(["Il sigillo è protetto. Sconfiggi prima il custode che veglia sulla regione.","Avversari principali sconfitti: "+mainKills+"/"+ch().count+"."],"NARRATORE");
+  return true;
+ }
+ core.toast("Avvicinati alla guida, al campo, a un materiale o al sigillo.");return true;
+}
+function onAction(action){if(current>1&&["attack","magic","dash"].includes(action))progress("technique",1);}
+function tick(dt){
+ if(current<=1)return;state.playSeconds=(state.playSeconds||0)+dt;
+ const h=core.hero,points=[[145,520],[640,245],[1000,610]];
+ points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
+ if(state.settings.autosave){saveClock+=dt;if(saveClock>=30){saveClock=0;save();}}
+}
+function refresh(){const badge=$("missionBadge");if(badge)badge.textContent=String(state.activeSideQuests.length||0);if(!$("campaignPanel").hidden)render(panel);}
+function open(type){render(type);$("campaignPanel").hidden=false;}
+function header(type,title,kicker){$("panelTitle").textContent=title;$("panelKicker").textContent=kicker||"ECLISSI · "+type.toUpperCase();}
+function render(type){
+ panel=type;const target=$("campaignPanelContent");if(!target)return;
+ if(type==="missions"){
+  const c=ch(),all=quests(current),completed=state.sideCompleted||[],active=state.activeSideQuests||[];
+  const main='<article class="main-mission-card"><div class="mission-top"><span class="mission-kind">MISSIONE PRINCIPALE</span><span class="mission-hours">~2,4 ORE</span></div><h3>'+esc(c.title)+': '+esc(c.mission)+'</h3><p>'+esc(c.intro)+'</p><div class="mission-progress"><i style="width:'+(state.chaptersCompleted.includes(current)?100:mainReady?95:0)+'%"></i></div><small>'+(state.chaptersCompleted.includes(current)?"Completata":mainReady?"Sigillo pronto: raggiungi l'altare":"Esplora la regione, segui la guida e sconfiggi il custode")+'</small></article>';
+  const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
+  const list='<h3 class="subheading">INCARICHI SECONDARI · 6 PER CAPITOLO</h3><div class="side-list">'+all.map(q=>{
+   const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id);
+   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
+  }).join("")+'</div>';
+  header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
+  target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, incarichi, esplorazione e attività facoltative. Le stime sono di progettazione, non misurazioni di test.</p>';
+ }else if(type==="chapters"){
+  header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
+  target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: 100+ ore con trama, missioni secondarie ed esplorazione.</p></div><div class="chapter-grid">'+chapters.map(c=>{
+   const done=state.chaptersCompleted.includes(c.id),unlocked=c.id<=Number(state.unlockedChapter||1),currentHere=c.id===current;
+   const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
+   return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id>1?'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>':'<span class="chapter-status">'+button+'</span>')+'</article>';
+  }).join("")+'</div>';
+ }else if(type==="journal"){
+  header(type,"Diario dell'avventura","APPUNTI E CRONACA");
+  target.innerHTML='<div class="journal-grid"><article class="info-card"><h3>MISSIONE ATTUALE</h3><p>'+esc(ch().mission)+'</p><small>'+esc(ch().region)+'</small></article><article class="info-card"><h3>IL MARCHIO</h3><p>Il rombo nero sulla mano di Andrea appartiene al Primo Spadaccino. I venti sigilli custodiscono l armonia dei sette regni.</p></article><article class="info-card"><h3>CRONACA</h3><div class="log-list">'+(state.log||[]).slice(0,30).map(x=>'<p>✦ '+esc(x)+'</p>').join("")+'</div></article><article class="info-card"><h3>TEMPO DI GIOCO</h3><b>'+Math.floor((state.playSeconds||0)/3600)+' h '+Math.floor((state.playSeconds||0)%3600/60)+' min</b><small>Tempo registrato da questa versione in poi</small></article></div>';
+ }else if(type==="inventory"){
+  header(type,"Inventario e materiali","BORSA DI ANDREA");
+  target.innerHTML='<div class="inventory-stats"><span>MONETE <b>'+(state.coins||0)+'</b></span><span>OGGETTI <b>'+state.inventory.length+'</b></span></div><h3 class="subheading">MATERIALI</h3><div class="material-grid">'+Object.entries(state.materials).map(x=>'<div class="material-card"><b>'+esc(x[0].toUpperCase())+'</b><strong>'+x[1]+'</strong></div>').join("")+'</div><h3 class="subheading">EQUIPAGGIAMENTO E OGGETTI</h3><div class="inventory-list">'+state.inventory.map((x,i)=>'<div class="inventory-item"><span>◆</span><b>'+esc(x)+'</b><small>#'+(i+1)+'</small></div>').join("")+'</div><p class="hours-note">Raccogli materiali luminosi e visita il campo artigianale per creare oggetti da spedizione.</p>';
+ }else if(type==="skills"){
+  header(type,"Tecniche e attributi","CRESCITA DELLO SPADACCINO DIVINO");
+  const attr=[["Vitalità",state.maxHp],["Mana",state.maxMp],["Livello",state.level],["Esperienza",state.xp],["Avversari sconfitti",state.kills||0]];
+  target.innerHTML='<div class="attribute-grid">'+attr.map(x=>'<div class="attribute-card"><small>'+esc(x[0])+'</small><b>'+x[1]+'</b></div>').join("")+'</div><h3 class="subheading">TECNICHE CONOSCIUTE</h3><div class="skill-list">'+(state.skill||[]).map((s,i)=>'<div class="skill-row"><span>✦</span><b>'+esc(s)+'</b><small>'+(i===0?"Risveglio e controllo":"Tecnica appresa")+'</small></div>').join("")+'</div><div class="locked-skill"><span>◈</span><div><b>Fendente Invisibile</b><small>Bloccato · la sua origine sarà rivelata nei capitoli avanzati.</small></div></div>';
+ }else if(type==="settings"){
+  header(type,"Impostazioni","ACCESSIBILITÀ E PREFERENZE");
+  target.innerHTML='<div class="settings-grid"><label class="setting-row"><span><b>Difficoltà</b><small>Regola il danno ricevuto.</small></span><select id="settingDifficulty"><option value="story" '+(state.settings.difficulty==="story"?"selected":"") +'>Storia · rilassata</option><option value="normal" '+(state.settings.difficulty!=="story"&&state.settings.difficulty!=="hard"?"selected":"") +'>Normale</option><option value="hard" '+(state.settings.difficulty==="hard"?"selected":"") +'>Difficile</option></select></label><label class="setting-row"><span><b>Volume generale</b><small>Musica ed effetti sonori.</small></span><input id="settingVolume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"><strong id="volumeValue">'+Math.round(state.settings.volume*100)+'%</strong></label><label class="setting-row"><span><b>Dimensione interfaccia</b><small>Ingrandisce pannelli e testi.</small></span><input id="settingScale" type="range" min=".9" max="1.2" step=".05" value="'+state.settings.uiScale+'"><strong>'+Math.round(state.settings.uiScale*100)+'%</strong></label><label class="setting-row"><span><b>Effetti ambientali</b><small>Scintille e dettagli luminosi.</small></span><input id="settingParticles" type="checkbox" '+(state.settings.particles?"checked":"")+'></label><label class="setting-row"><span><b>Scosse schermo</b><small>Feedback visivo durante gli impatti.</small></span><input id="settingShake" type="checkbox" '+(state.settings.screenShake?"checked":"")+'></label><label class="setting-row"><span><b>Salvataggio automatico</b><small>Salva ogni 30 secondi.</small></span><input id="settingAutosave" type="checkbox" '+(state.settings.autosave?"checked":"")+'></label><label class="setting-row"><span><b>Audio</b><small>Musica chiptune ed effetti.</small></span><button id="settingSound" class="pixel-btn tiny">'+(state.sound===false?"ATTIVA AUDIO":"AUDIO ATTIVO")+'</button></label></div><div class="settings-actions"><button id="settingsSave" class="pixel-btn primary">APPLICA IMPOSTAZIONI</button><button id="settingsReset" class="pixel-btn">RIPRISTINA DEFAULT</button></div><p class="hours-note">I salvataggi restano nel browser e sul dispositivo. Usa sempre lo stesso browser.</p>';
+ }
+ refreshBadge();
+}
+function refreshBadge(){const b=$("missionBadge");if(b)b.textContent=String(state.activeSideQuests.length||0);}
+function applySettings(){
+ const d=$("settingDifficulty"),v=$("settingVolume"),s=$("settingScale"),p=$("settingParticles"),sh=$("settingShake"),a=$("settingAutosave");
+ if(d)state.settings.difficulty=d.value;if(v)state.settings.volume=Number(v.value);if(s)state.settings.uiScale=Number(s.value);
+ if(p)state.settings.particles=p.checked;if(sh)state.settings.screenShake=sh.checked;if(a)state.settings.autosave=a.checked;
+ core.setVolume(state.settings.volume);document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);save();core.toast("Impostazioni applicate.");render("settings");
+}
+function resetSettings(){state.settings=Object.assign({},defaults);core.setVolume(state.settings.volume);save();render("settings");core.toast("Impostazioni ripristinate.");}
+function clickPanel(e){
+ const accept=e.target.closest("[data-accept-side]");if(accept){acceptSide(accept.dataset.acceptSide);return;}
+ const start=e.target.closest("[data-start-chapter]");if(start){startChapter(start.dataset.startChapter);return;}
+ if(e.target.closest("#settingsSave")){applySettings();return;}
+ if(e.target.closest("#settingsReset")){resetSettings();return;}
+ if(e.target.closest("#settingSound")){const on=state.sound===false;core.setSound(on);$("settingSound").textContent=on?"AUDIO ATTIVO":"ATTIVA AUDIO";save();}
+}
+function bind(){
+ document.querySelectorAll("[data-open-panel]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.openPanel)));
+ $("closeCampaignPanel").addEventListener("click",()=>$("campaignPanel").hidden=true);
+ $("titleSettingsBtn").addEventListener("click",()=>open("settings"));
+ $("campaignPanelContent").addEventListener("click",clickPanel);
+ $("campaignPanelContent").addEventListener("input",e=>{if(e.target.id==="settingVolume")$("volumeValue").textContent=Math.round(Number(e.target.value)*100)+"%";});
+ $("saveBtn").addEventListener("click",save);
+ $("soundBtn").addEventListener("click",()=>{setTimeout(save,0);});
+}
+function boot(){
+ if(state.quest>=7&&!state.chaptersCompleted.includes(1))onChapterOneComplete();
+ current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
+ if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
+ bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
+}
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,startChapter,openPanel:open,renderPanel:render,acceptSide};
+boot();
+})();
