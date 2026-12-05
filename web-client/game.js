@@ -3,6 +3,8 @@
 const $ = id => document.getElementById(id);
 const canvas = $("gameCanvas");
 const ctx = canvas.getContext("2d");
+const miniCanvas = $("miniMap");
+const miniCtx = miniCanvas ? miniCanvas.getContext("2d") : null;
 ctx.imageSmoothingEnabled = false;
 const VIEW_W = 960, VIEW_H = 540, TILE = 32, MAP_W = 40, MAP_H = 24;
 const SAVE_KEY = "eclissi-pixel-save-v1";
@@ -535,6 +537,29 @@ function drawWorld(){
   ctx.restore();
   const grad=ctx.createLinearGradient(0,0,0,VIEW_H);grad.addColorStop(0,"#101a2800");grad.addColorStop(1,"#070b1580");
   ctx.fillStyle=grad;ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  drawMiniMap();
+}
+function drawMiniMap(){
+  if(!miniCtx||mode==="title")return;
+  const m=miniCtx;m.imageSmoothingEnabled=false;
+  m.fillStyle=state.map==="forest"?"#203b3d":"#476648";m.fillRect(0,0,160,100);
+  m.fillStyle=state.map==="forest"?"#857353":"#a88a60";
+  if(state.map==="forest"){m.fillRect(0,52,160,17);m.fillRect(144,26,10,45);}
+  else{m.fillRect(24,18,14,24);m.fillRect(80,18,18,24);m.fillRect(112,60,8,9);}
+  m.strokeStyle="#c1b18b";m.strokeRect(1,1,158,98);
+  const sx=x=>Math.max(3,Math.min(157,x/ (MAP_W*TILE)*160));
+  const sy=y=>Math.max(3,Math.min(97,y/ (MAP_H*TILE)*100));
+  if(state.map==="village"){
+    m.fillStyle="#c9a078";m.fillRect(sx(230)-3,sy(300)-2,7,5);m.fillRect(sx(605)-3,sy(300)-2,7,5);
+    npcList.forEach(n=>{m.fillStyle=n.id==="leon"?"#e6a56c":n.id==="elena"?"#86c7d0":"#d4c17e";m.fillRect(sx(n.x)-2,sy(n.y)-2,4,4);});
+    if(state.quest>=4){m.fillStyle="#f1db9a";m.fillRect(sx(1195)-2,sy(465)-2,5,5);}
+  }else{
+    m.fillStyle="#f0d48d";m.fillRect(1110/(MAP_W*TILE)*160-3,350/(MAP_H*TILE)*100-3,6,6);
+    m.fillStyle="#9fdb94";m.fillRect(284/(MAP_W*TILE)*160-2,445/(MAP_H*TILE)*100-2,4,4);
+    enemies.forEach(e=>{if(e.alive){m.fillStyle=e.isBoss?"#d39beb":"#e58f8e";m.fillRect(sx(e.x)-2,sy(e.y)-2,4,4);}});
+  }
+  m.fillStyle="#fff4cc";m.fillRect(sx(hero.x)-2,sy(hero.y)-2,5,5);
+  m.fillStyle="#162033";m.font="7px Courier New";m.fillText(state.map==="forest"?"BOSCO":"LYTH",5,9);
 }
 function drawTitleBackdrop(time){
   ctx.fillStyle="#172238";ctx.fillRect(0,0,VIEW_W,VIEW_H);
