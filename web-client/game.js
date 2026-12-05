@@ -177,8 +177,15 @@ function updateUI(){
   $("mpText").textContent=state.mp+"/"+state.maxMp;
   $("xpText").textContent=state.xp+"/100";
   $("levelLabel").textContent="LV "+state.level+" · "+state.age+" ANNI";
-  $("questText").textContent=questNames[state.quest];
-  $("questShort").textContent="MISSIONE: "+questShort[state.quest];
+  const activeCampaign=window.EclissiCampaign;
+  if(activeCampaign && activeCampaign.currentChapter>1){
+    const c=activeCampaign.chapters[activeCampaign.currentChapter-1];
+    $("questText").textContent=c.mission;
+    $("questShort").textContent="CAPITOLO "+String(c.id).padStart(2,"0")+" · "+c.title.toUpperCase();
+  }else{
+    $("questText").textContent=questNames[state.quest]||"Continua il viaggio";
+    $("questShort").textContent="MISSIONE: "+(questShort[state.quest]||"AVVENTURA");
+  }
   $("inventoryText").textContent="BORSA · "+state.inventory.length+" OGGETTI";
 }
 function gainXP(amount){
