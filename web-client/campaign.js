@@ -101,7 +101,7 @@ const guideDialogue=[
  ["Mira dispone i diari sul tavolo. «Non voglio decidere quale ricordo sia vero. Voglio che ogni compagno possa raccontarlo con la propria voce».","Sera aggiunge: «Una cronaca non è completa se chi l'ha vissuta non può riconoscersi nelle sue pagine»."],
  ["Liora osserva la carta delle correnti. «Una rotta sicura non serve se lascia indietro chi vive lontano dai porti».","Neris annuisce: «La bussola indica il nord, non ciò che dobbiamo proteggere. Quello dobbiamo deciderlo insieme»."],
  ["Nyra posa una mano sulla radice d'argento. «La memoria non è una catena: è una radice che nutre ciò che deve ancora crescere».","Rukh ascolta il terreno. «Il drago mi ha insegnato che anche la forza più antica può imparare a custodire»."],
- ["Elena sistema il mantello di Andrea. «Non devi diventare una leggenda per meritare fiducia. Resta capace di ascoltare».","Leon posa la mano sull'elsa. «Questa volta non ti chiedo di essere il più forte. Ti chiedo di ricordare perché hai iniziato»."]
+ ["Elena sistema il mantello di Andrea. «Non devi diventare una leggenda per meritare fiducia. Resta capace di ascoltare».","Leon posa la mano sull'elsa. «Questa volta non ti chiedo di essere il più forte. Ti chiedo di ricordare perché hai iniziato»."] ,
 
 
  ["Mira osserva le maschere. «Non tutte le persone nascondono qualcosa: a volte cambiano volto per sentirsi al sicuro».","Samir aggiunge: «Confronta le testimonianze. Una mappa onesta mostra anche le strade che non coincidono»."],
