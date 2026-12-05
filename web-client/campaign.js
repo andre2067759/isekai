@@ -71,7 +71,15 @@ function getPalette(){return palettes[current-1]||palettes[0];}
 function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];visited=new Set();guideTalked=false;}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
 function quests(c){return chapters[c-1].side.map((name,i)=>({id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:types[i].desc,target:types[i].target,reward:40+c*3+i*5}));}
-function save(){state.settings=state.settings||defaults;core.saveState(false);}
+function save(){
+ state.settings=state.settings||defaults;
+ if(current>1){
+  state.campaignMainKills=mainKills;state.campaignMainReady=mainReady;state.campaignBossSpawned=bossSpawned;
+  state.campaignNodes=nodes.map(n=>Object.assign({},n));state.campaignVisited=[...visited];state.campaignGuideTalked=guideTalked;
+  state.campaignEnemies=core.enemies.map(e=>({x:e.x,y:e.y,hp:e.hp,max:e.max,alive:e.alive,cool:e.cool,phase:e.phase,flash:e.flash,kind:e.kind,isBoss:e.isBoss,name:e.name}));
+ }
+ core.saveState(false);
+}
 function active(qid){return state.activeSideQuests.find(q=>q.id===qid);}
 function progress(type,n=1){
  state.activeSideQuests.forEach(q=>{if(q.type===type&&!q.done){q.progress=Math.min(q.target,q.progress+n);if(q.progress>=q.target)completeSide(q);}});
@@ -92,6 +100,19 @@ function acceptSide(id){
  core.toast("Missione accettata: "+q.name);
 }
 function damageMultiplier(){return state.settings.difficulty==="story"?.55:state.settings.difficulty==="hard"?1.45:1;}
+function onContinueGame(){
+ current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1));
+ if(current>1&&!state.chaptersCompleted.includes(current)){
+  mainKills=Number(state.campaignMainKills)||0;mainReady=!!state.campaignMainReady;bossSpawned=!!state.campaignBossSpawned;
+  nodes=Array.isArray(state.campaignNodes)?state.campaignNodes.map(n=>Object.assign({},n)):[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
+  visited=new Set(state.campaignVisited||[]);guideTalked=!!state.campaignGuideTalked;
+  const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies:[];
+  core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(ch().count)));
+  $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
+  $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
+  refresh();
+ }else if(state.chaptersCompleted.includes(current)){open("chapters");}
+}
 function makeEnemies(n){
  const a=[];for(let i=0;i<n;i++){const row=Math.floor(i/5),col=i%5,hp=44+current*2;
  a.push({x:330+col*175,y:350+row*150+(col%2)*30,hp,max:hp,alive:true,cool:0,phase:i,flash:0,kind:"normal",name:ch().enemy});}
@@ -116,7 +137,7 @@ function startChapter(id){
  core.updateUI();save();render("missions");
 }
 function onChapterOneComplete(){
- current=1;
+ current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];visited=new Set();guideTalked=false;
  if(!state.chaptersCompleted.includes(1))state.chaptersCompleted.push(1);
  state.unlockedChapter=Math.max(2,Number(state.unlockedChapter)||1);state.campaignChapter=1;save();refresh();
  $("questText").textContent="Capitolo I completato · scegli il prossimo viaggio";
@@ -191,7 +212,7 @@ function handleInteract(){
  }
  core.toast("Avvicinati alla guida, al campo, a un materiale o al sigillo.");return true;
 }
-function onAction(action){if(current>1&&["attack","magic","dash"].includes(action))progress("technique",1);}
+function onAction(action){if(current>1&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
 function tick(dt){
  if(current<=1)return;state.playSeconds=(state.playSeconds||0)+dt;
  const h=core.hero,points=[[145,520],[640,245],[1000,610]];
@@ -266,6 +287,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
 boot();
 })();
