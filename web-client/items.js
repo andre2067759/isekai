@@ -208,7 +208,7 @@ function decorateInventory(target) {
   const materialLine = ["erbe", "cristalli", "minerale", "legno"].map(key => key.toUpperCase() + " " + (Number(mats[key]) || 0)).join(" · ");
   const recipes = RECIPES.map(recipe => {
     const disabled = canCraft(recipe) ? "" : " disabled";
-    return '<article class="recipe-card"><div><b>' + recipe.name + '</b><small>' + recipe.costs && recipe.label + '</small></div><button class="pixel-btn tiny" type="button" data-craft-item="' + recipe.name + '"' + disabled + '>CREA</button></article>';
+    return '<article class="recipe-card"><div><b>' + recipe.name + '</b><small>' + recipe.label + '</small></div><button class="pixel-btn tiny" type="button" data-craft-item="' + recipe.name + '"' + disabled + '>CREA</button></article>';
   }).join("");
   const checkpoint = normalizeCheckpoint(state.checkpoint) || defaultCheckpoint();
   target.insertAdjacentHTML("beforeend",
