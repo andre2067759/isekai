@@ -312,3 +312,17 @@ footer b{color:var(--gold)}
 .world-map-buttons button{font-size:8px;white-space:normal;min-height:36px;padding:7px}
 .world-region-card p{font-size:9px;line-height:1.6;color:#b9c3d1;margin:9px 0 0}
 @media(max-width:680px){.world-region-list{grid-template-columns:1fr}.world-map-buttons{grid-template-columns:1fr 1fr}.world-region-head h3{font-size:13px}}
+
+
+/* Installazione PWA e accessibilità */
+.install-btn{border-color:#b89bda;color:#f2dfbd;background:#342b47}
+.install-btn:hover{background:#4b3b64;border-color:#edc77d}
+button:focus-visible{outline:2px solid #edc77d;outline-offset:3px}
+@media(max-width:700px){
+ .header-actions{gap:3px}
+ .header-actions .pixel-btn.small{font-size:6px;padding:6px 5px;letter-spacing:.3px}
+}
+@media(max-width:390px){
+ .header-actions{gap:2px}
+ .header-actions .pixel-btn.small{font-size:6px;padding:5px 4px}
+}
