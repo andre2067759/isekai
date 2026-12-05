@@ -569,7 +569,7 @@ $("soundBtn").addEventListener("click",toggleSound);
 $("saveBtn").addEventListener("click",()=>saveState(true));
 $("helpBtn").addEventListener("click",()=>showDialogue([
   "MOVIMENTO: WASD oppure FRECCE DIREZIONALI.",
-  "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT.",
+  "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT. FENDENTE (dopo averlo appreso): X.",
   "Su telefono usa i pulsanti touch sotto la mappa. La musica e gli effetti si attivano dal pulsante AUDIO.",
   "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
 ],"COMANDI"));
