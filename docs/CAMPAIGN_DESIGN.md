@@ -1,12 +1,15 @@
-# ECLISSI — Piano della campagna completa
+# ECLISSI — Piano della campagna
+
+> **Stato corrente:** la campagna è stata estesa a 28 capitoli e 28 dungeon; le decisioni principali sono 28 con 84 alternative. L'Atlante contiene 22 profili regionali e 110 destinazioni procedurali. Il totale registrato è 448 incarichi, inclusi 420 facoltativi. Le stime di durata sono obiettivi progettuali, non risultati di playtest.
+ completa
 
 ## Ambito
 
 La campagna è progettata come RPG fantasy single-player per desktop e smartphone, con esplorazione 2D pixel art, combattimento dinamico, spada e magia, personaggi ricorrenti, progressione ed equipaggiamento.
 
-Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **24 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
+Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **28 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
 
-## Obiettivo di durata: circa 148 ore
+## Obiettivo di durata: circa 172 ore (stima da verificare)
 
 La stima di progetto è:
 
@@ -16,12 +19,12 @@ La stima di progetto è:
 | Missioni secondarie | 144 × 30 minuti | 72 ore |
 | Commissioni rapide | 120 × 7 minuti | 14 ore |
 | Missioni di percorso | 24 × 10 minuti | 4 ore |
-| Incarichi facoltativi nei dungeon | 72 (3 × 24 dungeon) | **non ancora stimato** |
-| **Totale contenuti** | **384 incarichi in un percorso** | **circa 148 ore di obiettivo + dungeon non stimati** |
+| Incarichi facoltativi nei dungeon | 72 (3 × 28 dungeon) | **non ancora stimato** |
+| **Totale contenuti** | **448 incarichi in un percorso** | **circa 172 ore (stima da verificare) di obiettivo + dungeon non stimati** |
 
-Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 24 capitoli: 144 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 360 incarichi facoltativi oltre alle 24 missioni principali, includendo i 60 incarichi dei dungeon.
+Le sei missioni secondarie del primo capitolo si sbloccano al completamento del prologo e si possono affrontare tornando a Lyth dalla scheda Capitoli. In questo modo sono previste sei missioni secondarie per ognuno dei 28 capitoli: 144 in totale. Si aggiungono cinque commissioni rapide e una missione di percorso legata alle scelte in ogni capitolo. Una singola partita offre quindi 360 incarichi facoltativi oltre alle 24 missioni principali, includendo i 60 incarichi dei dungeon.
 
-**Trasparenza:** circa 148 ore è una stima di progettazione, non una durata verificata con un playtest completo. Le 120 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe overworld dedicate, test di durata e revisione della ripetitività. I 20 dungeon sono ora implementati come contenuti separati; il loro tempo non è ancora incluso nelle 123 ore. Non bisogna confondere una stima con 100 ore già collaudate.
+**Trasparenza:** circa 172 ore (stima da verificare) è una stima di progettazione, non una durata verificata con un playtest completo. Le 140 commissioni rapide sono attività brevi; le missioni di percorso cambiano con il tratto dominante. Le alternative non incontrate in una partita richiedono una nuova run. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe overworld dedicate, test di durata e revisione della ripetitività. I 28 dungeon sono ora implementati come contenuti separati; il loro tempo non è ancora incluso nelle 172 ore (stima da verificare). Non bisogna confondere una stima con 100 ore già collaudate.
 
 ## Sistemi previsti nella build web
 
@@ -30,7 +33,7 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
 - Motore di storia ramificata con 24 decisioni permanenti e tre esiti possibili per capitolo (72 esiti scritti).
-- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 24 missioni di percorso per run, 24 dungeon con 72 incarichi facoltativi e sei categorie di obiettivi.
+- Mission board con 120 secondarie, 140 commissioni rapide con descrizioni regionali uniche, 24 missioni di percorso per run, 28 dungeon con 72 incarichi facoltativi e sei categorie di obiettivi.
 - Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, le scene e gli obiettivi principali dei capitoli successivi (2–20), il tipo di missione di percorso e l'epilogo del capitolo 20. Le scelte di un regno possono riemergere in un altro: ad esempio le mappe di Sahr influenzano Orthea, il patto di Auralis riemerge al confine, e la scelta su Ashkar ha conseguenze al Trono delle Due Lune.
 - Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
@@ -514,12 +517,12 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 
 ## Milestone di completamento
 
-1. **Struttura narrativa:** 24 capitoli e 144 nomi di incarichi secondari definiti (sei per capitolo).
+1. **Struttura narrativa:** 28 capitoli e 144 nomi di incarichi secondari definiti (sei per capitolo).
 2. **Implementazione di gioco:** registro, accesso ai capitoli, incarichi, ondate, dispositivi, boss, materiali, crafting, impostazioni e backup del salvataggio.
 3. **Da completare prima di dichiarare la campagna pronta per la pubblicazione:** mappe/dungeon unici per tutti i regni, missioni secondarie con scene e dialoghi dedicati, boss con pattern e fasi distinti, bilanciamento della progressione, test su desktop/mobile e playtest del tempo totale.
 
 
-## Nuovo livello di avventura: 24 dungeon regionali
+## Nuovo livello di avventura: 28 dungeon regionali
 
 Il modulo `web-client/dungeons.js` aggiunge un dungeon narrativo per ogni capitolo della campagna. Ogni dungeon ha identità locale (nome, palette, architettura, tre prove e tre scene), un PNG con ruolo e dialogo dedicati, una creatura regionale, un boss nominativo, una reliquia e tre incarichi facoltativi. I boss usano silhouette, colori, statistiche e pattern selezionati per capitolo.
 
@@ -532,12 +535,12 @@ Ogni dungeon propone:
 - uscita con conservazione del progresso e ripresa successiva;
 - ricompense e decisioni permanenti per quel salvataggio.
 
-**Stato QA:** sintassi JavaScript controllata per `game.js`, `campaign.js`, `dungeons.js` e `story.js`. Non è ancora stato eseguito un playtest umano nel browser; collisioni, percorsi, bilanciamento, mobile e durata effettiva restano da verificare. La stima di 123 ore è un obiettivo di progetto, non una misurazione.
+**Stato QA:** sintassi JavaScript controllata per `game.js`, `campaign.js`, `dungeons.js` e `story.js`. Non è ancora stato eseguito un playtest umano nel browser; collisioni, percorsi, bilanciamento, mobile e durata effettiva restano da verificare. La stima di 172 ore (stima da verificare) è un obiettivo di progetto, non una misurazione.
 
 
 ## Atlante esplorabile: città, villaggi e dungeon
 
-Il modulo `web-client/worldmaps.js` collega 18 profili regionali, dal nucleo dei Sette Regni ai domini antichi della parte finale. Per ogni regione vengono generate cinque destinazioni esplorabili: città, villaggio, primo livello sotterraneo, livello profondo e area segreta. L'insieme comprende 90 destinazioni accessibili dall'Atlante, con sblocco legato al capitolo.
+Il modulo `web-client/worldmaps.js` collega 18 profili regionali, dal nucleo dei Sette Regni ai domini antichi della parte finale. Per ogni regione vengono generate cinque destinazioni esplorabili: città, villaggio, primo livello sotterraneo, livello profondo e area segreta. L'insieme comprende 110 destinazioni accessibili dall'Atlante, con sblocco legato al capitolo.
 
 Le città e i villaggi hanno geometrie di edifici e percorsi differenti e un personaggio locale con dialoghi. I due livelli del dungeon sono aree distinte: il primo ospita gruppi di creature regionali e, una volta liberato, apre la scala al livello profondo. Le camere segrete si rivelano interagendo con un punto nascosto e possono aprire anche l'accesso al livello inferiore. La scena e la ricompensa della camera variano in base al tratto dominante (verità, segretezza, unità, misericordia o risolutezza), così le partite successive possono scoprire un esito diverso. Ogni regione usa una palette, un terreno, un'architettura e una descrizione propri.
 
@@ -546,7 +549,7 @@ I luoghi visitati, le conversazioni e i passaggi segreti sono registrati nel sal
 
 ## Nuovo arco narrativo post-Eclissi: capitoli XXI–XXIV
 
-La storia principale prosegue con quattro capitoli di epilogo giocabile, portando la campagna a 24 capitoli e le decisioni permanenti a 24 (72 alternative complessive).
+La storia principale prosegue con quattro capitoli di epilogo giocabile, portando la campagna a 28 capitoli e le decisioni permanenti a 24 (72 alternative complessive).
 
 | Capitolo | Arco | Personaggi centrali | Boss |
 |---|---|---|---|
@@ -557,7 +560,7 @@ La storia principale prosegue con quattro capitoli di epilogo giocabile, portand
 
 Ogni capitolo aggiunge dialoghi specifici per i personaggi, una missione principale, un boss nominato, tre dispositivi narrativi, sei incarichi secondari (cinque commissioni brevi e una missione di percorso) e una decisione a tre vie. Le scelte pregresse sui ricordi, le sorgenti, il drago e i semi influenzano le introduzioni e gli obiettivi dell'epilogo. Il bivio del capitolo XX è stato trasformato nella scelta del primo patto di ricostruzione; il finale definitivo viene scelto al capitolo XXIV.
 
-I salvataggi che avevano già completato il capitolo XX sbloccano il capitolo XXI. Il totale progettuale passa a 24 missioni principali, 144 missioni secondarie di base, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 384 incarichi complessivi, dei quali 360 opzionali. Questi numeri descrivono contenuti registrati nel sistema, non una durata verificata: servono playtest, bilanciamento e revisione della progressione prima di fissare una nuova stima di ore.
+I salvataggi che avevano già completato il capitolo XX sbloccano il capitolo XXI. Il totale progettuale passa a 24 missioni principali, 168 missioni secondarie di base, 140 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 448 incarichi complessivi, dei quali 360 opzionali. Questi numeri descrivono contenuti registrati nel sistema, non una durata verificata: servono playtest, bilanciamento e revisione della progressione prima di fissare una nuova stima di ore.
 
 
 ## Espansione XXV–XXVIII — le Terre oltre le Due Lune
