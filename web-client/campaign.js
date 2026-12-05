@@ -83,7 +83,12 @@ const guideDialogue=[
  ["La memoria di Asterion parla con voce quieta. «Il Primo Spadaccino non lasciò un trono. Lasciò una promessa incompiuta».","«Scopri perché il Fendente Invisibile fu creato. La tecnica è una responsabilità, non un trofeo»."],
  ["Gli alleati si riuniscono nella piazza. «I sette pilastri rispondono a persone diverse, ma nessuno può riaccenderli da solo».","«La capitale ha bisogno di coordinazione. Proteggi i quartieri e lascia che ogni regno faccia la propria parte»."],
  ["La voce del sigillo risuona tra i frammenti. «Il Vuoto si nutre di ricordi lasciati soli».","«Non combattere ciò che sei stato. Ricomponi i legami che ti hanno portato fin qui»."],
- ["Tutti gli alleati ti salutano prima della soglia. «Non sei arrivato fin qui da solo, Andrea».","«Quando le due lune si uniranno, scegli ciò che vuoi lasciare a Eldoria. Il potere non deciderà al posto tuo»."]
+ ["Tutti gli alleati ti salutano prima della soglia. «Non sei arrivato fin qui da solo, Andrea».","«Quando le due lune si uniranno, scegli ciò che vuoi lasciare a Eldoria. Il potere non deciderà al posto tuo»."],
+ ["Mira dispone i diari sul tavolo. «Non voglio decidere quale ricordo sia vero. Voglio che ogni compagno possa raccontarlo con la propria voce».","Sera aggiunge: «Una cronaca non è completa se chi l'ha vissuta non può riconoscersi nelle sue pagine»."],
+ ["Liora osserva la carta delle correnti. «Una rotta sicura non serve se lascia indietro chi vive lontano dai porti».","Neris annuisce: «La bussola indica il nord, non ciò che dobbiamo proteggere. Quello dobbiamo deciderlo insieme»."],
+ ["Nyra posa una mano sulla radice d'argento. «La memoria non è una catena: è una radice che nutre ciò che deve ancora crescere».","Rukh ascolta il terreno. «Il drago mi ha insegnato che anche la forza più antica può imparare a custodire»."],
+ ["Elena sistema il mantello di Andrea. «Non devi diventare una leggenda per meritare fiducia. Resta capace di ascoltare».","Leon posa la mano sull'elsa. «Questa volta non ti chiedo di essere il più forte. Ti chiedo di ricordare perché hai iniziato»."]
+
 ];
 const bossIntros=[
  "Una scintilla si raccoglie sopra l'altare. Il Custode della Nebbia emerge dal velo e cerca di proteggere il cristallo che lo tiene legato al bosco.",
@@ -105,7 +110,12 @@ const bossIntros=[
  "L'Ombra di Asterion si stacca dalla parete del tempio. La sua lama non cerca un avversario: cerca una risposta.",
  "L'Araldo dell'Eclissi si manifesta sopra la capitale. Le ombre dei sette regni si raccolgono dietro di lui.",
  "Il Vuoto Insonne assume una forma davanti alla soglia astrale. I ricordi che hai ricomposto tremano attorno al suo nucleo.",
- "L'Eclissi Vivente appare tra le due lune. I venti sigilli brillano, pronti a sostenere la scelta finale di Andrea."
+ "L'Eclissi Vivente appare tra le due lune. I venti sigilli brillano, pronti a sostenere la scelta finale di Andrea.",
+ "Il Custode delle Cronache si forma da pagine e voci discordanti. Non vuole distruggere la memoria: vuole imporre una sola versione del passato.",
+ "L'Abissarca delle Correnti emerge dove due maree si scontrano. Ogni suo movimento altera il terreno e divide il campo in correnti opposte.",
+ "Il Colosso della Memoria si solleva tra le radici. Le sue corazze custodiscono ricordi antichi e cambiano ritmo a ogni fase dello scontro.",
+ "Il Sovrano Senza Nome appare tra le due lune. Non cerca un regno: vuole cancellare ogni scelta diversa dalla propria."
+
 ];
 chapters.forEach((c,i)=>{
  c.guideDialogue=guideDialogue[i];
