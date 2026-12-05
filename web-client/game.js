@@ -30,6 +30,7 @@ let dummy = {x: 760, y: 462, hp: 70, max: 70, active: false, defeated: false};
 let hero = {x: state.x, y: state.y, face: 1, attack: 0, dash: 0, hurt: 0, invuln: 0, walk: 0};
 let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, ultimateCooldown = 0, enemyHitClock = 0;
 let previous = 0, uiClock = 0, toastClock = 0;
+let bossCinematic=null;
 let audioContext = null, musicTimer = null, musicIndex = 0, masterVolume = state.settings?.volume ?? 0.65;
 let soundEnabled = state.sound !== false;
 const melody = [392,494,587,494,440,587,659,587,392,494,587,784,659,587,494,440];
@@ -106,6 +107,26 @@ function toggleSound(){
   $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
   if(soundEnabled){initAudio();sfx("confirm");} else if(audioContext){audioContext.suspend();}
   saveState(false);
+}
+
+function playCinematic(data){
+ bossCinematic={title:String(data?.title||"CUSTODE"),subtitle:String(data?.subtitle||"UN NUOVO AVVERSARIO"),style:Number(data?.style||0)%8,start:performance.now(),duration:2600};
+}
+function drawCinematic(time){
+ if(!bossCinematic)return;
+ const c=bossCinematic,progress=(time-c.start)/c.duration;
+ if(progress>=1){bossCinematic=null;return;}
+ const fade=Math.min(1,progress*5,(1-progress)*4);
+ ctx.save();ctx.globalAlpha=Math.max(0,fade);
+ ctx.fillStyle="#080b16a8";ctx.fillRect(0,0,VIEW_W,VIEW_H);
+ const cx=VIEW_W/2,cy=VIEW_H*.43,pulse=1+Math.sin(time/95)*.06;
+ ctx.strokeStyle=["#8ed5dc","#b49bdf","#d89b67","#a99be8","#e2bd82","#8bc9c1","#c8a4df","#f0dfb8"][c.style];
+ ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,78*pulse,0,Math.PI*2);ctx.stroke();
+ ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,98/pulse,0,Math.PI*2);ctx.stroke();
+ for(let i=0;i<12;i++){const a=i*Math.PI/6+time/700,r=78+Math.sin(time/180+i)*9;ctx.fillStyle="#f5e8c8";ctx.fillRect(cx+Math.cos(a)*r-2,cy+Math.sin(a)*r-2,4,4);}
+ ctx.textAlign="center";ctx.shadowColor="#05060c";ctx.shadowBlur=12;ctx.fillStyle="#f6e8cb";ctx.font="bold 23px Courier New";ctx.fillText(c.title.toUpperCase(),cx,cy+145);
+ ctx.fillStyle="#c7b9df";ctx.font="10px Courier New";ctx.fillText(c.subtitle.toUpperCase(),cx,cy+168);
+ ctx.restore();
 }
 function showDialogue(lines,speaker,after){
   if(!Array.isArray(lines)) lines=[lines];
@@ -359,7 +380,8 @@ function updateEnemies(dt){
     if(e.isBoss && !e.phaseTwo && e.hp<=e.max*.5){
       e.phaseTwo=true;e.speed=(e.speed||16)*1.4;e.touchDamage=(e.touchDamage||10)+4;
       e.attackInterval=Math.max(.55,(e.attackInterval||1.1)*.78);
-      if(window.EclissiCore)window.EclissiCore.toast("Il custode entra nella seconda fase!");
+      playCinematic({title:"FASE II · "+e.name,subtitle:"IL CUSTODE CAMBIA SCHEMA",style:e.bossArchetype??e.pattern??0});
+      if(window.EclissiCore)window.EclissiCore.toast("Il custode cambia schema: osserva il nuovo ritmo!");
     }
     if(d<(e.contactRange||34) && e.cool<=0 && hero.invuln<=0){
       const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1)*(1-(state.equipmentStats?.defense||0));state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
@@ -375,15 +397,23 @@ function updateEnemies(dt){
     if(!e.alive||!e.isBoss)continue;
     e.specialTimer=(e.specialTimer??2.3)-dt;
     if(e.specialTimer<=0){
-      const dx=hero.x-e.x,dy=hero.y-(e.y-28),len=Math.hypot(dx,dy)||1;
-      const speed=(e.phaseTwo?320:230)+(e.pattern*18);
-      const baseAngle=Math.atan2(dy,dx);
-      const offsets=e.pattern===1?[-.28,0,.28]:e.pattern===2?[-.55,.55]:[0];
-      offsets.forEach(offset=>{
-        const angle=baseAngle+offset;
-        enemyProjectiles.push({x:e.x,y:e.y-28,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:2.4,damage:(e.touchDamage||10)*.65});
+      const dx=hero.x-e.x,dy=hero.y-(e.y-28),baseAngle=Math.atan2(dy,dx);
+      const style=(e.bossArchetype??e.pattern??0)%8,speed=(e.phaseTwo?320:230)+(style*9);
+      let angles=[];
+      if(style===0)angles=[baseAngle];
+      else if(style===1)angles=[baseAngle-.34,baseAngle,baseAngle+.34];
+      else if(style===2)angles=[baseAngle-.62,baseAngle+.62];
+      else if(style===3)angles=Array.from({length:8},(_,i)=>i*Math.PI/4+e.phase*.12);
+      else if(style===4)angles=[0,Math.PI/2,Math.PI,Math.PI*1.5];
+      else if(style===5)angles=[baseAngle-.9,baseAngle-.45,baseAngle,baseAngle+.45,baseAngle+.9];
+      else if(style===6)angles=[baseAngle-.22,baseAngle,baseAngle+.22,baseAngle-.66,baseAngle+.66];
+      else angles=Array.from({length:6},(_,i)=>baseAngle+i*Math.PI/3+e.phase*.2);
+      const colors=["#d9b8ff","#8fe5ef","#f4bf83","#c8a6f5","#fff0bd","#e6a16c","#b6d9ff","#f4d8ff"];
+      angles.forEach((angle,i)=>{
+        const velocity=style===3?speed*.78:speed;
+        enemyProjectiles.push({x:e.x,y:e.y-28,vx:Math.cos(angle)*velocity,vy:Math.sin(angle)*velocity,life:style===3?3:2.5,damage:(e.touchDamage||10)*(style===3?.48:.58),color:colors[style],bossStyle:style});
       });
-      e.specialTimer=e.phaseTwo?1.55:2.65;
+      e.specialTimer=e.phaseTwo?Math.max(.9,1.65-style*.06):Math.max(1.35,2.7-style*.1);
     }
   }
   for(let i=enemyProjectiles.length-1;i>=0;i--){
@@ -492,7 +522,17 @@ function drawWisp(e){
   const body=e.flash>0?"#f5f3dd":(e.isBoss?"#ac89df":(p?.enemy||"#5c9db1"));
   ctx.fillStyle=body;
   ctx.fillRect(-9,-25,18,19);ctx.fillRect(-14,-19,28,10);
-  if(e.isBoss){ctx.fillRect(-19,-29,8,17);ctx.fillRect(11,-29,8,17);ctx.fillRect(-5,-38,10,14);ctx.fillRect(-25,-8,7,16);ctx.fillRect(18,-8,7,16);}
+  if(e.isBoss){
+    const style=(e.bossArchetype??e.pattern??0)%8;
+    if(style===0){ctx.fillRect(-19,-29,8,17);ctx.fillRect(11,-29,8,17);ctx.fillRect(-5,-38,10,14);ctx.fillRect(-25,-8,7,16);ctx.fillRect(18,-8,7,16);}
+    if(style===1){ctx.fillRect(-28,-28,12,24);ctx.fillRect(16,-28,12,24);ctx.fillRect(-5,-45,10,18);}
+    if(style===2){ctx.fillRect(-31,-22,17,8);ctx.fillRect(14,-22,17,8);ctx.fillRect(-7,-42,14,16);}
+    if(style===3){ctx.strokeStyle="#d9c4ff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-22,28+Math.sin(e.phase)*3,0,Math.PI*2);ctx.stroke();ctx.fillRect(-4,-49,8,12);}
+    if(style===4){ctx.fillRect(-22,-34,10,20);ctx.fillRect(12,-34,10,20);ctx.fillRect(-15,-46,30,7);ctx.fillRect(-4,-55,8,9);}
+    if(style===5){ctx.fillRect(-27,-27,54,10);ctx.fillRect(-22,-38,44,12);ctx.fillRect(-16,-7,8,14);ctx.fillRect(8,-7,8,14);}
+    if(style===6){ctx.fillRect(-23,-35,8,20);ctx.fillRect(15,-35,8,20);ctx.fillRect(-12,-44,24,7);ctx.fillRect(-4,-18,8,13);}
+    if(style===7){ctx.fillRect(-26,-23,10,10);ctx.fillRect(16,-23,10,10);ctx.fillRect(-5,-49,10,20);ctx.fillRect(-17,-39,34,5);}
+  }
   ctx.fillStyle=p?.enemyLight||"#a9e9ea";ctx.fillRect(-5,-20,4,4);ctx.fillRect(3,-20,4,4);
   ctx.fillStyle="#d2f3e8";ctx.fillRect(-3,-9,6,5);
   ctx.fillStyle="#162c45";ctx.fillRect(-5,-2,4,5);ctx.fillRect(2,-2,4,5);
@@ -521,7 +561,7 @@ function drawWorld(){
       forestTrees.forEach(([x,y])=>drawTree(x,y,true));
       drawAltar();
       enemies.forEach(e=>{if(e.alive)drawWisp(e);});
-      enemyProjectiles.forEach(p=>{ctx.fillStyle="#f1ba79";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
+      enemyProjectiles.forEach(p=>{ctx.fillStyle=p.color||"#f1ba79";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
       projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
     }
   }else{
@@ -581,7 +621,7 @@ function drawTitleBackdrop(time){
 function draw(time){
   ctx.imageSmoothingEnabled=false;
   if(mode==="title"){drawTitleBackdrop(time);}
-  else if(mode==="game"||mode==="ending"){drawWorld();}
+  else if(mode==="game"||mode==="ending"){drawWorld();drawCinematic(time);}
   else {drawTitleBackdrop(time);}
 }
 function loop(time){
@@ -650,7 +690,7 @@ updateUI();
 window.EclissiCore = {
   get state(){return state;}, get saveKey(){return KEY;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;}, get enemyProjectiles(){return enemyProjectiles;},
   get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
-  showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx,
+  showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx, playCinematic,
   setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();const b=$("soundBtn");if(b)b.textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";},
   setVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)));state.settings=state.settings||{};state.settings.volume=masterVolume;},
   get notes(){return notes;}, get questNames(){return questNames;}
