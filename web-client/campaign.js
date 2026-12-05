@@ -299,7 +299,7 @@ function render(type){
   target.innerHTML='<div class="attribute-grid">'+attr.map(x=>'<div class="attribute-card"><small>'+esc(x[0])+'</small><b>'+x[1]+'</b></div>').join("")+'</div><h3 class="subheading">TECNICHE CONOSCIUTE</h3><div class="skill-list">'+(state.skill||[]).map((s,i)=>'<div class="skill-row"><span>✦</span><b>'+esc(s)+'</b><small>'+(i===0?"Risveglio e controllo":"Tecnica appresa")+'</small></div>').join("")+'</div><div class="locked-skill"><span>◈</span><div><b>Fendente Invisibile</b><small>Bloccato · la sua origine sarà rivelata nei capitoli avanzati.</small></div></div>';
  }else if(type==="settings"){
   header(type,"Impostazioni","ACCESSIBILITÀ E PREFERENZE");
-  target.innerHTML='<div class="settings-grid"><label class="setting-row"><span><b>Difficoltà</b><small>Regola il danno ricevuto.</small></span><select id="settingDifficulty"><option value="story" '+(state.settings.difficulty==="story"?"selected":"") +'>Storia · rilassata</option><option value="normal" '+(state.settings.difficulty!=="story"&&state.settings.difficulty!=="hard"?"selected":"") +'>Normale</option><option value="hard" '+(state.settings.difficulty==="hard"?"selected":"") +'>Difficile</option></select></label><label class="setting-row"><span><b>Volume generale</b><small>Musica ed effetti sonori.</small></span><input id="settingVolume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"><strong id="volumeValue">'+Math.round(state.settings.volume*100)+'%</strong></label><label class="setting-row"><span><b>Dimensione interfaccia</b><small>Ingrandisce pannelli e testi.</small></span><input id="settingScale" type="range" min=".9" max="1.2" step=".05" value="'+state.settings.uiScale+'"><strong>'+Math.round(state.settings.uiScale*100)+'%</strong></label><label class="setting-row"><span><b>Effetti ambientali</b><small>Scintille e dettagli luminosi.</small></span><input id="settingParticles" type="checkbox" '+(state.settings.particles?"checked":"")+'></label><label class="setting-row"><span><b>Scosse schermo</b><small>Feedback visivo durante gli impatti.</small></span><input id="settingShake" type="checkbox" '+(state.settings.screenShake?"checked":"")+'></label><label class="setting-row"><span><b>Salvataggio automatico</b><small>Salva ogni 30 secondi.</small></span><input id="settingAutosave" type="checkbox" '+(state.settings.autosave?"checked":"")+'></label><label class="setting-row"><span><b>Audio</b><small>Musica chiptune ed effetti.</small></span><button id="settingSound" class="pixel-btn tiny">'+(state.sound===false?"ATTIVA AUDIO":"AUDIO ATTIVO")+'</button></label></div><div class="settings-actions"><button id="settingsSave" class="pixel-btn primary">APPLICA IMPOSTAZIONI</button><button id="settingsReset" class="pixel-btn">RIPRISTINA DEFAULT</button></div><p class="hours-note">I salvataggi restano nel browser e sul dispositivo. Usa sempre lo stesso browser.</p>';
+  target.innerHTML='<div class="settings-grid"><label class="setting-row"><span><b>Difficoltà</b><small>Regola il danno ricevuto.</small></span><select id="settingDifficulty"><option value="story" '+(state.settings.difficulty==="story"?"selected":"") +'>Storia · rilassata</option><option value="normal" '+(state.settings.difficulty!=="story"&&state.settings.difficulty!=="hard"?"selected":"") +'>Normale</option><option value="hard" '+(state.settings.difficulty==="hard"?"selected":"") +'>Difficile</option></select></label><label class="setting-row"><span><b>Volume generale</b><small>Musica ed effetti sonori.</small></span><input id="settingVolume" type="range" min="0" max="1" step=".05" value="'+state.settings.volume+'"><strong id="volumeValue">'+Math.round(state.settings.volume*100)+'%</strong></label><label class="setting-row"><span><b>Dimensione interfaccia</b><small>Ingrandisce pannelli e testi.</small></span><input id="settingScale" type="range" min=".9" max="1.2" step=".05" value="'+state.settings.uiScale+'"><strong>'+Math.round(state.settings.uiScale*100)+'%</strong></label><label class="setting-row"><span><b>Effetti ambientali</b><small>Scintille e dettagli luminosi.</small></span><input id="settingParticles" type="checkbox" '+(state.settings.particles?"checked":"")+'></label><label class="setting-row"><span><b>Scosse schermo</b><small>Feedback visivo durante gli impatti.</small></span><input id="settingShake" type="checkbox" '+(state.settings.screenShake?"checked":"")+'></label><label class="setting-row"><span><b>Salvataggio automatico</b><small>Salva ogni 30 secondi.</small></span><input id="settingAutosave" type="checkbox" '+(state.settings.autosave?"checked":"")+'></label><label class="setting-row"><span><b>Audio</b><small>Musica chiptune ed effetti.</small></span><button id="settingSound" class="pixel-btn tiny">'+(state.sound===false?"ATTIVA AUDIO":"AUDIO ATTIVO")+'</button></label></div><div class="settings-actions"><button id="settingsSave" class="pixel-btn primary">APPLICA IMPOSTAZIONI</button><button id="settingsReset" class="pixel-btn">RIPRISTINA DEFAULT</button><button id="exportSave" class="pixel-btn">ESPORTA SALVATAGGIO</button><button id="importSave" class="pixel-btn">IMPORTA SALVATAGGIO</button><input id="importSaveFile" type="file" accept="application/json,.json" hidden></div><p class="hours-note">I salvataggi restano nel browser. Esporta una copia JSON per conservarla o trasferirla su un altro dispositivo.</p>';
  }
  refreshBadge();
 }
@@ -316,6 +316,13 @@ function clickPanel(e){
  const start=e.target.closest("[data-start-chapter]");if(start){startChapter(start.dataset.startChapter);return;}
  if(e.target.closest("#settingsSave")){applySettings();return;}
  if(e.target.closest("#settingsReset")){resetSettings();return;}
+ if(e.target.closest("#exportSave")){
+  const raw=localStorage.getItem(core.saveKey);
+  if(!raw){core.toast("Non esiste ancora un salvataggio da esportare.");return;}
+  const blob=new Blob([raw],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="eclissi-salvataggio.json";a.click();URL.revokeObjectURL(url);core.toast("Salvataggio esportato.");return;
+ }
+ if(e.target.closest("#importSave")){$("importSaveFile").click();return;}
  if(e.target.closest("#settingSound")){const on=state.sound===false;core.setSound(on);$("settingSound").textContent=on?"AUDIO ATTIVO":"ATTIVA AUDIO";save();}
 }
 function bind(){
@@ -324,6 +331,20 @@ function bind(){
  $("titleSettingsBtn").addEventListener("click",()=>open("settings"));
  $("campaignPanelContent").addEventListener("click",clickPanel);
  $("campaignPanelContent").addEventListener("input",e=>{if(e.target.id==="settingVolume")$("volumeValue").textContent=Math.round(Number(e.target.value)*100)+"%";});
+ $("campaignPanelContent").addEventListener("change",e=>{
+  if(e.target.id!=="importSaveFile"||!e.target.files?.[0])return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+   try{
+    const parsed=JSON.parse(String(reader.result));
+    if(!parsed||typeof parsed!=="object"||!Number.isFinite(parsed.level)||!Array.isArray(parsed.inventory))throw new Error("Formato non riconosciuto");
+    if(confirm("Importare questo salvataggio? I progressi attuali in questo browser verranno sostituiti.")){
+     localStorage.setItem(core.saveKey,JSON.stringify(parsed));location.reload();
+    }
+   }catch(err){core.toast("File di salvataggio non valido.");}
+  };
+  reader.readAsText(e.target.files[0]);e.target.value="";
+ });
  $("saveBtn").addEventListener("click",save);
  $("soundBtn").addEventListener("click",()=>{setTimeout(save,0);});
 }
