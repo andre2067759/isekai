@@ -129,6 +129,7 @@ function setPlaying(){
 function newGame(){
   initAudio(); sfx("confirm");
   state=structuredClone(defaults); hero={x:310,y:465,face:1,attack:0,dash:0,hurt:0,invuln:0,walk:0};
+  if(window.EclissiCampaign)window.EclissiCampaign.onNewGame();
   enemies=[];projectiles=[];dummy={x:760,y:462,hp:70,max:70,active:false,defeated:false};
   $("startScreen").hidden=true; mode="game"; changeMap("village",false);
   showDialogue([
@@ -329,7 +330,9 @@ function updateEnemies(dt){
     }
     e.phase+=dt*4;e.cool=Math.max(0,e.cool-dt);e.flash=Math.max(0,(e.flash||0)-dt);
     if(d<34 && e.cool<=0 && hero.invuln<=0){
-      const incoming=8*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");updateUI();
+      const incoming=8*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=1.05;sfx("hit");
+      if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
+      updateUI();
       if(state.hp===0){
         state.hp=state.maxHp;hero.x=90;hero.y=465;state.x=hero.x;state.y=hero.y;
         showDialogue(["Le scintille oscure ti costringono a ritirarti. Ritrovi le forze sul sentiero, poco lontano dalla radura.","Puoi riprovare: le creature rimaste ti attendono."],"NARRATORE",()=>{updateUI();});
@@ -376,11 +379,11 @@ function drawNpc(npc){
   ctx.fillStyle="#f1e8d2";ctx.font="10px Courier New";ctx.textAlign="center";ctx.fillText(npc.name,npc.x,npc.y-55);
 }
 function drawTree(tx,ty,forest){
-  const x=tx*TILE,y=ty*TILE;
+  const x=tx*TILE,y=ty*TILE,p=window.EclissiCampaign?.getPalette?.();
   ctx.fillStyle="#151c25";ctx.fillRect(x+12,y+16,9,23);
-  ctx.fillStyle=forest?"#244a45":"#315d4a";ctx.fillRect(x+2,y+2,29,21);
-  ctx.fillStyle=forest?"#376c59":"#447859";ctx.fillRect(x+7,y-4,18,25);
-  ctx.fillStyle=forest?"#59846b":"#6c9860";ctx.fillRect(x+8,y+1,7,5);
+  ctx.fillStyle=forest?(p?.treeDark||"#244a45"):"#315d4a";ctx.fillRect(x+2,y+2,29,21);
+  ctx.fillStyle=forest?(p?.tree||"#376c59"):"#447859";ctx.fillRect(x+7,y-4,18,25);
+  ctx.fillStyle=forest?(p?.treeLight||"#59846b"):"#6c9860";ctx.fillRect(x+8,y+1,7,5);
   ctx.fillStyle="#7a9e70";ctx.fillRect(x+20,y+8,4,4);
   ctx.fillStyle="#1d382f";ctx.fillRect(x+3,y+17,5,5);
 }
@@ -399,13 +402,13 @@ function drawHouse(x,y,w,h,smith){
   ctx.fillStyle="#efe1bd";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText(smith?"FUCINA DI LEON":"CASA DI FAMIGLIA",x+w/2,y+h+14);
 }
 function drawTile(x,y,forest){
-  const seed=(x*73+y*131+(forest?917:17))%11;
-  ctx.fillStyle=forest?(seed<3?"#284b46":"#315b4b"):(seed<3?"#527d52":"#5d8959");
+  const seed=(x*73+y*131+(forest?917:17))%11,p=window.EclissiCampaign?.getPalette?.();
+  ctx.fillStyle=forest?(seed<3?(p?.ground1||"#284b46"):(p?.ground2||"#315b4b")):(seed<3?"#527d52":"#5d8959");
   ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
-  if(seed===4||seed===8){ctx.fillStyle=forest?"#426c56":"#78a766";ctx.fillRect(x*TILE+8,y*TILE+10,3,3);ctx.fillRect(x*TILE+22,y*TILE+22,3,3);}
+  if(seed===4||seed===8){ctx.fillStyle=forest?(p?.grass||"#426c56"):"#78a766";ctx.fillRect(x*TILE+8,y*TILE+10,3,3);ctx.fillRect(x*TILE+22,y*TILE+22,3,3);}
   const path=forest?(y>=14&&y<=16 || (x>=32&&y>=10&&y<=16)):(y>=13&&y<=16 || (x>=6&&x<=7&&y>=8&&y<=14) || (x>=17&&x<=18&&y>=8&&y<=14) || (x>=28&&x<=36&&y>=13&&y<=15));
   if(path){
-    ctx.fillStyle=forest?"#897455":"#a68b64";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+    ctx.fillStyle=forest?(p?.path||"#897455"):"#a68b64";ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
     ctx.fillStyle="#c6a879";ctx.fillRect(x*TILE+5,y*TILE+6,5,3);ctx.fillRect(x*TILE+21,y*TILE+23,4,3);
     ctx.fillStyle="#745f4d";ctx.fillRect(x*TILE+14,y*TILE+15,3,2);
   }
@@ -426,9 +429,10 @@ function drawWisp(e){
   const pulse=Math.sin(e.phase)*3;
   const x=e.x,y=e.y+pulse;
   ctx.fillStyle="#16263099";ctx.fillRect(x-13,y-3,26,6);
-  ctx.fillStyle=e.flash>0?"#f5f3dd":"#5c9db1";
+  const p=window.EclissiCampaign?.getPalette?.();
+  ctx.fillStyle=e.flash>0?"#f5f3dd":(e.isBoss?"#ac89df":(p?.enemy||"#5c9db1"));
   ctx.fillRect(x-9,y-25,18,19);ctx.fillRect(x-14,y-19,28,10);
-  ctx.fillStyle="#a9e9ea";ctx.fillRect(x-5,y-20,4,4);ctx.fillRect(x+3,y-20,4,4);
+  ctx.fillStyle=p?.enemyLight||"#a9e9ea";ctx.fillRect(x-5,y-20,4,4);ctx.fillRect(x+3,y-20,4,4);
   ctx.fillStyle="#d2f3e8";ctx.fillRect(x-3,y-9,6,5);
   ctx.fillStyle="#162c45";ctx.fillRect(x-5,y-2,4,5);ctx.fillRect(x+2,y-2,4,5);
   ctx.fillStyle="#f0ead4";ctx.fillRect(x-22,y-42,44,4);ctx.fillStyle="#d77e7e";ctx.fillRect(x-21,y-41,42*e.hp/e.max,2);
