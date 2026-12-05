@@ -43,6 +43,7 @@ function isSecretOpen(r){return !!(state.worldSecrets&&state.worldSecrets[r.id])
 function positionFor(type){return type==="city"?{x:640,y:590}:type==="village"?{x:180,y:590}:type==="depth1"?{x:130,y:650}:type==="depth2"?{x:130,y:650}:{x:640,y:650};}
 function spawnMap(id,fromPortal=false){
  if(id==="forest"){current=null;core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;return true;}
+ if(id==="home"){current=null;core.changeMap("village",true);core.hero.x=310;core.hero.y=465;return true;}
  const p=mapParts(id),r=R.find(x=>x.id===p[1]),type=p[2];if(!r||!isUnlocked(r)){core.toast("Questa rotta non è ancora stata scoperta.");return false;}
  if(type==="secret"&&!isSecretOpen(r)){core.toast("Il passaggio segreto è ancora celato.");return false;}
  if(type==="depth2"&&!state.worldDungeonFloors?.[r.id]){core.toast("La discesa al livello profondo è ancora sigillata.");return false;}
@@ -65,6 +66,7 @@ function portalList(r,type){
  const p=[];
  if(type==="city")p.push({x:1140,y:585,to:mapId(r,"village"),label:"VILLAGGIO"});
  if((type==="city"||type==="village")&&(game.currentChapter>1||state.chaptersCompleted?.includes(1)))p.push({x:1180,y:700,to:"forest",label:"SENTIERO"});
+ if(r.id==="lyth"&&(type==="city"||type==="village")&&!state.chaptersCompleted?.includes(1))p.push({x:1180,y:700,to:"home",label:"CASA DI LYTH"});
  if(type==="village")p.push({x:1135,y:585,to:mapId(r,"city"),label:"CITTÀ"});
  if(type==="city")p.push({x:640,y:260,to:mapId(r,"depth1"),label:"DUNGEON"});
  if(type==="village")p.push({x:640,y:115,to:mapId(r,"depth1"),label:"DUNGEON"});
