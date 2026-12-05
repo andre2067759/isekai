@@ -10,7 +10,7 @@
     else window.alert(message);
   }
 
-  if (installButton && standalone) installButton.hidden = true;
+  if (installButton && (standalone || window.EclissiAndroid)) installButton.hidden = true;
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
