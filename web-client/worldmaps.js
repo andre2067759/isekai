@@ -5,10 +5,10 @@ const state=core.state,canvas=document.getElementById("gameCanvas");
 const W=1280,H=768;
 const R=[
  {id:"lyth",name:"Lyth",chapter:1,city:"Borgo delle Due Querce",village:"Villaggio di Lyth",npc:"Sera",role:"cartografa",accent:"#d9bd8a",ground:"#48694f",path:"#a58b65",water:"#527f91",wall:"#66564b",mob:"Luce errante",secret:"Pozzo delle Radici",line:"Ho segnato sentieri che non compaiono sulle mappe del villaggio."},
- {id:"auralis",name:"Auralis",chapter:2,city:"Città delle Campane",village:"Borgo dei Ponti",npc:"Iven",role:"accordatore",accent:"#e6c77e",ground:"#596d72",path:"#b5a17c",water:"#5c9eaf",wall:"#7c6d61",mob:"Risonanza spezzata",secret:"Galleria dell'Eco",line:"Le campane suonano anche quando nessuno le tocca. Segui il tono più basso."},
- {id:"nymira",name:"Nymira",chapter:3,city:"Porto delle Maree",village:"Borgo delle Chiuse",npc:"Maelis",role:"custode dei canali",accent:"#8ed5dc",ground:"#426d70",path:"#a5a17d",water:"#398da5",wall:"#526e79",mob:"Spora abissale",secret:"Cisterna della Luna",line:"La corrente nasconde una porta quando la marea si ritira."},
- {id:"sylvar",name:"Sylvar",chapter:4,city:"Corte delle Fronde",village:"Villaggio dei Germogli",npc:"Talin",role:"guida dei sentieri",accent:"#a8d58e",ground:"#3e694a",path:"#a18b60",water:"#477f78",wall:"#536d4c",mob:"Radice inquieta",secret:"Nido del Seme",line:"Gli alberi si spostano, ma le radici ricordano ogni passo."},
- {id:"bronzacava",name:"Bronzacava",chapter:5,city:"Città della Forgia",village:"Borgo dei Minatori",npc:"Dorga",role:"ingegnera",accent:"#e3a16b",ground:"#62584b",path:"#aa865e",water:"#477b82",wall:"#765b48",mob:"Scoria animata",secret:"Condotto del Tuono",line:"Sotto la fucina c'è un condotto che nessuno ha più il coraggio di aprire."},
+ {id:"auralis",name:"Auralis",chapter:4,city:"Città delle Campane",village:"Borgo dei Ponti",npc:"Iven",role:"accordatore",accent:"#e6c77e",ground:"#596d72",path:"#b5a17c",water:"#5c9eaf",wall:"#7c6d61",mob:"Risonanza spezzata",secret:"Galleria dell'Eco",line:"Le campane suonano anche quando nessuno le tocca. Segui il tono più basso."},
+ {id:"nymira",name:"Nymira",chapter:5,city:"Porto delle Maree",village:"Borgo delle Chiuse",npc:"Maelis",role:"custode dei canali",accent:"#8ed5dc",ground:"#426d70",path:"#a5a17d",water:"#398da5",wall:"#526e79",mob:"Spora abissale",secret:"Cisterna della Luna",line:"La corrente nasconde una porta quando la marea si ritira."},
+ {id:"sylvar",name:"Sylvar",chapter:6,city:"Corte delle Fronde",village:"Villaggio dei Germogli",npc:"Talin",role:"guida dei sentieri",accent:"#a8d58e",ground:"#3e694a",path:"#a18b60",water:"#477f78",wall:"#536d4c",mob:"Radice inquieta",secret:"Nido del Seme",line:"Gli alberi si spostano, ma le radici ricordano ogni passo."},
+ {id:"bronzacava",name:"Bronzacava",chapter:7,city:"Città della Forgia",village:"Borgo dei Minatori",npc:"Dorga",role:"ingegnera",accent:"#e3a16b",ground:"#62584b",path:"#aa865e",water:"#477b82",wall:"#765b48",mob:"Scoria animata",secret:"Condotto del Tuono",line:"Sotto la fucina c'è un condotto che nessuno ha più il coraggio di aprire."},
  {id:"aerth",name:"Aerth",chapter:8,city:"Altopiano delle Vele",village:"Borgo dei Mulini",npc:"Eris",role:"pilota",accent:"#b9d9ed",ground:"#627c83",path:"#b6a77d",water:"#6795aa",wall:"#6c7180",mob:"Scheggia di vento",secret:"Nido delle Correnti",line:"Una corrente invisibile attraversa la parete orientale."},
  {id:"sahr",name:"Sahr",chapter:9,city:"Oasi del Vetro",village:"Villaggio delle Dune",npc:"Nadir",role:"studioso delle lenti",accent:"#efc879",ground:"#9a784f",path:"#c6a06a",water:"#4e8d9c",wall:"#80634b",mob:"Miraggio tagliente",secret:"Archivio sotto la Sabbia",line:"La sabbia si apre soltanto quando la luce colpisce la pietra da nord."},
  {id:"orthea",name:"Orthea",chapter:10,city:"Archivio di Orthea",village:"Borgo degli Scrivani",npc:"Elyra",role:"archivista",accent:"#c4b5e5",ground:"#625e70",path:"#aa9a82",water:"#687f9a",wall:"#77708b",mob:"Pagina divoratrice",secret:"Indice Proibito",line:"Una pagina mancante lascia sempre un'ombra sullo scaffale."},
@@ -42,6 +42,7 @@ function isUnlocked(r){return Number(state.unlockedChapter||1)>=r.chapter;}
 function isSecretOpen(r){return !!(state.worldSecrets&&state.worldSecrets[r.id]);}
 function positionFor(type){return type==="city"?{x:640,y:590}:type==="village"?{x:180,y:590}:type==="depth1"?{x:130,y:650}:type==="depth2"?{x:130,y:650}:{x:640,y:650};}
 function spawnMap(id,fromPortal=false){
+ if(id==="forest"){current=null;core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;return true;}
  const p=mapParts(id),r=R.find(x=>x.id===p[1]),type=p[2];if(!r||!isUnlocked(r)){core.toast("Questa rotta non è ancora stata scoperta.");return false;}
  if(type==="secret"&&!isSecretOpen(r)){core.toast("Il passaggio segreto è ancora celato.");return false;}
  if(type==="depth2"&&!state.worldDungeonFloors?.[r.id]){core.toast("La discesa al livello profondo è ancora sigillata.");return false;}
@@ -63,6 +64,7 @@ function spawnMap(id,fromPortal=false){
 function portalList(r,type){
  const p=[];
  if(type==="city")p.push({x:1140,y:585,to:mapId(r,"village"),label:"VILLAGGIO"});
+ if((type==="city"||type==="village")&&(game.currentChapter>1||state.chaptersCompleted?.includes(1)))p.push({x:1180,y:700,to:"forest",label:"SENTIERO"});
  if(type==="village")p.push({x:1135,y:585,to:mapId(r,"city"),label:"CITTÀ"});
  if(type==="city")p.push({x:640,y:260,to:mapId(r,"depth1"),label:"DUNGEON"});
  if(type==="village")p.push({x:640,y:115,to:mapId(r,"depth1"),label:"DUNGEON"});
