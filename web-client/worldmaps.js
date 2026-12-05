@@ -43,7 +43,7 @@ function isSecretOpen(r){return !!(state.worldSecrets&&state.worldSecrets[r.id])
 function positionFor(type){return type==="city"?{x:640,y:590}:type==="village"?{x:180,y:590}:type==="depth1"?{x:130,y:650}:type==="depth2"?{x:130,y:650}:{x:640,y:650};}
 function spawnMap(id,fromPortal=false){
  if(id==="forest"){current=null;core.changeMap("forest",true);core.hero.x=90;core.hero.y=465;return true;}
- if(id==="home"){current=null;core.changeMap("village",true);core.hero.x=310;core.hero.y=465;return true;}
+ if(id==="home"){current=null;core.changeMap("village",false);core.hero.x=310;core.hero.y=465;core.saveState(false);return true;}
  const p=mapParts(id),r=R.find(x=>x.id===p[1]),type=p[2];if(!r||!isUnlocked(r)){core.toast("Questa rotta non è ancora stata scoperta.");return false;}
  if(type==="secret"&&!isSecretOpen(r)){core.toast("Il passaggio segreto è ancora celato.");return false;}
  if(type==="depth2"&&!state.worldDungeonFloors?.[r.id]){core.toast("La discesa al livello profondo è ancora sigillata.");return false;}
