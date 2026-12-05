@@ -326,7 +326,8 @@ function nearestQuestMarker(){
 function collision(x,y){
   if(x<18||y<40||x>MAP_W*TILE-18||y>MAP_H*TILE-20)return true;
   const blocks=state.map==="village"?blockedVillage:blockedForest;
-  const blockedByTrees=blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
+  const inDungeon=!!window.EclissiCampaign?.dungeonActive;
+  const blockedByTrees=!inDungeon&&blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
   return blockedByTrees||(window.EclissiCampaign?.isBlocked?.(x,y)||false);
 }
 function moveHero(dt){
@@ -515,12 +516,13 @@ function drawWorld(){
   ctx.save();ctx.translate(-Math.floor(cameraX),-Math.floor(cameraY));
   for(let y=0;y<MAP_H;y++)for(let x=0;x<MAP_W;x++)drawTile(x,y,forest);
   if(forest){
-    forestTrees.forEach(([x,y])=>drawTree(x,y,true));
-    drawAltar();
-    ctx.fillStyle="#d8c690";ctx.fillRect(1195,444,8,65);ctx.fillRect(1174,455,49,6);
-    enemies.forEach(e=>{if(e.alive)drawWisp(e);});
-    enemyProjectiles.forEach(p=>{ctx.fillStyle="#f1ba79";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
-    projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
+    if(!window.EclissiCampaign?.dungeonActive){
+      forestTrees.forEach(([x,y])=>drawTree(x,y,true));
+      drawAltar();
+      enemies.forEach(e=>{if(e.alive)drawWisp(e);});
+      enemyProjectiles.forEach(p=>{ctx.fillStyle="#f1ba79";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
+      projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
+    }
   }else{
     villageTrees.forEach(([x,y])=>drawTree(x,y,false));
     drawHouse(160,170,155,155,false);drawHouse(520,170,170,155,true);
@@ -529,8 +531,8 @@ function drawWorld(){
     ctx.fillStyle="#8d7b5c";ctx.fillRect(1174,440,40,66);ctx.fillStyle="#d6c28a";ctx.fillRect(1182,448,23,50);
     ctx.fillStyle="#f0e2bd";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText("BOSCO",1195,430);
   }
-  drawHero();
   if(window.EclissiCampaign) window.EclissiCampaign.drawWorldOverlay(cameraX,cameraY);
+  drawHero();
   const marker=nearestQuestMarker();
   if(marker){
     const bob=Math.sin(performance.now()/190)*4;
