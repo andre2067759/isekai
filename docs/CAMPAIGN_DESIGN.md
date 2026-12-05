@@ -542,3 +542,19 @@ Il modulo `web-client/worldmaps.js` collega 18 profili regionali, dal nucleo dei
 Le città e i villaggi hanno geometrie di edifici e percorsi differenti e un personaggio locale con dialoghi. I due livelli del dungeon sono aree distinte: il primo ospita gruppi di creature regionali e, una volta liberato, apre la scala al livello profondo. Le camere segrete si rivelano interagendo con un punto nascosto e possono aprire anche l'accesso al livello inferiore. La scena e la ricompensa della camera variano in base al tratto dominante (verità, segretezza, unità, misericordia o risolutezza), così le partite successive possono scoprire un esito diverso. Ogni regione usa una palette, un terreno, un'architettura e una descrizione propri.
 
 I luoghi visitati, le conversazioni e i passaggi segreti sono registrati nel salvataggio. Le mappe sono attualmente generate da profili e modelli procedurali: non sono 90 mappe disegnate singolarmente. La verifica tecnica comprende il caricamento del modulo, la generazione delle 90 voci nell'Atlante, ingresso in città, dialogo con il PNG, combattimenti del primo livello, sblocco e accesso al secondo livello e rivelazione del passaggio segreto. La verifica nel browser reale, il bilanciamento e il controllo di tutte le collisioni restano da fare.
+
+
+## Nuovo arco narrativo post-Eclissi: capitoli XXI–XXIV
+
+La storia principale prosegue con quattro capitoli di epilogo giocabile, portando la campagna a 24 capitoli e le decisioni permanenti a 24 (72 alternative complessive).
+
+| Capitolo | Arco | Personaggi centrali | Boss |
+|---|---|---|---|
+| XXI | Le Cronache dei Compagni | Mira, Sera, Leon | Il Custode delle Cronache |
+| XXII | Il Mare delle Promesse | Liora, Neris | Abissarca delle Correnti |
+| XXIII | Le Radici del Primo | Nyra, Rukh | Colosso della Memoria |
+| XXIV | L'Alba dei Sette | Leon, Elena, tutti gli alleati | Il Sovrano Senza Nome |
+
+Ogni capitolo aggiunge dialoghi specifici per i personaggi, una missione principale, un boss nominato, tre dispositivi narrativi, sei incarichi secondari (cinque commissioni brevi e una missione di percorso) e una decisione a tre vie. Le scelte pregresse sui ricordi, le sorgenti, il drago e i semi influenzano le introduzioni e gli obiettivi dell'epilogo. Il bivio del capitolo XX è stato trasformato nella scelta del primo patto di ricostruzione; il finale definitivo viene scelto al capitolo XXIV.
+
+I salvataggi che avevano già completato il capitolo XX sbloccano il capitolo XXI. Il totale progettuale passa a 24 missioni principali, 144 missioni secondarie di base, 120 commissioni rapide e 24 missioni di percorso: 312 incarichi complessivi, dei quali 288 opzionali. Questi numeri descrivono contenuti registrati nel sistema, non una durata verificata: servono playtest, bilanciamento e revisione della progressione prima di fissare una nuova stima di ore.
