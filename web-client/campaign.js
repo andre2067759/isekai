@@ -271,9 +271,11 @@ function handleInteract(){
 }
 function onAction(action){if(current>1&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
 function tick(dt){
- if(current<=1)return;state.playSeconds=(state.playSeconds||0)+dt;
- const h=core.hero,points=[[145,520],[640,245],[1000,610]];
- points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
+ state.playSeconds=(state.playSeconds||0)+dt;
+ if(current>1){
+  const h=core.hero,points=[[145,520],[640,245],[1000,610]];
+  points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
+ }
  if(state.settings.autosave){saveClock+=dt;if(saveClock>=30){saveClock=0;save();}}
 }
 function refresh(){const badge=$("missionBadge");if(badge)badge.textContent=String(state.activeSideQuests.length||0);if(!$("campaignPanel").hidden)render(panel);}
