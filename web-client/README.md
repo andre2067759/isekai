@@ -64,3 +64,12 @@ La build include ora un modulo dedicato a **20 dungeon narrativi**, uno per capi
 - salvataggio del dungeon e possibilità di uscire e riprendere la stessa esplorazione.
 
 Le decisioni sulle reliquie aggiornano tratti, legami, inventario e flag narrativi, che possono modificare i dialoghi e le prove dei dungeon successivi. Il modulo è una nuova base giocabile da rifinire: la varietà di layout, l'accessibilità dei passaggi, il bilanciamento e i tempi reali richiedono ancora playtest su browser desktop e mobile. Le 123 ore restano una stima-obiettivo di progetto, non una durata verificata.
+
+
+## Regioni esplorabili e dungeon multilivello
+
+Il nuovo modulo `web-client/worldmaps.js` introduce 18 regioni collegate all'avanzamento della campagna e cinque destinazioni per ciascuna regione: città, villaggio, primo livello del dungeon, livello profondo e area segreta. L'Atlante consente di raggiungere i luoghi già sbloccati.
+
+Le mappe hanno palette, terreni, percorsi, architetture e punti d'interesse regionali. Città e villaggi ospitano un personaggio locale con dialoghi; i dungeon hanno incontri con creature regionali. Sconfiggere tutte le creature del primo livello apre la discesa al livello profondo; il passaggio segreto può rivelare una camera nascosta e sbloccare la discesa. I luoghi visitati e i segreti scoperti vengono conservati nel salvataggio.
+
+Il sistema genera 90 destinazioni da 18 profili regionali e cinque tipi di mappa. Si tratta di mappe procedurali con strutture e geometrie regionali, non ancora di 90 livelli disegnati a mano. Sono ancora necessari playtest su browser, verifica dei passaggi e delle collisioni, revisione dei dialoghi e bilanciamento degli incontri. Nessun deployment automatico è stato avviato.
