@@ -563,7 +563,7 @@ function drawMiniMap(){
     enemies.forEach(e=>{if(e.alive){m.fillStyle=e.isBoss?"#d39beb":"#e58f8e";m.fillRect(sx(e.x)-2,sy(e.y)-2,4,4);}});
   }
   m.fillStyle="#fff4cc";m.fillRect(sx(hero.x)-2,sy(hero.y)-2,5,5);
-  m.fillStyle="#162033";m.font="7px Courier New";m.fillText(state.map==="forest"?"BOSCO":"LYTH",5,9);
+  m.fillStyle="#162033";m.font="7px Courier New";m.fillText(window.EclissiCampaign?.dungeonActive?"DUNGEON":state.map==="forest"?"BOSCO":"LYTH",5,9);
 }
 function drawTitleBackdrop(time){
   ctx.fillStyle="#172238";ctx.fillRect(0,0,VIEW_W,VIEW_H);
