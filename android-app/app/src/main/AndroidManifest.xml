@@ -2,6 +2,8 @@
     <application
         android:allowBackup="true"
         android:label="ECLISSI"
+        android:icon="@drawable/eclissi_icon"
+        android:roundIcon="@drawable/eclissi_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
