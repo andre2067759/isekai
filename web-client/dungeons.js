@@ -84,7 +84,7 @@ function makeEnemy(index){
 }
 function bossEnemy(){
  const d=cfg(run.chapter),hp=260+run.chapter*28+(run.branch==="resolve"?70:run.branch==="mercy"?-45:0);
- return {x:1090,y:555,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,isDungeonBoss:true,name:d.boss,speed:18+(run.chapter%4)*3,touchDamage:12+Math.floor(run.chapter/3),attackInterval:1.25,alertRange:360,contactRange:48,pattern:(run.chapter+2)%8,bossArchetype:(run.chapter+2)%8,specialTimer:1.9,bodyColor:d.accent,lightColor:d.trim,bossStyle:run.chapter%5,phaseTwo:false};
+ return {x:1090,y:555,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,isDungeonBoss:true,name:d.boss,speed:18+(run.chapter%4)*3,touchDamage:12+Math.floor(run.chapter/3),attackInterval:1.25,alertRange:360,contactRange:48,pattern:(run.chapter+2)%8,bossArchetype:(run.chapter+2)%8,specialTimer:1.9,bodyColor:d.accent,lightColor:d.trim,bossStyle:(run.chapter+2)%8,phaseTwo:false};
 }
 function enemiesClear(){return !core.enemies.some(e=>e.alive);}
 function addTrait(name,amount){state.storyTraits=state.storyTraits||{};state.storyTraits[name]=(Number(state.storyTraits[name])||0)+amount;}
@@ -210,7 +210,7 @@ function interact(){
    core.showDialogue([d.scenes[i],"Prove completate: "+run.puzzles.filter(Boolean).length+"/3."],"SIGILLO",()=>{
     if(run.puzzles.every(Boolean)&&!run.bossSpawned){
      run.bossSpawned=true;core.enemies.splice(0,core.enemies.length,bossEnemy());
-     core.showDialogue([d.bossLine,"Il custode ha iniziato la prova finale. Alterna spada, magia e scatto."],d.boss);
+     core.showDialogue([d.bossLine,"Il custode ha iniziato la prova finale. Osserva il suo schema: ogni boss ha un ritmo e una seconda fase differenti."],d.boss,()=>core.playCinematic?.({title:d.boss,subtitle:"BOSS DEL DUNGEON · CAPITOLO "+String(run.chapter).padStart(2,"0"),style:(run.chapter+2)%8}));
     }
     save();
    });
