@@ -156,7 +156,7 @@ let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
-function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;if(narrative)narrative.onNewGame();}
+function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;if(dungeonSystem)dungeonSystem.reset();if(narrative)narrative.onNewGame();}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
 function quests(c){
  const region=chapters[c-1];
