@@ -57,6 +57,7 @@ function spawnMap(id,fromPortal=false){
  if(type==="secret"&&!isSecretOpen(r)){core.toast("Il passaggio segreto è ancora celato.");return false;}
  if(type==="depth2"&&!state.worldDungeonFloors?.[r.id]){core.toast("La discesa al livello profondo è ancora sigillata.");return false;}
  current={r,type};state.map=id;const pos=positionFor(type);core.hero.x=fromPortal?pos.x:pos.x;core.hero.y=pos.y;core.hero.face=1;
+ if((type==="city"||type==="village")&&window.EclissiItems)window.EclissiItems.setCheckpoint(id,core.hero.x,core.hero.y,r.name+" · "+(type==="city"?"Città":"Villaggio"));
  core.enemies.splice(0,core.enemies.length);core.projectiles.splice(0);core.enemyProjectiles.splice(0);
  if(type==="depth1"||type==="depth2"||type==="secret"){
   const count=type==="depth2"?4:type==="secret"?2:3;
