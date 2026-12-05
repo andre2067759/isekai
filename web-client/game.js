@@ -10,7 +10,7 @@ const defaults = {
   age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
   quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
   map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
-  skill: ["Percezione del mana (latente)"], log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
+  skill: ["Percezione del mana (latente)"], companions: [], equipment: {weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"}, log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
   campaignChapter: 1, unlockedChapter: 1, chaptersCompleted: [], sideCompleted: [], activeSideQuests: [],
   playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal",
   settings: {volume: 0.65, particles: true, screenShake: true, autosave: true, uiScale: 1}
