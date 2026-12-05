@@ -631,6 +631,7 @@ $("helpBtn").addEventListener("click",()=>showDialogue([
   "MOVIMENTO: WASD oppure FRECCE DIREZIONALI.",
   "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT. FENDENTE (dopo averlo appreso): X.",
   "Su telefono usa i pulsanti touch sotto la mappa. La musica e gli effetti si attivano dal pulsante AUDIO.",
+  "ATLANTE: apri il menu ATLANTE per raggiungere città e villaggi già sbloccati. Nei dungeon sconfiggi tutte le creature del primo livello per aprire la discesa; cerca i passaggi segreti premendo E vicino ai simboli nascosti.",
   "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
 ],"COMANDI"));
 $("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;mode="title";$("location").textContent="Schermata del titolo";});
