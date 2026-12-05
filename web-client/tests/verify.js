@@ -53,8 +53,9 @@ function sectionCount(source, startToken, endToken, pattern) {
   assert.notEqual(end, -1, "Unterminated section: " + startToken);
   return [...source.slice(start, end).matchAll(pattern)].length;
 }
-assert.equal(sectionCount(campaign, "const S=[", "];", /^\s*\["/gm), 32, "Campaign chapter count should be 32");
-assert.equal(sectionCount(story, "const D=[", "];", /^\s*\["/gm), 32, "Story decision count should be 32");
+assert.equal(sectionCount(campaign, "const S=[", "];", /\["[^"]+","[^"]+","[^"]+","[^"]+","[^"]+","[^"]+",\d+,/g), 32, "Campaign chapter count should be 32");
+assert.equal(sectionCount(story, "const D=[", "\n];", /\["[^"]+","[^"]+",\[/g), 32, "Story decision count should be 32");
+assert.equal(sectionCount(story, "const D=[", "\n];", /\["[a-z0-9_-]+","[^"]+"/g), 96, "Each story decision should contain three options");
 assert.equal(sectionCount(dungeons, "const D=[", "];", /\{id:\d+,name:/g), 32, "Dungeon count should be 32");
 assert.equal(sectionCount(worldmaps, "const R=[", "];", /\{id:"/g), 26, "Regional profile count should be 26");
 
