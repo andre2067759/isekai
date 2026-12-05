@@ -10,7 +10,9 @@ const defaults = {
   age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
   quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
   map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
-  skill: ["Percezione del mana (latente)"], log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."]
+  skill: ["Percezione del mana (latente)"], log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
+  campaignChapter: 1, unlockedChapter: 1, chaptersCompleted: [], sideCompleted: [], activeSideQuests: [],
+  playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal"
 };
 let state = loadState();
 let mode = "title";
@@ -222,6 +224,7 @@ function interactNPC(npc){
 }
 function interact(){
   if(mode!=="game" || !$("dialogueBox").hidden) return;
+  if(window.EclissiCampaign && window.EclissiCampaign.handleInteract()) return;
   if(state.map==="village"){
     let closest=null,dist=100;
     npcList.forEach(n=>{const d=Math.hypot(n.x-hero.x,n.y-hero.y);if(d<dist){dist=d;closest=n;}});
@@ -238,6 +241,7 @@ function interact(){
         state.quest=7;state.inventory.push("Scheggia del Primo Sigillo");state.skill.push("Fendente Invisibile · bloccato");
         logEvent("L'antico altare ha riconosciuto Andrea.");gainXP(60);updateUI();saveState(false);
         $("endScreen").hidden=false;mode="ending";sfx("level");
+      if(window.EclissiCampaign) window.EclissiCampaign.onChapterOneComplete();
       });return;
     }
   }
@@ -265,7 +269,9 @@ function startAttack(){
 }
 function damageEnemy(enemy,damage){
   enemy.hp=Math.max(0,enemy.hp-damage);enemy.flash=.18;sfx("hit");
-  if(enemy.hp===0){enemy.alive=false;state.kills++;gainXP(18);logEvent("Una scintilla oscura è stata dispersa.");toast("Avversario sconfitto · +18 EXP");}
+  if(enemy.hp===0){enemy.alive=false;state.kills++;gainXP(18);logEvent("Una minaccia è stata sconfitta.");toast("Avversario sconfitto · +18 EXP");
+    if(window.EclissiCampaign) window.EclissiCampaign.onEnemyDefeated(enemy);
+  }
   if(state.map==="forest" && enemies.every(e=>!e.alive) && state.quest===5){
     state.quest=6;logEvent("La radura è libera dalle scintille oscure.");showDialogue(["Le ultime luci oscure si dissolvono. Il bosco torna silenzioso.","Al centro della radura, un altare di pietra nera si illumina al tuo arrivo. Il marchio sulla mano risponde."],"NARRATORE",()=>{updateUI();saveState(false);});
   }
@@ -456,6 +462,7 @@ function drawWorld(){
     ctx.fillStyle="#f0e2bd";ctx.font="9px Courier New";ctx.textAlign="center";ctx.fillText("BOSCO",1195,430);
   }
   drawHero();
+  if(window.EclissiCampaign) window.EclissiCampaign.drawWorldOverlay(cameraX,cameraY);
   const marker=nearestQuestMarker();
   if(marker){
     const bob=Math.sin(performance.now()/190)*4;
@@ -489,6 +496,7 @@ function loop(time){
     attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);
     hero.attack=Math.max(0,hero.attack-dt);hero.dash=Math.max(0,hero.dash-dt);hero.hurt=Math.max(0,hero.hurt-dt);hero.invuln=Math.max(0,hero.invuln-dt);
     if(state.map==="forest")updateEnemies(dt);
+    if(window.EclissiCampaign) window.EclissiCampaign.tick(dt);
     if(state.map==="village" && dummy.active){/* training dummy waits for the player's strikes */}
     uiClock+=dt;if(uiClock>.18){uiClock=0;updateUI();}
     if(Math.random()<.01 && (keys.size>0))sfx("step");
@@ -501,6 +509,7 @@ function startAction(action){
   else if(action==="magic")castMagic();
   else if(action==="dash")dash();
   else if(action==="interact")interact();
+  if(window.EclissiCampaign) window.EclissiCampaign.onAction(action);
 }
 window.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();
@@ -540,5 +549,11 @@ $("endScreen").hidden=true;
 $("continueBtn").hidden=!localStorage.getItem(SAVE_KEY);
 $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
 updateUI();
+window.EclissiCore = {
+  get state(){return state;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;},
+  get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
+  showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx,
+  get notes(){return notes;}, get questNames(){return questNames;}
+};
 requestAnimationFrame(loop);
 })();
