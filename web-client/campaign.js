@@ -31,6 +31,29 @@ const S=[
 ["Rebirth of the Sword","Trono delle Due Lune","Eldoria","Tutti gli alleati","Custode dell'Eclissi","L'Eclissi Vivente",18,"Le due lune si fermano sopra Eldoria. Il trono antico appare tra le stelle e venti sigilli attendono la scelta di Andrea.","Affronta l'Eclissi Vivente e scegli il destino dei sette regni.","L'Eclissi si dissolve. Il futuro di Eldoria appartiene a tutti i suoi abitanti.","L'ultimo rifornimento|Le reliquie dei sette regni|Un messaggio per ogni alleato|Il percorso delle due lune|L'equipaggiamento del Primo|La tecnica senza esitazione"]
 ];
 const chapters=S.map((r,i)=>({id:i+1,title:r[0],region:r[1],kingdom:r[2],guide:r[3],enemy:r[4],boss:r[5],count:r[6],intro:r[7],mission:r[8],ending:r[9],side:r[10].split("|")}));
+const deviceNames=[
+ ["Scintilla d'origine","Eco familiare","Primo sigillo"],
+ ["Cristallo della bruma","Nodo del ponte","Campana nascosta"],
+ ["Quadrante spezzato","Stella di Aster","Meridiana antica"],
+ ["Campana del ponte","Rintocco del porto","Accordo maggiore"],
+ ["Chiusa del nord","Fonte silenziosa","Cuore delle acque"],
+ ["Seme antico","Radice del ricordo","Cuore verde"],
+ ["Conduttore spento","Vena del tuono","Nucleo ferreo"],
+ ["Vela d'oriente","Vela dell'alto","Occhio del vento"],
+ ["Specchio di Sahr","Lente di sabbia","Sole sepolto"],
+ ["Tomo perduto","Sigillo dell'inchiostro","Indice del Codice"],
+ ["Frammento lunare","Prisma di Valedorn","Orbita d'argento"],
+ ["Bussola errante","Rotta delle maree","Faro di Pelagia"],
+ ["Trattato spezzato","Nodo dell'alleanza","Sigillo comune"],
+ ["Lanterna del ricordo","Fiamma del campanile","Alba sepolta"],
+ ["Pietra di cenere","Scaglia sopita","Cuore del cratere"],
+ ["Prova della lama","Prova del mana","Prova dell'equilibrio"],
+ ["Giuramento scolpito","Memoria di Asterion","Verità del Primo"],
+ ["Pilastro dell'alba","Pilastro delle maree","Pilastro dell'ombra"],
+ ["Frammento del cielo","Ricordo di Andrea","Nucleo del Vuoto"],
+ ["Sigillo della spada","Sigillo dello spirito","Trono delle due lune"]
+];
+chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
 const types=[
  {type:"hunt",label:"CACCIA",desc:"Sconfiggi {n} avversari nella regione.",target:4},
  {type:"gather",label:"RACCOLTA",desc:"Raccogli {n} materiali dai punti luminosi.",target:4},
@@ -70,7 +93,20 @@ function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
 function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];mainDevices=[];normalCleared=false;waveNo=1;waveSize=0;visited=new Set();guideTalked=false;}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
-function quests(c){return chapters[c-1].side.map((name,i)=>({id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:types[i].desc,target:types[i].target,reward:40+c*3+i*5}));}
+function quests(c){
+ const region=chapters[c-1];
+ return region.side.map((name,i)=>{
+  const descriptions=[
+   "Dai la caccia a "+region.enemy+" nei pressi di "+region.region+". Il bosco e i sentieri hanno bisogno di tranquillità.",
+   "Raccogli quattro materiali luminosi a "+region.region+" e riportali al campo artigianale.",
+   "Parla con "+region.guide+" e scopri quale ricordo lega la guida al sigillo della regione.",
+   "Esplora tre punti nascosti di "+region.region+" e registra ciò che trovi nel diario.",
+   "Prepara un oggetto da spedizione usando tre materiali trovati nella regione.",
+   "Esercitati con spada, magia e scatto per affinare il controllo durante il viaggio."
+  ];
+  return {id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:descriptions[i],target:types[i].target,reward:40+c*3+i*5};
+ });
+}
 function save(){
  state.settings=state.settings||defaults;
  if(current>1){
@@ -178,7 +214,7 @@ function onEnemyDefeated(enemy){
     core.showDialogue(["Una nuova ondata di "+ch().enemy+" si avvicina. Resta in guardia.","Ondata "+waveNo+" di 3."],"NARRATORE");
    }else{
     normalCleared=true;
-    mainDevices=[[440,310,"Primo sigillo"],[790,565,"Secondo sigillo"],[1010,270,"Nucleo della regione"]].map((p,i)=>({x:p[0],y:p[1],name:p[2],active:true,id:i}));
+    mainDevices=[[440,310,ch().devices[0]],[790,565,ch().devices[1]],[1010,270,ch().devices[2]]].map((p,i)=>({x:p[0],y:p[1],name:p[2],active:true,id:i}));
     core.showDialogue(["La zona è libera dagli avversari. Tre dispositivi antichi si sono attivati nella regione.","Raggiungili e premi E per riallineare il sigillo."],"NARRATORE");
    }
   }else if(!normalCleared)core.toast("Progresso trama: "+mainKills+"/"+ch().count);
