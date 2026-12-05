@@ -314,7 +314,15 @@ function finishChapter(){
  const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
  core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
    core.setMode(last?"ending":"game");
-   if(last)$("endScreen").hidden=false;
+   if(last){
+    const endingCard=$("endScreen");endingCard.hidden=false;
+    if(endingCard.querySelector){
+     const over=endingCard.querySelector(".overline"),title=endingCard.querySelector("h2"),copy=endingCard.querySelector(".intro-copy");
+     if(over)over.textContent="CAPITOLO XX · EPILOGO";
+     if(title)title.textContent="Le tue scelte\nEldoria";
+     if(copy)copy.textContent=chapterEnding;
+    }
+   }
    render("chapters");$("campaignPanel").hidden=false;
  });
 }
