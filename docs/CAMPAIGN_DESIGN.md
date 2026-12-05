@@ -1,0 +1,513 @@
+# ECLISSI — Piano della campagna completa
+
+## Ambito
+
+La campagna è progettata come RPG fantasy single-player per desktop e smartphone, con esplorazione 2D pixel art, combattimento dinamico, spada e magia, personaggi ricorrenti, progressione ed equipaggiamento.
+
+Il percorso narrativo attraversa i sette regni di Eldoria e si articola in **20 capitoli**. Ogni capitolo definisce una regione, una guida narrativa, una minaccia ricorrente, un custode, una missione principale e sei incarichi secondari con nomi e ricompense.
+
+## Obiettivo di durata: 105 ore
+
+La stima di progetto è:
+
+| Contenuto | Quantità | Durata obiettivo |
+|---|---:|---:|
+| Missioni principali | 20 × 2,4 ore | 48 ore |
+| Missioni secondarie | 114 × 30 minuti | 57 ore |
+| **Totale obiettivo** | **134 missioni** | **105 ore** |
+
+Le sei missioni secondarie del primo capitolo sono mostrate nel registro come contenuto futuro/non ancora attivabile; gli incarichi secondari attualmente previsti come accessibili sono quindi 114 (sei per ciascuno dei capitoli 2–20).
+
+**Trasparenza:** 105 ore è una stima di progettazione, non una durata verificata con un playtest completo. L'attuale sistema implementa mission board, progressi, raccolta, combattimento a ondate, dispositivi di sigillo, custodi, crafting e premi; per poter garantire davvero 100 ore di gioco servono ancora bilanciamento, contenuti narrativi più profondi per ogni incarico, mappe e dungeon unici, test di durata e revisione della ripetitività. Non bisogna confondere una stima con 100 ore già collaudate.
+
+## Sistemi previsti nella build web
+
+- Esplorazione in Canvas con grafica pixel art, palette regionali e punti di interesse.
+- Movimento da tastiera e comandi touch.
+- Attacco con spada, magia a proiettile, scatto e combattimenti.
+- Progressione esperienza/livelli, HP, MP e abilità.
+- Mission board con missione principale e incarichi secondari accettabili.
+- Sei categorie secondarie: caccia, raccolta, legami, esplorazione, artigianato e allenamento.
+- Nelle regioni dei capitoli 2–20: tre ondate, tre dispositivi del sigillo e un custode finale.
+- Materiali e creazione di equipaggiamento da spedizione.
+- Diario, inventario, abilità, pannello capitoli e impostazioni.
+- Difficoltà Storia/Normale/Difficile, volume, scala UI, particelle, scosse e salvataggio automatico.
+- Salvataggio locale con esportazione/importazione JSON.
+- Musica chiptune ed effetti sonori sintetizzati con Web Audio.
+
+## Comandi
+
+| Azione | Tastiera | Touch |
+|---|---|---|
+| Movimento | WASD / frecce | D-pad |
+| Interazione | E | PARLA |
+| Spada | Spazio / J | SPADA |
+| Magia | Q / K | MAGIA |
+| Scatto | Shift / L | SCATTO |
+
+## Progressione narrativa
+
+### Capitolo 01 — Il Marchio Risvegliato
+
+**Regione:** Villaggio di Lyth · **Regno:** Lyth
+
+**Guida/alleato:** Leon ed Elena · **Minaccia:** Scintilla oscura · **Custode:** Custode della Nebbia
+
+**Trama:** Il marchio si è risvegliato. Il viaggio di Andrea inizia tra i sentieri di casa.
+
+**Missione principale:** Scopri l'origine del marchio e raggiungi l'altare antico.
+
+**Conclusione:** L'altare ha riconosciuto Andrea. I sette regni attendono.
+
+**Sei incarichi secondari progettati:**
+
+1. Le provviste di Elena
+2. Il ferro della fucina
+3. Le storie di Sera
+4. I sentieri di Lyth
+5. La lama ben bilanciata
+6. Primi passi da spadaccino
+
+---
+
+### Capitolo 02 — Il Sentiero delle Nebbie
+
+**Regione:** Bosco di Lyth · **Regno:** Lyth
+
+**Guida/alleato:** Sera · **Minaccia:** Predatore di bruma · **Custode:** Custode della Nebbia
+
+**Trama:** Sera ti accompagna a un ponte dimenticato. La nebbia custodisce un cristallo che protegge il bosco.
+
+**Missione principale:** Raggiungi il santuario della bruma e stabilizza il suo cristallo.
+
+**Conclusione:** La nebbia si apre. Il marchio proietta una mappa con sette simboli.
+
+**Sei incarichi secondari progettati:**
+
+1. Le impronte nella rugiada
+2. Erbe per l'infermeria
+3. Il diario di Sera
+4. Tre scorci del bosco
+5. Una lanterna resistente
+6. Controllo del passo leggero
+
+---
+
+### Capitolo 03 — Le Rovine di Aster
+
+**Regione:** Rovine di Aster · **Regno:** Lyth
+
+**Guida/alleato:** Mira, archivista · **Minaccia:** Sentinella di pietra · **Custode:** Guardiano della Meridiana
+
+**Trama:** Mira riconosce il simbolo sulla tua mano: appartiene all'ordine che custodiva la memoria delle lune.
+
+**Missione principale:** Ricostruisci la meridiana e recupera la prima pagina del Codice.
+
+**Conclusione:** La meridiana rivela il nome del Primo Spadaccino: Asterion.
+
+**Sei incarichi secondari progettati:**
+
+1. Frammenti d'archivio
+2. Minerali delle mura
+3. Il taccuino di Mira
+4. Le terrazze
+5. Ripara la meridiana
+6. La precisione del fendente
+
+---
+
+### Capitolo 04 — Le Sette Campane
+
+**Regione:** Città di Auralis · **Regno:** Auralis
+
+**Guida/alleato:** Kael, corriere · **Minaccia:** Ombra risonante · **Custode:** Araldo delle Campane
+
+**Trama:** Una delle sette campane di Auralis ha smesso di suonare. Il silenzio sta alterando la città.
+
+**Missione principale:** Riacquista il diapason perduto e riattiva le sette campane.
+
+**Conclusione:** Le sette campane risuonano insieme. Una voce pronuncia il nome di Nymira.
+
+**Sei incarichi secondari progettati:**
+
+1. Messaggi tra i quartieri
+2. Cristalli per il liutaio
+3. La promessa di Kael
+4. I sette ponti
+5. Ripara il diapason
+6. Ritmo e contrattacco
+
+---
+
+### Capitolo 05 — Il Patto delle Acque
+
+**Regione:** Canali di Nymira · **Regno:** Nymira
+
+**Guida/alleato:** Liora, guardiana · **Minaccia:** Predone di marea · **Custode:** Sentinella dell'Abisso Chiaro
+
+**Trama:** L'acqua di Nymira si sta ritirando. Liora racconta di un patto dimenticato tra le sorgenti e gli abitanti.
+
+**Missione principale:** Riapri le tre chiuse e rinnova il patto delle sorgenti.
+
+**Conclusione:** Le acque tornano a scorrere e il sigillo mostra una foresta mutevole.
+
+**Sei incarichi secondari progettati:**
+
+1. Le reti dei pescatori
+2. Alghe curative
+3. Il canto di Liora
+4. Le passerelle sommerse
+5. Un filtro per l'acqua
+6. Magia di precisione
+
+---
+
+### Capitolo 06 — La Foresta che Ricorda
+
+**Regione:** Bosco di Sylvar · **Regno:** Sylvar
+
+**Guida/alleato:** Nyra, custode dei semi · **Minaccia:** Spina errante · **Custode:** Cuore di Radice
+
+**Trama:** I sentieri di Sylvar si spostano quando nessuno li osserva. Nyra ti insegna ad ascoltare la memoria degli alberi.
+
+**Missione principale:** Raccogli tre semi antichi e risveglia il Cuore di Radice.
+
+**Conclusione:** Il Cuore di Radice consegna ad Andrea un ramo d'argento.
+
+**Sei incarichi secondari progettati:**
+
+1. Semi dispersi
+2. Corteccia per gli artigiani
+3. Il consiglio di Nyra
+4. Le radure nascoste
+5. Un talismano di corteccia
+6. Passi senza rumore
+
+---
+
+### Capitolo 07 — Le Miniere del Tuono
+
+**Regione:** Bronzacava · **Regno:** Bronzacava
+
+**Guida/alleato:** Tarek, minatore · **Minaccia:** Costrutto ferreo · **Custode:** Colosso del Fulmine
+
+**Trama:** Fulmini attraversano i tunnel di Bronzacava. Un macchinario assorbe il mana dalle vene minerarie.
+
+**Missione principale:** Disattiva il conduttore sotterraneo e stabilizza la vena di tuono.
+
+**Conclusione:** Il minerale si stabilizza. Leon riceve un progetto per una nuova spada.
+
+**Sei incarichi secondari progettati:**
+
+1. Attrezzi per Tarek
+2. Schegge di minerale
+3. Il turno dei minatori
+4. I tunnel laterali
+5. Forgia una guardia
+6. La resistenza della lama
+
+---
+
+### Capitolo 08 — La Torre del Vento
+
+**Regione:** Altopiano di Aerth · **Regno:** Aerth
+
+**Guida/alleato:** Eris, messaggera · **Minaccia:** Spirito di corrente · **Custode:** Falco delle Quattro Vele
+
+**Trama:** La torre di Aerth si apre solo con il vento giusto. Eris ha perduto la chiave delle correnti.
+
+**Missione principale:** Allinea le quattro vele e raggiungi la camera del vento.
+
+**Conclusione:** Dalla torre vedi il Deserto di Vetro e una stella che si muove contro il cielo.
+
+**Sei incarichi secondari progettati:**
+
+1. Lettere perdute
+2. Piume conduttrici
+3. La rotta di Eris
+4. Le piattaforme
+5. Un gancio da scalata
+6. Scatto tra le correnti
+
+---
+
+### Capitolo 09 — Il Deserto di Vetro
+
+**Regione:** Dune di Sahr · **Regno:** Sahr
+
+**Guida/alleato:** Samir, cartografo · **Minaccia:** Custode delle dune · **Custode:** Miraggio del Sole
+
+**Trama:** Le città sepolte di Sahr appaiono soltanto all'alba. La mappa di Samir cambia quando il marchio si illumina.
+
+**Missione principale:** Trova la città sepolta e recupera la lente solare.
+
+**Conclusione:** La lente rivela che l'eclissi è un sigillo che si sta consumando.
+
+**Sei incarichi secondari progettati:**
+
+1. Otri per i viandanti
+2. Vetro lunare
+3. La mappa di Samir
+4. Le pietre miliari
+5. Una bussola solare
+6. Mirare senza sprecare mana
+
+---
+
+### Capitolo 10 — La Biblioteca Sepolta
+
+**Regione:** Catacombe di Orthea · **Regno:** Orthea
+
+**Guida/alleato:** Mira, archivista · **Minaccia:** Custode delle pergamene · **Custode:** Bibliotecario Senza Volto
+
+**Trama:** Sotto Orthea si trova una biblioteca che nessun sovrano ha mai dichiarato propria. Le porte reagiscono alla memoria.
+
+**Missione principale:** Risolvi gli enigmi dell'archivio e trova il secondo volume del Codice.
+
+**Conclusione:** Il Codice racconta che il Primo divise il proprio potere in venti sigilli.
+
+**Sei incarichi secondari progettati:**
+
+1. Pagine fuori posto
+2. Inchiostro di quarzo
+3. Una lettera per Mira
+4. Le sale dimenticate
+5. Rilega il Codice
+6. Equilibrio tra spada e magia
+
+---
+
+### Capitolo 11 — La Luna Spezzata
+
+**Regione:** Valedorn · **Regno:** Valedorn
+
+**Guida/alleato:** Ayla, osservatrice · **Minaccia:** Eco crepuscolare · **Custode:** Riflesso della Luna
+
+**Trama:** La seconda luna appare incrinata. Ayla studia il cielo da una torre di vetro e il marchio mostra ricordi lontani.
+
+**Missione principale:** Riallinea l'osservatorio e ricomponi il frammento lunare.
+
+**Conclusione:** La luna si ricompone per un istante. Asterion indica il mare.
+
+**Sei incarichi secondari progettati:**
+
+1. Vetri per l'osservatorio
+2. Polvere di stella
+3. Le osservazioni di Ayla
+4. Il crinale argentato
+5. Un prisma lunare
+6. Tempismo del contrattacco
+
+---
+
+### Capitolo 12 — Le Isole Erranti
+
+**Regione:** Arcipelago di Pelagia · **Regno:** Pelagia
+
+**Guida/alleato:** Neris, capitana · **Minaccia:** Predone delle correnti · **Custode:** Leviatano delle Nebbie
+
+**Trama:** Le isole di Pelagia cambiano posizione seguendo le correnti magiche. Neris deve recuperare le bussole rubate.
+
+**Missione principale:** Riunisci le bussole e raggiungi l'isola che non compare sulle carte.
+
+**Conclusione:** La rotta conduce a un antico confine: i regni erano uniti da un giuramento.
+
+**Sei incarichi secondari progettati:**
+
+1. Provviste per la nave
+2. Conchiglie risonanti
+3. Il diario di bordo
+4. Le scogliere mobili
+5. Ripara la bussola
+6. Magia sopra le onde
+
+---
+
+### Capitolo 13 — La Guerra dei Sigilli
+
+**Regione:** Confine dei Sette Regni · **Regno:** Alleanza
+
+**Guida/alleato:** Kael e Nyra · **Minaccia:** Sentinella dissonante · **Custode:** Maestro delle Catene
+
+**Trama:** Una forza sconosciuta alimenta la diffidenza tra i regni. Kael e Nyra chiedono prove prima che l'alleanza si spezzi.
+
+**Missione principale:** Riunisci le prove e proteggi il Patto dei Sette.
+
+**Conclusione:** I regni firmano una nuova alleanza. Il sigillo successivo si trova a Noctis.
+
+**Sei incarichi secondari progettati:**
+
+1. Rifornimenti di frontiera
+2. Frammenti dei trattati
+3. La fiducia di due regni
+4. I tre avamposti
+5. Crea un emblema comune
+6. Tecniche senza rancore
+
+---
+
+### Capitolo 14 — Il Regno Senza Alba
+
+**Regione:** Noctis · **Regno:** Noctis
+
+**Guida/alleato:** Vesper, custode · **Minaccia:** Ombra del crepuscolo · **Custode:** Cavaliere dell'Alba Perduta
+
+**Trama:** Noctis vive sotto un cielo che non conosce il mattino. Le sue lanterne conservano i ricordi dei viandanti.
+
+**Missione principale:** Riaccendi le lanterne e libera il campanile dalla notte immobile.
+
+**Conclusione:** Nel campanile trovi una frase: il potere del Primo nacque da una promessa.
+
+**Sei incarichi secondari progettati:**
+
+1. Olio per le lanterne
+2. Ceneri luminose
+3. I ricordi di Vesper
+4. Le piazze silenziose
+5. Una lanterna del viandante
+6. Luce e oscurità
+
+---
+
+### Capitolo 15 — Il Drago delle Ceneri
+
+**Regione:** Vulcani di Ashkar · **Regno:** Ashkar
+
+**Guida/alleato:** Rukh, custode · **Minaccia:** Guardiano di cenere · **Custode:** Drago delle Ceneri
+
+**Trama:** Un drago antico dorme sotto il vulcano di Ashkar. Il suo respiro agita la montagna; Rukh conosce un sentiero sicuro.
+
+**Missione principale:** Raggiungi il cratere e placa il Drago delle Ceneri.
+
+**Conclusione:** Il drago ti consegna una scaglia che ricorda il colore del marchio.
+
+**Sei incarichi secondari progettati:**
+
+1. Acqua per i rifugi
+2. Minerale vulcanico
+3. La promessa di Rukh
+4. I ponti di lava
+5. Un talismano termico
+6. Schivare il respiro ardente
+
+---
+
+### Capitolo 16 — La Prova dei Maestri
+
+**Regione:** Santuario di Eidon · **Regno:** Eidon
+
+**Guida/alleato:** Leon, Elena e i maestri · **Minaccia:** Eco del duellante · **Custode:** Maestro delle Tre Lame
+
+**Trama:** I maestri dei sette regni si riuniscono a Eidon. La prova misura forza, ascolto, movimento e controllo.
+
+**Missione principale:** Supera le tre prove e unisci lama, mana e giudizio.
+
+**Conclusione:** I maestri riconoscono la tua crescita. Il Fendente Invisibile è vicino.
+
+**Sei incarichi secondari progettati:**
+
+1. Preparare il santuario
+2. Cristalli per gli istruttori
+3. Le lezioni di Elena
+4. I tre cortili
+5. Il set da viaggio
+6. Una sequenza senza errori
+
+---
+
+### Capitolo 17 — Il Nome del Primo
+
+**Regione:** Tempio di Asterion · **Regno:** Antico Eldoria
+
+**Guida/alleato:** La memoria di Asterion · **Minaccia:** Custode del giuramento · **Custode:** Ombra di Asterion
+
+**Trama:** Il tempio sorge dove le mappe dei sette regni si incontrano. La storia sulle pareti contraddice quella dei sovrani.
+
+**Missione principale:** Ricostruisci il giuramento originario e affronta l'ombra del Primo.
+
+**Conclusione:** Il Fendente Invisibile recide i legami della corruzione, non le persone.
+
+**Sei incarichi secondari progettati:**
+
+1. Incisioni da tradurre
+2. Pietra di memoria
+3. Le domande di Mira
+4. Le sale del tempio
+5. Il mantello del Primo
+6. Controllo del mana
+
+---
+
+### Capitolo 18 — L'Eclissi Imminente
+
+**Regione:** Capitale di Eldoria · **Regno:** Alleanza
+
+**Guida/alleato:** Gli alleati dei sette regni · **Minaccia:** Frammento del Vuoto · **Custode:** Araldo dell'Eclissi
+
+**Trama:** Le due lune si avvicinano. Un'ombra attraversa la capitale e i sigilli si spengono uno dopo l'altro.
+
+**Missione principale:** Difendi la capitale e riattiva i sette pilastri dell'alleanza.
+
+**Conclusione:** I sette pilastri si accendono. L'ombra si ritira oltre il cielo.
+
+**Sei incarichi secondari progettati:**
+
+1. Rifornimenti per la capitale
+2. Schegge dei pilastri
+3. Le lettere degli alleati
+4. I sette quartieri
+5. L'armatura finale
+6. La guardia dell'Eclissi
+
+---
+
+### Capitolo 19 — La Lama e il Vuoto
+
+**Regione:** Soglia Astrale · **Regno:** Oltre Eldoria
+
+**Guida/alleato:** La voce del sigillo · **Minaccia:** Frammento astrale · **Custode:** Il Vuoto Insonne
+
+**Trama:** Oltre la soglia restano ricordi sospesi. Il Vuoto mostra una versione di Andrea priva di legami.
+
+**Missione principale:** Ricomponi i ricordi e raggiungi il nucleo del Vuoto.
+
+**Conclusione:** Il Fendente Invisibile si manifesta. Ora sai cosa protegge davvero.
+
+**Sei incarichi secondari progettati:**
+
+1. Ricordi dispersi
+2. Cristalli astrali
+3. Le voci dei compagni
+4. I frammenti del cielo
+5. Il sigillo completo
+6. La prova della lama invisibile
+
+---
+
+### Capitolo 20 — Rebirth of the Sword
+
+**Regione:** Trono delle Due Lune · **Regno:** Eldoria
+
+**Guida/alleato:** Tutti gli alleati · **Minaccia:** Custode dell'Eclissi · **Custode:** L'Eclissi Vivente
+
+**Trama:** Le due lune si fermano sopra Eldoria. Il trono antico appare tra le stelle e venti sigilli attendono la scelta di Andrea.
+
+**Missione principale:** Affronta l'Eclissi Vivente e scegli il destino dei sette regni.
+
+**Conclusione:** L'Eclissi si dissolve. Il futuro di Eldoria appartiene a tutti i suoi abitanti.
+
+**Sei incarichi secondari progettati:**
+
+1. L'ultimo rifornimento
+2. Le reliquie dei sette regni
+3. Un messaggio per ogni alleato
+4. Il percorso delle due lune
+5. L'equipaggiamento del Primo
+6. La tecnica senza esitazione
+
+
+## Milestone di completamento
+
+1. **Struttura narrativa:** 20 capitoli e 120 nomi di incarichi secondari definiti (sei per capitolo).
+2. **Implementazione di gioco:** registro, accesso ai capitoli, incarichi, ondate, dispositivi, boss, materiali, crafting, impostazioni e backup del salvataggio.
+3. **Da completare prima di dichiarare la campagna pronta per la pubblicazione:** mappe/dungeon unici per tutti i regni, missioni secondarie con scene e dialoghi dedicati, boss con pattern e fasi distinti, bilanciamento della progressione, test su desktop/mobile e playtest del tempo totale.
