@@ -73,3 +73,17 @@ Il nuovo modulo `web-client/worldmaps.js` introduce 18 regioni collegate all'ava
 Le mappe hanno palette, terreni, percorsi, architetture e punti d'interesse regionali. Città e villaggi ospitano un personaggio locale con dialoghi; i dungeon hanno incontri con creature regionali. Sconfiggere tutte le creature del primo livello apre la discesa al livello profondo; il passaggio segreto può rivelare una camera nascosta e sbloccare la discesa. I luoghi visitati e i segreti scoperti vengono conservati nel salvataggio. La rivelazione segreta assume una forma diversa in base al tratto dominante (verità, segretezza, unità, misericordia o risolutezza) e assegna una ricompensa coerente.
 
 Il sistema genera 90 destinazioni da 18 profili regionali e cinque tipi di mappa. Si tratta di mappe procedurali con strutture e geometrie regionali, non ancora di 90 livelli disegnati a mano. Sono ancora necessari playtest su browser, verifica dei passaggi e delle collisioni, revisione dei dialoghi e bilanciamento degli incontri. Nessun deployment automatico è stato avviato.
+
+
+## Espansione della campagna: capitoli XXI–XXIV
+
+La campagna passa da 20 a 24 capitoli. I capitoli XXI–XXIV sono un arco successivo all'Eclissi:
+
+- **XXI – Le Cronache dei Compagni:** Mira e Sera ricostruiscono i ricordi degli alleati e affrontano il Custode delle Cronache.
+- **XXII – Il Mare delle Promesse:** Liora e Neris devono rinnovare il patto delle rotte e affrontare l'Abissarca delle Correnti.
+- **XXIII – Le Radici del Primo:** Nyra e Rukh seguono il giuramento originario nel Giardino sotto Aster e affrontano il Colosso della Memoria.
+- **XXIV – L'Alba dei Sette:** Leon, Elena e gli alleati affrontano il Sovrano Senza Nome. La scelta conclusiva determina il finale.
+
+Ogni nuovo capitolo contiene dialoghi dedicati, una missione principale, un boss nominato, tre dispositivi narrativi, sei missioni secondarie di base (cinque commissioni rapide e una missione di percorso) e un bivio permanente con tre alternative. Le decisioni dei capitoli precedenti modificano introduzioni e obiettivi dei nuovi capitoli. Le nuove scelte portano il totale a 24 decisioni principali e 72 alternative scritte.
+
+I salvataggi che avevano già completato il capitolo XX sbloccano il nuovo capitolo XXI. La stima di durata della campagna è da ricalcolare con playtest: il precedente obiettivo di 123 ore non è una durata misurata e non va considerato una garanzia.
