@@ -399,7 +399,6 @@ function startUltimate(){
   if(state.mp<40){toast("Mana insufficiente: il Fendente richiede 40 MP.");return;}
   const targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-hero.x,e.y-hero.y)<290);
   if(!targets.length){toast("Nessun bersaglio nel raggio del Fendente.");return;}
-  if(state.mp<40){toast("Mana insufficiente: il Fendente richiede 40 MP.");return;}
   state.mp-=40;ultimateCooldown=9;sfx("magic");
   const damage=getBattleStats().ultimateDamage;
   targets.forEach(e=>damageEnemy(e,damage));
