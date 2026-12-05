@@ -224,7 +224,31 @@ function extraQuests(chapter){
  const route=dominant(),routeKey=({mercy:"mercy",nature:"mercy",sacrifice:"mercy",truth:"truth",memory:"truth",wisdom:"truth",unity:"unity",freedom:"unity",secrecy:"secrecy",resolve:"resolve",power:"resolve",protection:"resolve",trust:"unity",bond:"unity"})[route]||"unity";
  const idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4})[routeKey]??2;
  const type=["talk","explore","talk","explore","hunt"][idx];
- return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[routeKey]+" · "+region.region,type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[routeKey],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
+ const routeQuest={id:"c"+chapter+"-route",chapter,name:routeNames[routeKey]+" · "+region.region,type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[routeKey],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route};
+ const personal=companionQuest(chapter);
+ return quick.concat([routeQuest,...(personal?[personal]:[])]);
+}
+
+function companionQuest(chapter){
+ const rel=state.relationships||{},flags=state.storyFlags||[];
+ const trust=n=>Number(rel[n]||0);
+ let q=null;
+ if(chapter===29){
+  const high=trust("Neris")>=2||flags.includes("pelagia-crew-saved"),low=trust("Neris")<=-1||flags.includes("pelagia-compass-chased");
+  q={id:"companion-neris-29",chapter,name:high?"La rotta che Neris ti affida":low?"La mappa che Neris non vuole mostrarti":"Una rotta da meritare",label:"LEGAME · NERIS",type:high?"explore":"talk",desc:high?"Neris ti affida il diario di bordo: esplora tre boe e annota una rotta sicura per ogni equipaggio.":low?"Neris ti chiede di ascoltare l'equipaggio prima di toccare la bussola. Parla con lei e ricostruisci la decisione che ha incrinato la fiducia.":"Neris vuole verificare se sai ascoltare chi viaggia con te. Parla con lei e Liora prima di segnare una nuova rotta.",target:high?3:1,reward:95,kind:"companion",duration:"~20 MIN",companion:"Neris"};
+ }else if(chapter===30){
+  const high=trust("Sera")>=2||flags.includes("mist-cleansed"),low=trust("Sera")<=-1||flags.includes("mist-shattered");
+  q={id:"companion-sera-30",chapter,name:high?"La melodia che Sera condivide":low?"Il silenzio tra te e Sera":"Una canzone da ricostruire",label:"LEGAME · SERA",type:high?"explore":low?"gather":"talk",desc:high?"Sera ti insegna la melodia originale. Trova tre campane e riproduci il ritmo senza alterarlo.":low?"Sera non vuole affidarti il suo ricordo. Raccogli due frammenti della melodia e restituisciglieli senza interpretarla.":"Ascolta Sera e Mira e ricostruisci il primo motivo della cattedrale.",target:high?3:low?2:1,reward:100,kind:"companion",duration:"~20 MIN",companion:"Sera"};
+ }else if(chapter===31){
+  const high=trust("Leon")>=2||trust("Tarek")>=2||flags.includes("conductor-repaired"),low=trust("Leon")<=-1||trust("Tarek")<=-1||flags.includes("conductor-claimed");
+  q={id:"companion-forge-31",chapter,name:high?"La lega che Leon ti affida":low?"La forgia contesa":"La lama dei due maestri",label:"LEGAME · LEON E TAREK",type:high?"craft":"talk",desc:high?"Leon ti affida la lega adattiva: raccogli tre materiali e forgia una guardia equilibrata.":low?"Leon e Tarek non concordano sul nucleo. Ascoltali entrambi prima di toccare la forgia.":"Esegui tre sequenze spada-magia e confronta i risultati con i due maestri.",target:high?1:2,reward:110,kind:"companion",duration:"~25 MIN",companion:"Leon e Tarek"};
+ }else if(chapter===32){
+  const trusted=Object.values(rel).filter(v=>Number(v)>=2).length;
+  const high=trusted>=3||score("unity")>=6,low=Object.values(rel).filter(v=>Number(v)<=-1).length>=2;
+  q={id:"companion-allies-32",chapter,name:high?"Il cerchio dei compagni":low?"Le parole che mancano":"L'ultima riunione",label:"LEGAME · TUTTI GLI ALLEATI",type:"talk",desc:high?"Tre compagni si presentano alla prova perché si fidano delle tue decisioni. Parla con loro e assegna a ciascuno un ruolo.":low?"Alcuni alleati esitano. Raggiungi i compagni e ascolta ciò che ciascuno teme di perdere.":"Riunisci gli alleati e ascolta le loro condizioni prima di entrare nel cerchio.",target:3,reward:140,kind:"companion",duration:"~30 MIN",companion:"Tutti gli alleati"};
+ }
+ if(!q||(state.sideCompleted||[]).includes(q.id))return null;
+ return q;
 }
 function prompt(chapter,after){
  if(state.storyChoices[key(chapter)]){if(after)after();return;}
