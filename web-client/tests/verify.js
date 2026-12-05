@@ -86,6 +86,10 @@ assert.ok(fs.existsSync(path.join(root, "start-eclissi.ps1")), "Windows local se
 assert.ok(fs.existsSync(path.join(root, "Chiudi-ECLISSI.bat")), "Windows server stop script is missing");
 assert.ok(fs.existsSync(path.join(repoRoot, "android-app/app/src/main/java/com/eclissi/game/MainActivity.java")), "Android app shell is missing");
 assert.ok(fs.existsSync(path.join(repoRoot, ".github/workflows/android-apk.yml")), "Android APK workflow is missing");
+const androidMain = fs.readFileSync(path.join(repoRoot, "android-app/app/src/main/java/com/eclissi/game/MainActivity.java"), "utf8");
+assert.ok(androidMain.includes("WebViewAssetLoader"), "Android app does not serve bundled assets securely");
+assert.ok(androidMain.includes("appassets.androidplatform.net/assets/index.html"), "Android app entry point is missing");
+assert.ok(read("pwa.js").includes("window.EclissiAndroid"), "Native Android app detection is missing");
 assert.ok(read("index.html").includes('data-tap="item"'), "Touch quick-item control is missing");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
 assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
