@@ -39,6 +39,7 @@
           <p class="intro-copy">Due lune illuminano Eldoria.<br>Un antico marchio si è risvegliato.</p>
           <button id="newGameBtn" class="pixel-btn primary" type="button">NUOVA PARTITA</button>
           <button id="continueBtn" class="pixel-btn" type="button" hidden>CONTINUA</button>
+          <button id="titleSettingsBtn" class="pixel-btn" type="button">IMPOSTAZIONI</button>
           <p class="title-foot">UNA STORIA DI CORAGGIO, MAGIA E DESTINO</p>
         </div>
       </section>
@@ -66,6 +67,18 @@
     <section class="questbar">
       <div class="quest-heading"><span class="quest-gem">◆</span><div><small>OBIETTIVO ATTUALE</small><b id="questText">Parla con Leon ed Elena</b></div></div>
       <div class="quest-right"><span id="inventoryText">BORSA · 1 OGGETTO</span><button id="helpBtn" class="pixel-btn small" type="button">COMANDI ?</button></div>
+    </section>
+    <nav class="toolbelt" aria-label="Menu di gioco">
+      <button class="pixel-btn" data-open-panel="missions" type="button">MISSIONI <span id="missionBadge">0</span></button>
+      <button class="pixel-btn" data-open-panel="journal" type="button">DIARIO</button>
+      <button class="pixel-btn" data-open-panel="inventory" type="button">INVENTARIO</button>
+      <button class="pixel-btn" data-open-panel="skills" type="button">ABILITÀ</button>
+      <button class="pixel-btn" data-open-panel="chapters" type="button">CAPITOLI</button>
+      <button class="pixel-btn" data-open-panel="settings" type="button">IMPOSTAZIONI</button>
+    </nav>
+    <section id="campaignPanel" class="campaign-panel" hidden aria-live="polite">
+      <header class="campaign-panel-head"><div><small id="panelKicker">ECLISSI · MENU</small><h2 id="panelTitle">Missioni</h2></div><button id="closeCampaignPanel" class="pixel-btn small" type="button" aria-label="Chiudi pannello">CHIUDI ✕</button></header>
+      <div id="campaignPanelContent" class="campaign-panel-content"></div>
     </section>
 
     <section class="touch-panel" aria-label="Controlli touch">
