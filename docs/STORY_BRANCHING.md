@@ -4,7 +4,7 @@
 
 Ogni capitolo contiene un bivio principale, presentato dopo la scena introduttiva del capitolo (il primo arriva alla fine del prologo). La scelta viene salvata nel profilo e non può essere cambiata durante la stessa partita. Si può esplorare un altro percorso iniziando una nuova partita o caricando un salvataggio precedente.
 
-Ogni bivio offre tre alternative, per 60 esiti narrativi scritti. Le 100 commissioni rapide hanno descrizioni specifiche per la regione; non sono semplici segnaposto generici. Non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
+Ogni bivio offre tre alternative, per 84 esiti narrativi scritti. Le 100 commissioni rapide hanno descrizioni specifiche per la regione; non sono semplici segnaposto generici. Non esiste una risposta universalmente giusta. Una scelta può salvare una persona e indebolire una regione, proteggere un segreto e compromettere la fiducia, oppure rivelare la verità e creare instabilità.
 
 Il gioco registra quattro livelli di conseguenze:
 1. **Tratti di Andrea:** misericordia, verità, unità, risolutezza, segretezza, libertà, memoria, natura, potere e altri valori.
@@ -12,7 +12,7 @@ Il gioco registra quattro livelli di conseguenze:
 3. **Conseguenze regionali:** dialoghi e obiettivi principali cambiano in capitoli chiave; la missione di percorso e alcune commissioni disponibili dipendono dal tratto dominante.
 4. **Epiloghi:** il capitolo XX ha tre scelte finali dirette e ulteriori varianti determinate dal percorso seguito.
 
-## I venti bivi
+## I ventotto bivi
 
 | Capitolo | Dilemma | Cosa mette in gioco |
 |---:|---|---|
@@ -35,7 +35,7 @@ Il gioco registra quattro livelli di conseguenze:
 | 17 | Il nome del Primo | Ascoltare Asterion, metterlo alla prova o accettare il suo errore |
 | 18 | La capitale divisa | Difendere il centro, evacuare i quartieri o inseguire l'Araldo |
 | 19 | La soglia del Vuoto | Conservare i ricordi, lasciar andare il peso o condividerlo |
-| 20 | Il destino che resta | Condividere il potere, diventare custode o liberare Eldoria dai sigilli |
+| 20 | Il primo patto dopo l'Eclissi | Condividere la ricostruzione, custodire i sigilli o restituire autonomia ai regni |
 
 ## Esempi di conseguenze a distanza
 
@@ -92,3 +92,15 @@ L'arco post-Eclissi aggiunge quattro decisioni principali:
 - XXIV: se condividere i sigilli, custodirli o liberare i regni dalla loro influenza.
 
 Le scelte precedenti sulle cronache, sulle sorgenti, sul seme di Sylvar e sul drago di Ashkar modificano scene e obiettivi. Il capitolo XX non è più la conclusione definitiva: la sua decisione stabilisce il primo patto di ricostruzione. Il finale viene determinato dal bivio del capitolo XXIV.
+
+
+## Nuovi bivi XXV–XXVIII
+
+| Capitolo | Dilemma | Cosa mette in gioco |
+|---:|---|---|
+| 25 | Le maschere di Veyra | Cronaca pubblica, testimonianze protette o versioni affiancate |
+| 26 | La carta del cielo | Rotta stabile, esplorazione o mappe condivise |
+| 27 | La ferrovia ritrovata | Gestione comunitaria, gestione tecnica o apertura rimandata |
+| 28 | Il nome di ogni persona | Scelta individuale, registro pubblico o custodia condivisa |
+
+Il finale viene determinato dalla decisione del capitolo XXVIII. I nuovi capitoli hanno missioni e commissioni dedicate, e le mappe di Veyra, Caelora, Meridia e Orun sono aggiunte all'Atlante come regioni esplorabili procedurali.
