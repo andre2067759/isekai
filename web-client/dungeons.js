@@ -101,12 +101,17 @@ function recordQuest(index){
 function addCache(index){
  if(run.caches[index])return;
  run.caches[index]=true;run.cacheCount++;
- state.materials=state.materials||{legno:0,minerale:0,erbe:0,cristalli:0};
- state.materials.cristalli=(state.materials.cristalli||0)+1;
- state.inventory.push(cfg(run.chapter).cache);
- core.gainXP(8);core.sfx("confirm");
+ state.dungeonCacheRewards=state.dungeonCacheRewards||{};
+ const rewardKey=run.chapter+":"+index;
+ if(!state.dungeonCacheRewards[rewardKey]){
+  state.dungeonCacheRewards[rewardKey]=true;
+  state.materials=state.materials||{legno:0,minerale:0,erbe:0,cristalli:0};
+  state.materials.cristalli=(state.materials.cristalli||0)+1;
+  state.inventory.push(cfg(run.chapter).cache);
+  core.gainXP(8);core.sfx("confirm");
+  core.logEvent("Hai trovato un frammento: "+cfg(run.chapter).cache+".");
+ }else core.toast("Questo frammento è già stato raccolto in precedenza.");
  if(run.cacheCount>=3)recordQuest(1);
- core.logEvent("Hai trovato un frammento: "+cfg(run.chapter).cache+".");
  save();
 }
 function save(){state.dungeonState=snapshot();if(game&&game.saveState)game.saveState();}
@@ -196,7 +201,18 @@ function interact(){
   if(i===3&&!run.hiddenCache)continue;
   const p=cachePoints[i];
   if(dist(p[0],p[1])<62){
-   if(i===3){if(!run.hiddenFound){run.hiddenFound=true;state.inventory.push("Testimonianza nascosta · "+d.name);core.gainXP(30);addTrait("truth",1);addFlag("dungeon-"+run.chapter+"-hidden-truth");core.showDialogue(["Dietro la parete trovi una testimonianza che non era destinata agli archivi pubblici.","La tua ricerca della verità ha aperto una stanza che altre strade non avrebbero mostrato."],"CAMERA SEGRETA");save();}}
+   if(i===3){
+    state.dungeonHiddenRewards=state.dungeonHiddenRewards||{};
+    const firstHidden=!state.dungeonHiddenRewards[run.chapter];
+    run.hiddenFound=true;
+    if(firstHidden){
+     state.dungeonHiddenRewards[run.chapter]=true;
+     state.inventory.push("Testimonianza nascosta · "+d.name);
+     core.gainXP(30);addTrait("truth",1);addFlag("dungeon-"+run.chapter+"-hidden-truth");
+     core.showDialogue(["Dietro la parete trovi una testimonianza che non era destinata agli archivi pubblici.","La tua ricerca della verità ha aperto una stanza che altre strade non avrebbero mostrato."],"CAMERA SEGRETA");
+    }else core.toast("La testimonianza di questo dungeon è già nel Diario.");
+    save();
+   }
    else addCache(i);
    return true;
   }
@@ -206,7 +222,14 @@ function interact(){
   if(dist(p[0],p[1])<64){
    if(run.puzzles[i]){core.toast("Questo sigillo è già riallineato.");return true;}
    if(!enemiesClear()){core.showDialogue(["Le creature del dungeon ostacolano la risonanza. Sconfiggile prima di toccare il sigillo."],"SIGILLO");return true;}
-   run.puzzles[i]=true;core.gainXP(15+run.chapter);core.sfx("magic");
+   run.puzzles[i]=true;
+   state.dungeonPuzzleRewards=state.dungeonPuzzleRewards||{};
+   const puzzleRewardKey=run.chapter+":"+i;
+   if(!state.dungeonPuzzleRewards[puzzleRewardKey]){
+    state.dungeonPuzzleRewards[puzzleRewardKey]=true;
+    core.gainXP(15+run.chapter);
+   }
+   core.sfx("magic");
    core.showDialogue([d.scenes[i],"Prove completate: "+run.puzzles.filter(Boolean).length+"/3."],"SIGILLO",()=>{
     if(run.puzzles.every(Boolean)&&!run.bossSpawned){
      run.bossSpawned=true;core.enemies.splice(0,core.enemies.length,bossEnemy());
@@ -367,7 +390,17 @@ function isBlocked(x,y){
  if(x<70||x>1190||y<72||y>690)return true;
  return (run.walls||wallsFor(run.chapter)).some(w=>x+10>w[0]&&x-10<w[0]+w[2]&&y>w[1]&&y-9<w[1]+w[3]);
 }
-function tick(){if(run&&run.active){if(run.branch==="unity"&&run.allyEcho&&!run.allyEchoClaimed&&run.puzzles.filter(Boolean).length>=1){run.allyEchoClaimed=true;core.toast("Un'eco alleata ti indica il prossimo sigillo.");core.gainXP(10);save();}}}
+function tick(){
+ if(!run||!run.active||run.branch!=="unity"||!run.allyEcho||run.allyEchoClaimed||run.puzzles.filter(Boolean).length<1)return;
+ run.allyEchoClaimed=true;
+ state.dungeonAllyEchoRewards=state.dungeonAllyEchoRewards||{};
+ if(!state.dungeonAllyEchoRewards[run.chapter]){
+  state.dungeonAllyEchoRewards[run.chapter]=true;
+  core.toast("Un'eco alleata ti indica il prossimo sigillo.");
+  core.gainXP(10);
+ }else core.toast("L'eco alleata è già stata ascoltata in questo dungeon.");
+ save();
+}
 function panelHTML(chapter){
  const d=cfg(chapter),completed=(state.dungeonCompletions||[]).includes(chapter);
  const sideDone=state.dungeonSideCompleted||[];
