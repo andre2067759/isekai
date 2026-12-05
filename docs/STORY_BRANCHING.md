@@ -81,3 +81,14 @@ Prima di una release definitiva occorre provare ogni decisione in una partita re
 
 ## Conseguenze nei dungeon regionali
 I 20 dungeon hanno ciascuno un PNG, una creatura regionale, un boss nominativo, tre prove con scene dedicate, una reliquia e tre incarichi facoltativi. Il tratto dominante derivato dalle scelte può aprire una camera segreta, aggiungere una prova, o attivare un'eco alleata. Dopo il boss, la reliquia può essere condivisa, studiata o sigillata: ogni scelta modifica tratti, legami, oggetti e flag che i dungeon successivi possono riconoscere. Il progresso del dungeon può essere salvato, sospeso e ripreso.
+
+
+## Capitoli XXI–XXIV: conseguenze dopo l'Eclissi
+
+L'arco post-Eclissi aggiunge quattro decisioni principali:
+- XXI: come restituire e custodire i ricordi degli alleati.
+- XXII: come distribuire la protezione tra grandi porti e villaggi costieri.
+- XXIII: se conservare, rinnovare o bilanciare la memoria delle radici.
+- XXIV: se condividere i sigilli, custodirli o liberare i regni dalla loro influenza.
+
+Le scelte precedenti sulle cronache, sulle sorgenti, sul seme di Sylvar e sul drago di Ashkar modificano scene e obiettivi. Il capitolo XX non è più la conclusione definitiva: la sua decisione stabilisce il primo patto di ricostruzione. Il finale viene determinato dal bivio del capitolo XXIV.
