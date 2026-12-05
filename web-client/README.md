@@ -6,16 +6,19 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 - 20 capitoli attraverso i sette regni di Eldoria.
 - 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
-- 120 incarichi secondari, sei per capitolo; quelli di Lyth si sbloccano dopo aver completato il Capitolo I e si affrontano tornando a Lyth dal registro dei capitoli.
-- Obiettivo di durata di progetto: circa 108 ore (48 ore di trama principale + 60 ore di missioni secondarie).
+- 20 decisioni narrative permanenti, tre alternative ciascuna, con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
+- 120 missioni secondarie, 100 commissioni rapide e 20 missioni di percorso disponibili in una singola partita: 240 incarichi facoltativi oltre alle 20 missioni principali.
+- Le missioni di percorso cambiano in base al tratto dominante: fino a 100 varianti possibili esplorando più partite.
+- Obiettivo di durata di progetto: circa 123 ore (48 ore principali + 75 ore facoltative). Le scelte rendono inoltre le partite successive differenti.
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe uniche, quest narrative approfondite, bilanciamento e playtest restano necessari.
 
 ## Sistemi presenti
 
 - Esplorazione 2D pixel art con palette, landmark, props regionali con collisioni e minimappa.
 - Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e attacchi a distanza.
-- Mission board, diario, inventario, abilità, compagni, atlante dei sette regni e pannello capitoli.
-- Incarichi secondari con progressione, XP e ricompense.
+- Mission board, commissioni rapide, missioni di percorso ramificate, Diario delle Scelte, inventario, abilità, compagni, atlante dei sette regni e pannello capitoli.
+- 20 bivi narrativi salvati in modo permanente, con 60 possibili esiti, legami con i personaggi e conseguenze nei capitoli 10, 13, 18 e 20.
+- Incarichi secondari e commissioni rapide con progressione, XP e ricompense.
 - Raccolta di materiali e creazione di equipaggiamento.
 - Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
 - Temi chiptune regionali ed effetti sintetizzati via Web Audio.
@@ -40,8 +43,9 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 ## Documentazione
 
 - [Piano dei 20 capitoli e missioni](../docs/CAMPAIGN_DESIGN.md)
+- [Sistema di storia ramificata e decisioni](../docs/STORY_BRANCHING.md)
 - [Guida del Capitolo I](../docs/CHAPTER_I_GUIDE.md)
 
 ## Nota di sviluppo
 
-Questa è una build di sviluppo estesa. La scaletta dei 20 capitoli è presente nel codice, ma non equivale ancora a 100 ore di gioco validate. Prima di dichiararla release completa occorrono contenuti regionali davvero distinti, dialoghi/quest approfonditi, test di giocabilità e bilanciamento.
+Questa è una build di sviluppo estesa. Le 123 ore sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
