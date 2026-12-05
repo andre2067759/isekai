@@ -420,7 +420,23 @@ function render(type){
    const button=done?"COMPLETATO":currentHere&&c.id===1?"IN CORSO":unlocked?"INIZIA":"BLOCCATO";
    return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id>1?'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>':'<span class="chapter-status">'+button+'</span>')+'</article>';
   }).join("")+'</div>';
- }else if(type==="journal"){
+ }else if(type==="map"){
+  const realms=[
+   {name:"Lyth",tag:"La culla del Marchio",chapters:[1,2,3],desc:"Boschi, villaggi e le prime rovine del Primo."},
+   {name:"Auralis",tag:"La città delle campane",chapters:[4],desc:"Ponti sospesi, quartieri e antiche risonanze."},
+   {name:"Nymira",tag:"Il regno delle acque",chapters:[5],desc:"Canali, sorgenti e patti dimenticati."},
+   {name:"Sylvar",tag:"La foresta vivente",chapters:[6],desc:"Sentieri mutevoli, radici e semi della memoria."},
+   {name:"Bronzacava",tag:"Le miniere del tuono",chapters:[7],desc:"Fucine, minerali e conduttori di mana."},
+   {name:"Aerth",tag:"Il regno del vento",chapters:[8],desc:"Altopiani, vele e torri sopra le nubi."},
+   {name:"Sahr",tag:"Il deserto di vetro",chapters:[9],desc:"Dune, città sepolte e lenti solari."}
+  ];
+  const unlocked=Number(state.unlockedChapter)||1;
+  header(type,"Atlante dei Sette Regni","ELDORIA · ROTTE CONOSCIUTE");
+  target.innerHTML='<div class="atlas-intro"><b>Sette regni, un solo equilibrio.</b><p>Il marchio collega luoghi distanti. I territori visitati si aprono nel registro dei capitoli; i domini antichi appariranno man mano che la storia avanza.</p></div><div class="atlas-grid">'+realms.map((r,i)=>{
+   const open=r.chapters.some(n=>n<=unlocked),completed=r.chapters.every(n=>state.chaptersCompleted.includes(n));
+   return '<article class="realm-card '+(completed?"done":open?"open":"locked")+'"><div class="realm-index">REGNO '+String(i+1).padStart(2,"0")+'</div><h3>'+esc(r.name)+'</h3><b>'+esc(r.tag)+'</b><p>'+esc(r.desc)+'</p><div class="realm-chapters">'+r.chapters.map(n=>'<span class="'+(state.chaptersCompleted.includes(n)?"done":n<=unlocked?"open":"locked")+'">CAP. '+String(n).padStart(2,"0")+'</span>').join("")+'</div><small>'+(completed?"Esplorazione registrata":open?"Rotta parzialmente aperta":"Rotta non ancora scoperta")+'</small></article>';
+  }).join("")+'</div><article class="outer-realms"><div class="realm-index">OLTRE I SETTE REGNI</div><h3>Domini antichi e soglie astrali</h3><p>Orthea, Valedorn, Pelagia, il Confine dei Sette, Noctis, Ashkar, Eidon, il Tempio di Asterion, la Capitale e il Trono delle Due Lune.</p><div class="mini-progress"><i style="width:'+Math.min(100,Math.max(0,(unlocked-9)/11*100))+'%"></i></div><small>Rotte scoperte: '+Math.max(0,Math.min(11,unlocked-9))+'/11</small></article>';
+  }else if(type==="journal"){
   header(type,"Diario dell'avventura","APPUNTI E CRONACA");
   target.innerHTML='<div class="journal-grid"><article class="info-card"><h3>MISSIONE ATTUALE</h3><p>'+esc(ch().mission)+'</p><small>'+esc(ch().region)+'</small></article><article class="info-card"><h3>IL MARCHIO</h3><p>Il rombo nero sulla mano di Andrea appartiene al Primo Spadaccino. I venti sigilli custodiscono l armonia dei sette regni.</p></article><article class="info-card"><h3>CRONACA</h3><div class="log-list">'+(state.log||[]).slice(0,30).map(x=>'<p>✦ '+esc(x)+'</p>').join("")+'</div></article><article class="info-card"><h3>TEMPO DI GIOCO</h3><b>'+Math.floor((state.playSeconds||0)/3600)+' h '+Math.floor((state.playSeconds||0)%3600/60)+' min</b><small>Tempo registrato da questa versione in poi</small></article></div>';
  }else if(type==="inventory"){
