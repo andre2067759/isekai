@@ -121,7 +121,13 @@ function interact(){
  }
  if((type==="depth1"||type==="depth2")&&core.enemies.every(e=>!e.alive)){
   state.worldDungeonFloors=state.worldDungeonFloors||{};state.worldDungeonFloors[r.id]=true;
-  core.gainXP(18);core.toast("La scala per il livello successivo si è sbloccata.");core.saveState(false);return true;
+  state.worldDungeonFloorRewards=state.worldDungeonFloorRewards||{};
+  const rewardKey=r.id+":"+type;
+  if(!state.worldDungeonFloorRewards[rewardKey]){
+   state.worldDungeonFloorRewards[rewardKey]=true;
+   core.gainXP(18);core.toast("Piano liberato: +18 EXP e passaggio sbloccato.");
+  }else core.toast("Questo piano è già stato liberato e la ricompensa è stata riscossa.");
+  core.saveState(false);return true;
  }
  if(dist(1100,300)<95&&!isSecretOpen(r)){revealSecret(r);return true;}
  core.toast("Esplora la zona, parla con "+r.npc+" o avvicinati a un varco.");return true;
