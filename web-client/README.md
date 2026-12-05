@@ -60,7 +60,15 @@ Per una prova locale su Windows, fai doppio clic su `Avvia-ECLISSI.bat`: avvia u
 3. Premi **INSTALLA APP** nel gioco o scegli **Installa ECLISSI** dal browser.
 4. Avvia ECLISSI dal menu Start o dall'elenco delle app.
 
-### Installazione su Android
+### Installazione Android come app nativa (consigliata)
+
+1. Apri la sezione [Releases del repository](https://github.com/andre2067759/isekai/releases).
+2. Scarica `ECLISSI-Android.apk` e apri il file sul telefono.
+3. Conferma l'installazione richiesta da Android e avvia ECLISSI dall'icona delle app.
+
+Questa versione contiene il gioco completo nell'APK: non richiede GitHub Pages, server o Internet per giocare. La build viene preparata da GitHub Actions.
+
+### Installazione Android come PWA
 
 1. Pubblica il sito su GitHub Pages e apri il suo indirizzo HTTPS con Chrome.
 2. Tocca **INSTALLA APP** nel gioco. Se Chrome non mostra ancora il comando automatico, apri il menu ⋮ e scegli **Installa app** oppure **Aggiungi a schermata Home**.
