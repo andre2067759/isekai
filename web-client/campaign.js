@@ -37,6 +37,11 @@ const S=[
 ["La Biblioteca delle Stelle","Osservatorio di Caelora","Caelora","Ayla ed Eris","Astrolabio errante","Cartografo del Firmamento",19,"Le stelle sopra Caelora si spostano seguendo le decisioni prese nei regni. Ayla teme che una mappa celeste stia riscrivendo le rotte del mondo.","Riallinea gli osservatori, recupera tre mappe stellari e scopri chi sta cambiando il cielo.","Le costellazioni tornano leggibili e rivelano una strada oltre le due lune.","Lenti da lucidare|Polvere di cometa|Le note di Ayla|Le terrazze celesti|Un sestante stellare|Rotta tra le costellazioni"],
 ["Il Treno delle Terre Perdute","Ferrovia di Meridia","Meridia","Tarek e Neris","Predone del binario","Locomotiva del Vuoto",20,"Un'antica ferrovia attraversa territori che non compaiono più sulle mappe. Tarek vuole ripararla, Neris teme che conduca le comunità in una trappola.","Rimetti in funzione le stazioni, libera i vagoni bloccati e raggiungi il convoglio senza macchinista.","La ferrovia diventa una via pubblica che collega villaggi dimenticati.","Bulloni per la locomotiva|Carbone cristallino|Il turno di Tarek|Le stazioni abbandonate|Un fischio di segnalazione|Scorta al convoglio"],
 ["Il Patto dei Nomi","Piana delle Origini","Orun","Leon ed Elena","Eco senza nome","Il Notaio Eterno",21,"Nella Piana delle Origini, i nomi delle persone scompaiono dai registri e dai ricordi. Leon ed Elena scoprono che il fenomeno è legato al primo giuramento pronunciato prima di Asterion.","Raccogli i nomi restituiti dalle comunità e ricostruisci il patto che protegge l'identità di ogni abitante.","Il registro viene aperto a tutti: nessuno dovrà più dipendere da un unico custode per essere ricordato.","Inchiostro per i registri|Pietre con iscrizioni|Le parole di Elena|I villaggi della piana|Un sigillo personale|La promessa dei nomi"]
+,["Il Faro delle Maree Inverse","Scogliere di Thalassar","Thalassar","Neris e Liora","Custode del riflusso","Regina delle Maree Inverse",22,"Le correnti di Thalassar scorrono verso il cielo. Neris riconosce una rotta impossibile e Liora teme che le sorgenti dei regni siano collegate.","Raggiungi il faro capovolto, riallinea le correnti e scopri chi sta invertendo le maree.","Il faro torna a indicare entrambe le direzioni: il mare è una memoria in movimento.","Conchiglie del faro|Mappe sommerse|Il diario di Neris|Le scogliere alte|Le boe capovolte|La danza delle correnti"],
+["La Cattedrale dei Sogni","Vespera","Vespera","Sera e Mira","Sognatore errante","Direttrice del Coro Onirico",23,"A Vespera i sogni condivisi si sovrappongono. Sera riconosce una melodia ascoltata a Lyth, mentre Mira trova pagine scritte durante il sonno.","Raccogli i frammenti dei sogni, distingui i ricordi autentici dalle immagini costruite e raggiungi la cattedrale.","I sogni tornano personali e la melodia di Sera rivela una stanza esclusa dalle mappe.","Fili argentati|Campanelli del sonno|Il quaderno di Sera|Le terrazze quiete|La sala dei cuscini|Il ritmo del risveglio"],
+["La Forgia delle Costellazioni","Asterforge","Asterforge","Leon e Tarek","Sentinella di meteorite","Fabbro delle Stelle Cadute",23,"Una pioggia di stelle lascia metallo vivo sulle montagne. Leon e Tarek riconoscono la lega della prima lama, ma reagisce alle decisioni di Andrea.","Raccogli le leghe celesti, riattiva le incudini e forgia una lama capace di cambiare forma senza perdere equilibrio.","La nuova lama non appartiene a un solo regno: ogni compagno ha contribuito alla sua forma.","Frammenti stellari|Carbone azzurro|Le note di Leon|Le passerelle della forgia|Le incudini sospese|La forma mutevole"],
+["Il Cuore Oltre le Lune","Oltre il Firmamento","Asterion","Tutti i compagni","Eco del Primo","Il Cuore Senza Confini",24,"Oltre le due lune esiste un luogo che conserva le possibilità mai scelte. Il Cuore Senza Confini vuole chiudere ogni futuro in una sola versione di Eldoria.","Riunisci i compagni, supera le quattro prove del Primo e scegli quale futuro lasciare aperto.","Andrea scopre che la forza più grande è permettere agli altri di scegliere.","Le mappe dei compagni|Le ultime provviste|Le parole di Asterion|I ponti del firmamento|Il cerchio delle possibilità|La tecnica senza confini"]
+
 ];
 const chapters=S.map((r,i)=>({id:i+1,title:r[0],region:r[1],kingdom:r[2],guide:r[3],enemy:r[4],boss:r[5],count:r[6],intro:r[7],mission:r[8],ending:r[9],side:r[10].split("|")}));
 const deviceNames=[
@@ -68,10 +73,15 @@ const deviceNames=[
  ["Lente di Caelora","Carta celeste","Costellazione guida"],
  ["Binario riparato","Fischio del convoglio","Stazione ritrovata"],
  ["Nome restituito","Registro aperto","Patto delle Origini"],
+ ["Boa inversa","Faro delle due correnti","Marea concorde"],
+ ["Campana del sogno","Specchio del risveglio","Coro liberato"],
+ ["Incudine celeste","Lega mutevole","Lama delle costellazioni"],
+ ["Prova dei compagni","Prova delle possibilità","Cuore senza confini"],
 ];
 chapters.forEach((c,i)=>{c.devices=deviceNames[i];});
 if(state.chaptersCompleted.includes(20))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,21);
 if(state.chaptersCompleted.includes(24))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,25);
+if(state.chaptersCompleted.includes(28))state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,29);
 const guideDialogue=[
  ["Leon ti parla senza distogliere lo sguardo dalla lama. «La forza inizia da un gesto semplice ripetuto con attenzione».","«Non devi dimostrare nulla a nessuno, Andrea. Impara a proteggere e a scegliere quando fermarti»."],
  ["Sera abbassa la voce. «La nebbia conserva i suoni di chi ha attraversato il ponte. Alcuni non sono mai tornati».","«Non inseguire ogni luce. Cerca quella che resta ferma quando il vento cambia»."],
@@ -102,7 +112,12 @@ const guideDialogue=[
  ["Mira osserva le maschere. «Non tutte le persone nascondono qualcosa: a volte cambiano volto per sentirsi al sicuro».","Samir aggiunge: «Confronta le testimonianze. Una mappa onesta mostra anche le strade che non coincidono»."],
  ["Ayla indica le costellazioni. «Le stelle non sono ferme, ma non per questo mentono».","Eris aggiunge: «Una rotta nuova non cancella quella vecchia. Può aprire un'altra possibilità»."],
  ["Tarek posa una mano sul vecchio binario. «Questa ferrovia fu costruita da persone che non si conoscevano, eppure lavorarono insieme».","Neris controlla il convoglio. «Una via vale quanto la possibilità di tornare indietro in sicurezza»."],
- ["Elena apre il registro. «Un nome non è una proprietà da custodire: è una storia che una persona può scegliere di raccontare».","Leon annuisce: «Il primo giuramento chiedeva che nessuno venisse cancellato»."]
+ ["Elena apre il registro. «Un nome non è una proprietà da custodire: è una storia che una persona può scegliere di raccontare».","Leon annuisce: «Il primo giuramento chiedeva che nessuno venisse cancellato»."
+ ["Neris indica il faro inclinato. «Le correnti si sono invertite, ma non hanno dimenticato il loro corso».","Liora aggiunge: «Se ascolti entrambe le rive, troverai un passaggio che nessuna mappa possiede»."],
+ ["Sera riconosce la melodia. «Questo sogno non è mio, ma la paura che contiene sì».","Mira annota: «Restituire ogni voce significa anche lasciarle una stanza tutta sua»."],
+ ["Leon osserva il metallo celeste. «Una lama non deve imporre una forma a chi la impugna».","Tarek aggiunge: «La lega migliore si adatta senza perdere la propria resistenza»."],
+ ["Asterion parla attraverso le stelle. «Hai cercato la forza per proteggere. Ora lascia che anche gli altri scelgano cosa proteggere».","I compagni si dispongono attorno al sigillo: «Questa prova non appartiene a uno solo»."]
+]
 ];
 const bossIntros=[
  "Una scintilla si raccoglie sopra l'altare. Il Custode della Nebbia emerge dal velo e cerca di proteggere il cristallo che lo tiene legato al bosco.",
@@ -133,7 +148,11 @@ const bossIntros=[
  "La Maestra delle Maschere cambia volto a ogni passo. Le immagini rivelano ricordi che non appartengono a nessuno dei presenti.",
  "Il Cartografo del Firmamento dispiega una volta stellata. Le costellazioni si muovono come mappe vive.",
  "La Locomotiva del Vuoto avanza senza binari visibili. Il suo fischio richiama echi delle stazioni liberate.",
- "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri."
+ "Il Notaio Eterno emerge dal registro originario. Le sue pagine cercano di assegnare a ogni persona un nome deciso da altri.",
+ "La Regina delle Maree Inverse ruota il faro capovolto. Il mare si solleva in archi e le correnti diventano sentieri instabili.",
+ "La Direttrice del Coro Onirico apre le ali di carta. Ogni nota crea una copia di un ricordo, ma solo una segue il ritmo autentico.",
+ "Il Fabbro delle Stelle Cadute batte il martello e cambia la propria corazza. Ogni colpo trasforma il terreno in una nuova lega.",
+ "Il Cuore Senza Confini appare tra le due lune. Otto possibilità si accendono intorno a lui, ma tenta di lasciarne vivere una sola."
 ];
 chapters.forEach((c,i)=>{
  c.guideDialogue=guideDialogue[i];
@@ -164,7 +183,7 @@ const chapterSkills=[
  "Lente Solare","Memoria Arcana","Velo Lunare","Corrente di Pelagia",
  "Patto dei Sette","Lanterna dell'Alba","Respiro delle Ceneri","Equilibrio delle Tre Lame",
  "Giuramento di Asterion","Sincronia dei Sigilli","Fendente Invisibile","Rebirth: Unione dei Sigilli",
- "Eco dei Compagni","Patto delle Maree","Radice del Primo","Fendente dell’Alba","Velo delle Maschere","Astrolabio Vivente","Scatto del Convoglio","Giuramento dei Nomi"
+ "Eco dei Compagni","Patto delle Maree","Radice del Primo","Fendente dell’Alba","Velo delle Maschere","Astrolabio Vivente","Scatto del Convoglio","Giuramento dei Nomi","Marea Inversa","Sogno Lucido","Lama delle Costellazioni","Rebirth: Cuore Senza Confini"
 ];
 const palettes=[
 {ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
@@ -187,11 +206,16 @@ const palettes=[
 {ground1:"#52374d",ground2:"#6a4962",grass:"#8e6682",path:"#b09a85",treeDark:"#3d2c40",tree:"#6d4669",treeLight:"#a5759c",enemy:"#bf7eaa",enemyLight:"#f4c5dc"},
 {ground1:"#37365e",ground2:"#4a4778",grass:"#6d68a2",path:"#9890a5",treeDark:"#292847",tree:"#494771",treeLight:"#8984bb",enemy:"#8d7bd1",enemyLight:"#ded0ff"},
 {ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
+ ,
+{ground1:"#24445a",ground2:"#2f6072",grass:"#4b8790",path:"#b5a17e",treeDark:"#1d394e",tree:"#326477",treeLight:"#79b7bd",enemy:"#5bb6c5",enemyLight:"#d1fbf3"},
+{ground1:"#3b3557",ground2:"#51466f",grass:"#776b92",path:"#a9959b",treeDark:"#2d2944",tree:"#594d76",treeLight:"#9b8cb2",enemy:"#a38bd2",enemyLight:"#eadcff"},
+{ground1:"#4b3b35",ground2:"#6b5140",grass:"#8c7050",path:"#c1a477",treeDark:"#382d2a",tree:"#70503c",treeLight:"#b58c5d",enemy:"#cf9a62",enemyLight:"#f7d8a1"},
+{ground1:"#292d50",ground2:"#3d4774",grass:"#5b6797",path:"#9e94b4",treeDark:"#20233d",tree:"#454d7a",treeLight:"#888ec1",enemy:"#a18be0",enemyLight:"#e7ddff"}
 ];
-while(palettes.length<28)palettes.push(palettes[palettes.length%20]);
+palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(28,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
+let current=Math.max(1,Math.min(32,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
@@ -293,8 +317,9 @@ function makeEnemies(n){
 }
 function spawnBoss(){
  const hp=180+current*16;
+ core.playCinematic?.({title:ch().boss,subtitle:"IL CUSTODE DEL CAPITOLO "+String(current).padStart(2,"0"),style:(current+2)%8});
  core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss,
-  speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46,pattern:current%3,specialTimer:2.2});
+  speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46,pattern:(current+2)%8,bossArchetype:(current+2)%8,specialTimer:2.2});
  bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
  core.showDialogue([ch().bossIntro,"Osserva i suoi movimenti, alterna spada e magia e attendi il momento giusto per colpire."],"NARRATORE");
 }
@@ -304,7 +329,7 @@ function getCurrentMission(){
 }
 function startChapter(id){
  const n=Number(id);
- if(!Number.isInteger(n)||n<1||n>28||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
+ if(!Number.isInteger(n)||n<1||n>32||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
  current=n;state.campaignChapter=n;state.map="forest";state.quest=7;
  mainKills=0;mainReady=false;bossSpawned=false;normalCleared=false;waveNo=1;waveSize=Math.ceil(ch().count/3);mainDevices=[];guideTalked=false;visited=new Set();
  nodes=[[430,330,"erbe"],[610,555,"minerale"],[865,330,"legno"],[1000,560,"cristalli"]].map((p,i)=>({x:p[0],y:p[1],kind:p[2],active:true,id:i}));
@@ -333,7 +358,7 @@ function onChapterOneComplete(){
 function finishChapter(){
  const finished=ch();
  if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
- state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(28,finished.id+1));
+ state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(32,finished.id+1));
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
  state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
  const slot=["weapon","armor","accessory"][(finished.id-1)%3];
@@ -348,7 +373,7 @@ function finishChapter(){
  if(finished.id===19)state.skill=state.skill.filter(x=>x!=="Fendente Invisibile · bloccato");
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
- const last=finished.id===28;
+ const last=finished.id===32;
  const chapterEnding=narrative?narrative.getChapterEnding(finished):finished.ending;
  const skillLine=finished.id===19?"Il marchio si apre come una linea di luce. Hai appreso il Fendente Invisibile: premi X per usarlo, consuma 40 MP e ha una ricarica.":("Nuova tecnica appresa: "+unlockedSkill+".");
  core.showDialogue([chapterEnding,skillLine,last?"Hai completato la storia principale. Le missioni secondarie non svolte restano disponibili.":"Il capitolo successivo è ora disponibile nel registro dei viaggi."],"NARRATORE",()=>{
