@@ -558,3 +558,19 @@ La storia principale prosegue con quattro capitoli di epilogo giocabile, portand
 Ogni capitolo aggiunge dialoghi specifici per i personaggi, una missione principale, un boss nominato, tre dispositivi narrativi, sei incarichi secondari (cinque commissioni brevi e una missione di percorso) e una decisione a tre vie. Le scelte pregresse sui ricordi, le sorgenti, il drago e i semi influenzano le introduzioni e gli obiettivi dell'epilogo. Il bivio del capitolo XX è stato trasformato nella scelta del primo patto di ricostruzione; il finale definitivo viene scelto al capitolo XXIV.
 
 I salvataggi che avevano già completato il capitolo XX sbloccano il capitolo XXI. Il totale progettuale passa a 24 missioni principali, 144 missioni secondarie di base, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 384 incarichi complessivi, dei quali 360 opzionali. Questi numeri descrivono contenuti registrati nel sistema, non una durata verificata: servono playtest, bilanciamento e revisione della progressione prima di fissare una nuova stima di ore.
+
+
+## Espansione XXV–XXVIII — le Terre oltre le Due Lune
+
+La campagna prosegue con quattro capitoli giocabili aggiuntivi, portando il totale a 28. L'arco esplora l'identità, le rotte e il primo giuramento di Eldoria:
+
+| Capitolo | Regione | Personaggi centrali | Boss |
+|---|---|---|---|
+| XXV — La Città delle Maschere | Veyra | Mira, Samir | Maestra delle Maschere |
+| XXVI — La Biblioteca delle Stelle | Caelora | Ayla, Eris | Cartografo del Firmamento |
+| XXVII — Il Treno delle Terre Perdute | Meridia | Tarek, Neris | Locomotiva del Vuoto |
+| XXVIII — Il Patto dei Nomi | Orun | Leon, Elena | Notaio Eterno |
+
+Ogni capitolo aggiunge una decisione a tre vie, una missione principale, sei secondarie di base, cinque commissioni rapide, una missione di percorso, un dungeon con tre prove e tre incarichi opzionali. L'arco finale è ora al capitolo XXVIII. Le mappe di Veyra, Caelora, Meridia e Orun sono profili esplorabili procedurali nell'Atlante, non mappe disegnate singolarmente.
+
+Il catalogo passa a 28 missioni principali, 168 secondarie, 140 commissioni rapide, 28 missioni di percorso e 84 incarichi nei dungeon: 448 incarichi registrati, di cui 420 facoltativi. La stima di durata va ricalcolata e verificata con playtest; il conteggio degli incarichi non dimostra da solo una durata effettiva.
