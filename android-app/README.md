@@ -4,8 +4,9 @@ Questa app Android contiene direttamente i file di `web-client/`: il gioco è di
 
 ## Installazione
 
-1. Apri la sezione **Releases** del repository GitHub.
-2. Scarica `ECLISSI-Android.apk` sul telefono.
+1. Apri [Build ECLISSI Android nelle Actions](https://github.com/andre2067759/isekai/actions/workflows/android-apk.yml).
+2. Apri l'ultima esecuzione completata con esito positivo e scarica lo ZIP `ECLISSI-Android` dalla sezione **Artifacts**.
+3. Estrai lo ZIP e copia `ECLISSI-Android.apk` sul telefono.
 3. Apri il file scaricato e conferma l'installazione quando Android lo richiede.
 4. Avvia **ECLISSI** dall'icona delle app.
 
