@@ -212,3 +212,24 @@ footer b{color:var(--gold)}
 .minimap-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
 .minimap-wrap span{display:block;text-align:center;padding-top:3px;color:#e3d6b7;font-size:7px;letter-spacing:1.5px}
 @media(max-width:700px){.minimap-wrap{top:7px;right:7px;width:98px;padding:2px}.minimap-wrap span{font-size:5px}}
+
+.atlas-intro{padding:14px 16px;margin-bottom:12px;background:#29334a;border:1px solid #71829a}
+.atlas-intro b{display:block;color:#f0d7a1;font-size:13px}
+.atlas-intro p{margin:7px 0 0;color:#b9c4d5;font-size:9px;line-height:1.6}
+.atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.realm-card{position:relative;padding:13px 12px 11px;background:linear-gradient(145deg,#27334a,#1a2537);border:1px solid #5b6d84;min-width:0;overflow:hidden}
+.realm-card:before{content:"";position:absolute;right:-15px;top:-25px;width:78px;height:78px;border:1px solid #ac9bc455;transform:rotate(45deg);box-shadow:0 0 0 7px #c5b7df0a,0 0 0 15px #c5b7df08}
+.realm-card.done{border-color:#85b89b}.realm-card.locked{opacity:.55}
+.realm-index{font-size:7px;letter-spacing:1.7px;color:var(--gold)}
+.realm-card h3{margin:7px 0 4px;font-size:17px;color:#f1e4c8;letter-spacing:1px}
+.realm-card>b{display:block;font-size:9px;color:#b4a1db}
+.realm-card p{min-height:34px;margin:9px 0;color:#b8c2d3;font-size:8px;line-height:1.5}
+.realm-card>small{display:block;margin-top:8px;color:#9eabc0;font-size:7px}
+.realm-chapters{display:flex;flex-wrap:wrap;gap:4px}
+.realm-chapters span{padding:4px 5px;background:#111a29;border:1px solid #4d5b72;color:#aab8ca;font-size:7px}
+.realm-chapters span.done{border-color:#71997c;color:#a9d8b5}.realm-chapters span.open{border-color:#c09f72;color:#f1d49a}.realm-chapters span.locked{opacity:.45}
+.outer-realms{padding:14px;margin-top:11px;background:#201e32;border:1px solid #71618e}
+.outer-realms h3{margin:7px 0;color:#e3d4f4;font-size:13px}
+.outer-realms p{font-size:9px;line-height:1.6;color:#b8adca}
+.outer-realms small{font-size:8px;color:#b6bfd1}
+@media(max-width:700px){.atlas-grid{grid-template-columns:1fr}.realm-card p{min-height:0}}
