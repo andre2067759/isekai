@@ -152,7 +152,7 @@ const palettes=[
 ];
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null;
+let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
@@ -327,6 +327,7 @@ function finishChapter(){
  });
 }
 function onEnemyDefeated(enemy){
+ if(dungeonSystem&&dungeonSystem.active&&dungeonSystem.onEnemyDefeated(enemy))return;
  if(current<=1&&!state.chaptersCompleted.includes(1))return;
  if(enemy&&enemy.isSideQuest){progress("hunt",1);save();return;}
  if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
@@ -346,6 +347,7 @@ function onEnemyDefeated(enemy){
  save();
 }
 function drawWorldOverlay(cameraX,cameraY){
+ if(dungeonSystem&&dungeonSystem.active){dungeonSystem.draw(cameraX,cameraY);return;}
  if((current<=1&&!state.chaptersCompleted.includes(1))||state.map!=="forest")return;
  const ctx=$("gameCanvas").getContext("2d");
  ctx.fillStyle=colors[current-1]||"rgba(100,100,140,.12)";ctx.fillRect(cameraX,cameraY,960,540);
@@ -386,6 +388,7 @@ function drawWorldOverlay(cameraX,cameraY){
  if(state.settings.particles){for(let i=0;i<8;i++){const x=cameraX+((i*137+Math.floor(performance.now()/90))%900),y=cameraY+65+((i*71)%410);rect(x,y,2,2,"#e8d8a8aa");}}
 }
 function handleInteract(){
+ if(dungeonSystem&&dungeonSystem.active&&dungeonSystem.handleInteract())return true;
  if(current<=1&&!state.chaptersCompleted.includes(1))return false;
  const h=core.hero,dist=(x,y)=>Math.hypot(h.x-x,h.y-y);
  const node=nodes.filter(n=>n.active).sort((a,b)=>dist(a.x,a.y)-dist(b.x,b.y))[0];
@@ -432,6 +435,7 @@ function handleInteract(){
 function onAction(action){if((current>1||state.chaptersCompleted.includes(1))&&["attack","magic","dash"].includes(action)){progress("technique",1);save();}}
 function tick(dt){
  state.playSeconds=(state.playSeconds||0)+dt;
+ if(dungeonSystem&&dungeonSystem.active)dungeonSystem.tick(dt);
  if(current>1||state.chaptersCompleted.includes(1)){
   const h=core.hero,points=[[145,520],[640,245],[1000,610]];
   points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
@@ -455,9 +459,12 @@ function render(type){
    return '<article class="side-card '+(done?"done":ongoing?"active":q.kind==="route"?"route-quest":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · '+duration+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1&&!state.chaptersCompleted.includes(1)?'<span class="status-active">DOPO IL PROLOGO</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
   };
   const regular=all.filter(q=>q.kind==="side"||!q.kind),quick=all.filter(q=>q.kind==="quick"),route=all.filter(q=>q.kind==="route");
-  const list='<h3 class="subheading">MISSIONI SECONDARIE · 6 PER CAPITOLO</h3><div class="side-list">'+regular.map(card).join("")+'</div><h3 class="subheading">COMMISSIONI RAPIDE · 5 PER CAPITOLO</h3><div class="side-list">'+quick.map(card).join("")+'</div><h3 class="subheading">MISSIONE DI PERCORSO · CAMBIA CON LE TUE SCELTE</h3><div class="side-list">'+route.map(card).join("")+'</div>';
+  const list='<h3 class="subheading">MISSIONI SECONDARIE · 6 PER CAPITOLO</h3><div class="side-list">'+regular.map(card).join("")+'</div><h3 class="subheading">COMMISSIONI RAPIDE · 5 PER CAPITOLO</h3><div class="side-list">'+quick.map(card).join("")+'</div><h3 class="subheading">MISSIONE DI PERCORSO · CAMBIA CON LE TUE SCELTE</h3><div class="side-list">'+route.map(card).join("")+'</div>'+(dungeonSystem?dungeonSystem.panelHTML(current):"");
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
   target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di progetto: circa 6,1 ore per capitolo, con missione principale, sei secondarie, cinque commissioni rapide e una missione di percorso ramificata. Stima, da verificare con playtest.</p>';
+ }else if(type==="dungeon"){
+  header(type,"Dungeon · Capitolo "+current,ch().region.toUpperCase());
+  target.innerHTML=dungeonSystem?dungeonSystem.panelHTML(current):"<p class=empty-note>Il sistema dei dungeon non è disponibile.</p>";
  }else if(type==="chapters"){
   header(type,"Viaggio nei sette regni","20 CAPITOLI · CAMPAGNA COMPLETA");
   target.innerHTML='<div class="campaign-summary"><b>'+state.chaptersCompleted.length+'/20</b><span>capitoli completati</span><div class="mini-progress"><i style="width:'+state.chaptersCompleted.length/20*100+'%"></i></div><p>Durata obiettivo: circa 123 ore (48 h principali + 75 h facoltative). Stima di progetto, da verificare con playtest.</p></div><div class="chapter-grid">'+chapters.map(c=>{
@@ -516,6 +523,7 @@ function applySettings(){
 }
 function resetSettings(){state.settings=Object.assign({},defaults);core.setVolume(state.settings.volume);save();render("settings");core.toast("Impostazioni ripristinate.");}
 function clickPanel(e){
+ if(dungeonSystem&&dungeonSystem.clickPanel(e))return;
  if(narrative&&narrative.handleClick(e))return;
  const equip=e.target.closest("[data-equip-item]");if(equip){equipItem(equip.dataset.equipItem);return;}
  const accept=e.target.closest("[data-accept-side]");if(accept){acceptSide(accept.dataset.acceptSide);return;}
@@ -560,6 +568,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,getCurrentMission,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
+window.EclissiCampaign={chapters,saveState:save,registerDungeons(api){dungeonSystem=api;if(state.dungeonState&&state.dungeonState.active)dungeonSystem.restore(state.dungeonState);},isBlocked(x,y){return dungeonSystem?dungeonSystem.isBlocked(x,y):false},get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,getCurrentMission,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
 boot();
 })();
