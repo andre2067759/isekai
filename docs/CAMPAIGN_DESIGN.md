@@ -22,7 +22,7 @@ Le sei missioni secondarie del primo capitolo sono mostrate nel registro come co
 
 ## Sistemi previsti nella build web
 
-- Esplorazione in Canvas con grafica pixel art, palette regionali e punti di interesse.
+- Esplorazione in Canvas con grafica pixel art, palette e props regionali, collisioni, landmark e minimappa.
 - Movimento da tastiera e comandi touch.
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
@@ -31,9 +31,11 @@ Le sei missioni secondarie del primo capitolo sono mostrate nel registro come co
 - Nelle regioni dei capitoli 2–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
 - Diario, inventario, abilità, pannello capitoli e impostazioni.
+- Atlante dei sette regni, diario, compagni, inventario ed equipaggiamento con bonus ad attacco/difesa/magia.
 - Difficoltà Storia/Normale/Difficile, volume, scala UI, particelle, scosse e salvataggio automatico.
 - Salvataggio locale con esportazione/importazione JSON.
-- Musica chiptune ed effetti sonori sintetizzati con Web Audio.
+- Temi chiptune regionali ed effetti sonori sintetizzati con Web Audio.
+- Custodi con attacchi a distanza, pattern e seconda fase.
 
 ## Comandi
 
