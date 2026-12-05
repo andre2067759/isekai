@@ -294,3 +294,21 @@ footer b{color:var(--gold)}
 .dungeon-outcomes b{font-size:9px;color:#f0d7a4;margin-bottom:6px}
 .dungeon-outcomes small{font-size:8px;line-height:1.5;color:#c3cada}
 @media(max-width:700px){.dungeon-meta{grid-template-columns:1fr}.dungeon-outcomes{grid-template-columns:1fr}.dungeon-progress{display:grid}}
+
+/* Explorable regional world atlas */
+.world-atlas-intro{padding:14px;margin:4px 0 16px;background:linear-gradient(130deg,#28354a,#202638);border:1px solid #68718a}
+.world-atlas-intro>b{color:#f0d7a4;font-size:12px}
+.world-atlas-intro p{font-size:10px;line-height:1.7;color:#c5ccda}
+.world-current{display:inline-block;margin-top:5px;padding:7px 9px;background:#171d2b;color:#a8d7e5;font-size:9px;letter-spacing:1px}
+.world-region-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.world-region-card{padding:13px;background:#20283a;border:1px solid #46536b;min-width:0}
+.world-region-card.locked{opacity:.55}
+.world-region-card.open{border-color:#748c83}
+.world-region-head{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.world-region-head small{font-size:8px;letter-spacing:1px;color:#c6ae82}
+.world-region-head h3{margin:5px 0 9px;color:#f0e2c6;font-size:14px}
+.world-region-head>span{font-size:8px;color:#a9d8bd;white-space:nowrap}
+.world-map-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.world-map-buttons button{font-size:8px;white-space:normal;min-height:36px;padding:7px}
+.world-region-card p{font-size:9px;line-height:1.6;color:#b9c3d1;margin:9px 0 0}
+@media(max-width:680px){.world-region-list{grid-template-columns:1fr}.world-map-buttons{grid-template-columns:1fr 1fr}.world-region-head h3{font-size:13px}}
