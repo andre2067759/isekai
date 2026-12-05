@@ -219,7 +219,7 @@ function makeEnemies(n){
 function spawnBoss(){
  const hp=180+current*16;
  core.enemies.splice(0,core.enemies.length,{x:1085,y:460,hp,max:hp,alive:true,cool:0,phase:2,flash:0,kind:"boss",isBoss:true,name:ch().boss,
-  speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46});
+  speed:16+(current%4)*2,touchDamage:10+Math.floor(current/3),attackInterval:1.45-(current%3)*.08,alertRange:310,contactRange:46,pattern:current%3,specialTimer:2.2});
  bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
  core.showDialogue([ch().bossIntro,"Osserva i suoi movimenti, alterna spada e magia e attendi il momento giusto per colpire."],"NARRATORE");
 }
