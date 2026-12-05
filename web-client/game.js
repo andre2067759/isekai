@@ -12,7 +12,7 @@ const MAX_LEVEL = 100;
 const defaults = {
   age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
   quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
-  map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
+  map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino", "Pozione curativa"],
   skill: ["Percezione del mana (latente)"], companions: [], equipment: {weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"}, equipmentStats:{attack:0,defense:0,magic:0}, log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
   campaignChapter: 1, unlockedChapter: 1, chaptersCompleted: [], sideCompleted: [], activeSideQuests: [],
   playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal",
@@ -228,6 +228,7 @@ function changeMap(name,save){
   } else { enemies=[]; projectiles=[];enemyProjectiles=[]; }
   $("location").textContent=notes[name];
   $("areaLabel").textContent=notes[name];
+  if((name==="village"||name==="forest")&&window.EclissiItems)window.EclissiItems.setCheckpoint(name,hero.x,hero.y,name==="village"?"Casa di Lyth":"Ingresso del Bosco");
   if(save) saveState(false);
 }
 function updateUI(){
@@ -380,6 +381,7 @@ function startAttack(){
 function damageEnemy(enemy,damage){
   enemy.hp=Math.max(0,enemy.hp-damage);enemy.flash=.18;sfx("hit");
   if(enemy.hp===0){enemy.alive=false;state.kills++;gainXP(18);logEvent("Una minaccia è stata sconfitta.");toast("Avversario sconfitto · +18 EXP");
+    if(window.EclissiItems)window.EclissiItems.onEnemyDefeated(enemy);
     if(window.EclissiCampaign) window.EclissiCampaign.onEnemyDefeated(enemy);
   }
   if(state.map==="forest" && enemies.every(e=>!e.alive) && state.quest===5){
@@ -463,8 +465,8 @@ function updateEnemies(dt){
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
       if(state.hp===0){
-        state.hp=state.maxHp;hero.x=90;hero.y=465;state.x=hero.x;state.y=hero.y;
-        showDialogue(["Le scintille oscure ti costringono a ritirarti. Ritrovi le forze sul sentiero, poco lontano dalla radura.","Puoi riprovare: le creature rimaste ti attendono."],"NARRATORE",()=>{updateUI();});
+        if(window.EclissiItems)window.EclissiItems.onPlayerDefeated();
+        else{state.hp=state.maxHp;hero.x=90;hero.y=465;state.x=hero.x;state.y=hero.y;showDialogue(["Le scintille oscure ti costringono a ritirarti. Ritrovi le forze sul sentiero, poco lontano dalla radura.","Puoi riprovare: le creature rimaste ti attendono."],"NARRATORE",()=>{updateUI();});}
       }
     }
   });
@@ -498,7 +500,7 @@ function updateEnemies(dt){
       state.hp=Math.max(0,state.hp-incoming);hero.hurt=.18;hero.invuln=.55;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
-      if(state.hp<=0){state.hp=state.maxHp;hero.x=90;hero.y=465;showDialogue(["Un'onda di energia ti costringe a riprendere fiato. Il custode resta nella radura.","Osserva il ritmo dei suoi colpi e scegli quando avvicinarti."],"NARRATORE",()=>updateUI());}
+      if(state.hp<=0){if(window.EclissiItems)window.EclissiItems.onPlayerDefeated();else{state.hp=state.maxHp;hero.x=90;hero.y=465;showDialogue(["Un'onda di energia ti costringe a riprendere fiato. Il custode resta nella radura.","Osserva il ritmo dei suoi colpi e scegli quando avvicinarti."],"NARRATORE",()=>updateUI());}}
       p.life=0;
     }
     if(p.life<=0||p.x<0||p.x>MAP_W*TILE||p.y<0||p.y>MAP_H*TILE)enemyProjectiles.splice(i,1);
@@ -707,6 +709,7 @@ function loop(time){
   if(mode==="game"){
     state.mp=Math.min(state.maxMp,(Number(state.mp)||0)+4*dt);
     state.playSeconds=(Number(state.playSeconds)||0)+dt;
+    if(window.EclissiItems)window.EclissiItems.tick(dt);
   }
   if(mode==="game" && $("dialogueBox").hidden){
     moveHero(dt);
@@ -726,6 +729,7 @@ function startAction(action){
   else if(action==="magic")castMagic();
   else if(action==="dash")dash();
   else if(action==="ultimate")startUltimate();
+  else if(action==="item")window.EclissiItems?.useQuick();
   else if(action==="interact")interact();
   if(window.EclissiCampaign) window.EclissiCampaign.onAction(action);
 }
@@ -739,6 +743,7 @@ window.addEventListener("keydown",e=>{
   if(k===" "||k==="j")startAction("attack");
   if(k==="q"||k==="k")startAction("magic");
   if(k==="x")startAction("ultimate");
+  if(k==="r")startAction("item");
   if(k==="e")startAction("interact");
   if(k==="shift"||k==="l")startAction("dash");
 });
@@ -751,7 +756,7 @@ $("soundBtn").addEventListener("click",toggleSound);
 $("saveBtn").addEventListener("click",()=>saveState(true));
 $("helpBtn").addEventListener("click",()=>showDialogue([
   "MOVIMENTO: WASD oppure FRECCE DIREZIONALI.",
-  "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT. FENDENTE (dopo averlo appreso): X.",
+  "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT. FENDENTE (dopo averlo appreso): X. OGGETTO RAPIDO: R.",
   "Su telefono usa i pulsanti touch sotto la mappa. La musica e gli effetti si attivano dal pulsante AUDIO.",
   "ATLANTE: apri il menu ATLANTE per raggiungere città e villaggi già sbloccati. Nei dungeon sconfiggi tutte le creature del primo livello per aprire la discesa; cerca i passaggi segreti premendo E vicino ai simboli nascosti.",
   "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
