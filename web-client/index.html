@@ -57,6 +57,14 @@
           <div class="side-section"><div class="side-title">REGISTRO EVENTI</div><div class="event-log" id="eventLog"><p><i></i> Andrea è nato a Lyth.</p><p><i></i> Il Marchio ha reagito alla luce.</p></div></div>
         </aside>
       </section>
+
+      <section class="panel combat-panel" aria-label="Area di addestramento">
+        <div class="combat-header"><div><span class="eyebrow">PROTOTIPO GIOCABILE</span><h2>Campo di addestramento</h2><p>Muoviti nell'arena e prova le prime tecniche di Andrea.</p></div><span class="combat-badge">✦ HYBRID ACTION</span></div>
+        <div class="battle-hud"><div><span>ANDREA</span><div class="meter"><i id="heroHp"></i></div></div><div><span>ENERGIA</span><div class="meter mana-meter"><i id="heroMp"></i></div></div><div class="enemy-status"><span>MANICHINO D'ALLENAMENTO</span><div class="meter enemy-meter"><i id="enemyHp"></i></div></div></div>
+        <div class="arena-wrap"><canvas id="battleCanvas" width="900" height="340" aria-label="Arena 2D di addestramento"></canvas><div class="arena-hint" id="arenaHint">WASD / frecce: muovi · SPAZIO: spada · SHIFT: scatto · E: magia</div></div>
+        <div class="combat-controls"><div class="move-controls"><button data-control="left" aria-label="Sinistra">←</button><button data-control="right" aria-label="Destra">→</button></div><div class="action-controls"><button data-control="dodge">SCATTO <small>SHIFT</small></button><button class="attack-control" data-control="attack">SPADA <small>SPAZIO</small></button><button class="magic-control" data-control="magic">MAGIA <small>E</small></button></div></div>
+        <div class="combat-footer"><span id="combatMessage">Il manichino attende il tuo primo colpo.</span><button id="resetArena">Ricomincia addestramento</button></div>
+      </section>
       <footer><span>ECLISSI <b>✦</b> REBIRTH OF THE SWORD</span><span>DEMO IN SVILUPPO · I PROGRESSI RESTANO SU QUESTO DISPOSITIVO</span></footer>
     </main>
   </div>
