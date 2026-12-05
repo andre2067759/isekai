@@ -514,6 +514,23 @@ function chapterVariant(chapter){
 
  return v;
 }
+
+function onQuestComplete(q){
+ if(!q||q.kind!=="companion")return;
+ const allies=q.id==="companion-allies-32"?["Mira","Sera","Neris","Liora","Leon","Elena","Tarek","Nyra","Rukh","Samir","Ayla","Eris","Kael"]:q.id==="companion-forge-31"?["Leon","Tarek"]:[q.companion];
+ allies.forEach(name=>{if(name)state.relationships[name]=(Number(state.relationships[name])||0)+1;});
+ const flag="companion-quest-"+q.chapter+"-complete";
+ if(!state.storyFlags.includes(flag))state.storyFlags.push(flag);
+ state.storyJournal.unshift({chapter:q.chapter,title:q.name,body:"Missione personale completata: la fiducia è cambiata e il compagno ricorderà questa scelta."});
+ const scenes={
+  "companion-neris-29":["Neris ripiega la carta nautica. «Ora so che non userai la bussola senza pensare a chi viaggia con te».","Liora aggiunge un segno sulla rotta: «Questa volta la marea non lascia indietro nessuno»."],
+  "companion-sera-30":["Sera ripete la melodia senza interrompersi. «Grazie per avermi ascoltata senza decidere al posto mio».","Mira annota il motivo nel diario, lasciando uno spazio vuoto per le versioni future."],
+  "companion-forge-31":["Leon posa la lama sull'incudine. «Non è la forma che la rende tua, ma il modo in cui scegli di usarla».","Tarek aggiunge il marchio della forgia: «La lega reggerà perché nessuno ha lavorato da solo»."],
+  "companion-allies-32":["I compagni dispongono le proprie mappe intorno al cerchio. Le rotte non coincidono, ma nessuno chiede di cancellarle.","Asterion osserva il gruppo: «Questo è il giuramento che mancava: restare diversi e scegliere di collaborare»."]
+ };
+ core.showDialogue(scenes[q.id]||["La missione personale è completa. Il vostro legame è cambiato e questa scena resterà nel Diario delle Scelte."],q.companion||"COMPAGNI");
+ save();
+}
 function onChapterStart(chapter){
  const names={29:"Neris e Liora · Thalassar",30:"Sera e Mira · Vespera",31:"Leon e Tarek · Asterforge",32:"Tutti gli alleati · Oltre le Lune"};
  const style=({29:0,30:1,31:2,32:7})[chapter]??((chapter+2)%8);
@@ -538,6 +555,6 @@ function handleClick(e){
  const b=e.target.closest("[data-story-choice]");if(b){choose(b.dataset.storyChoice);return true;}return false;
 }
 function onNewGame(){pending=null;state.storyChoices={};state.storyTraits={};state.relationships={};state.storyFlags=[];state.storyJournal=[];}
-const api={initialize:ensure,extraQuests,onChapterStart,onPrologueComplete,beforeChapterFinish,onResume,getChapterEnding:ending,chapterEcho:echo,chapterVariant,renderDecision,renderChoices,handleClick,onNewGame,getBranchSummary(){return {choices:Object.keys(state.storyChoices).length,traits:state.storyTraits,relationships:state.relationships,flags:state.storyFlags};}};
+const api={initialize:ensure,extraQuests,onChapterStart,onQuestComplete,onPrologueComplete,beforeChapterFinish,onResume,getChapterEnding:ending,chapterEcho:echo,chapterVariant,renderDecision,renderChoices,handleClick,onNewGame,getBranchSummary(){return {choices:Object.keys(state.storyChoices).length,traits:state.storyTraits,relationships:state.relationships,flags:state.storyFlags};}};
 game.registerNarrative(api);
 })();
