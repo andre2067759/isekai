@@ -49,3 +49,18 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 ## Nota di sviluppo
 
 Questa è una build di sviluppo estesa. Le 123 ore sono un obiettivo di progettazione, non una durata verificata con un playtest umano completo. La campagna è giocabile come struttura ramificata, ma dialoghi, missioni, mappe e conseguenze richiedono ancora playtest e bilanciamento prima di poter garantire una durata reale.
+
+
+## Dungeon regionali e avventure ramificate
+
+La build include ora un modulo dedicato a **20 dungeon narrativi**, uno per capitolo, con:
+- ambientazione, palette, nome e struttura di sala distinti;
+- un personaggio secondario originale per dungeon, con dialogo e ruolo regionale;
+- creature regionali e un boss nominativo con statistiche e silhouette variabili;
+- tre sigilli/enigmi con scene narrative specifiche;
+- tre incarichi facoltativi per dungeon (raccolta di frammenti, caccia alle creature, incontro con il PNG);
+- reliquia e ricompensa uniche, più una decisione finale tra condivisione, studio o sigillo;
+- una stanza segreta condizionata dal tratto Verità, una prova supplementare per Risolutezza e un'eco alleata per Unità;
+- salvataggio del dungeon e possibilità di uscire e riprendere la stessa esplorazione.
+
+Le decisioni sulle reliquie aggiornano tratti, legami, inventario e flag narrativi, che possono modificare i dialoghi e le prove dei dungeon successivi. Il modulo è una nuova base giocabile da rifinire: la varietà di layout, l'accessibilità dei passaggi, il bilanciamento e i tempi reali richiedono ancora playtest su browser desktop e mobile. Le 123 ore restano una stima-obiettivo di progetto, non una durata verificata.
