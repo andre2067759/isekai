@@ -207,3 +207,8 @@ footer b{color:var(--gold)}
 
 .touch-actions button.ultimate{border-color:#bca2ed;background:#3e315d;color:#fff4d8}
 .touch-actions button.ultimate small{color:#d8c8f1}
+
+.minimap-wrap{position:absolute;z-index:3;top:11px;right:11px;width:170px;padding:4px;background:#121827de;border:2px solid #8794ab;box-shadow:3px 3px #090b12}
+.minimap-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.minimap-wrap span{display:block;text-align:center;padding-top:3px;color:#e3d6b7;font-size:7px;letter-spacing:1.5px}
+@media(max-width:700px){.minimap-wrap{top:7px;right:7px;width:98px;padding:2px}.minimap-wrap span{font-size:5px}}
