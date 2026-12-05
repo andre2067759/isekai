@@ -148,7 +148,9 @@ function newGame(){
 function continueGame(){
   initAudio(); state=loadState(); soundEnabled=state.sound!==false;
   $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
-  sfx("confirm"); setPlaying(); toast("Bentornato a Eldoria.");
+  sfx("confirm"); setPlaying();
+  if(window.EclissiCampaign)window.EclissiCampaign.onContinueGame();
+  toast("Bentornato a Eldoria.");
 }
 function changeMap(name,save){
   const entering = state.map !== name;
@@ -558,7 +560,7 @@ window.EclissiCore = {
   get state(){return state;}, get hero(){return hero;}, get enemies(){return enemies;}, get projectiles(){return projectiles;},
   get dummy(){return dummy;}, get mode(){return mode;}, setMode(value){mode=value;},
   showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx,
-  setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();},
+  setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();const b=$("soundBtn");if(b)b.textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";},
   setVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)));state.settings=state.settings||{};state.settings.volume=masterVolume;},
   get notes(){return notes;}, get questNames(){return questNames;}
 };
