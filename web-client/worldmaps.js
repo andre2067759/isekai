@@ -79,8 +79,20 @@ function portalList(r,type){
 function revealSecret(r){
  state.worldSecrets=state.worldSecrets||{};state.worldSecrets[r.id]=true;
  state.worldDungeonFloors=state.worldDungeonFloors||{};state.worldDungeonFloors[r.id]=true;
+ const traits=state.storyTraits||{},paths=["truth","secrecy","unity","mercy","resolve"];
+ const path=paths.sort((a,b)=>(Number(traits[b])||0)-(Number(traits[a])||0))[0]||"truth";
+ state.worldSecretChoices=state.worldSecretChoices||{};state.worldSecretChoices[r.id]=path;
+ const rewards={truth:"Mappa delle Iscrizioni",secrecy:"Chiave del Passaggio Muto",unity:"Frammento dell'Eco Alleata",mercy:"Fiala della Memoria Serena",resolve:"Scheggia del Sigillo Infranto"};
+ const scenes={
+  truth:"Le pareti rivelano una mappa che collega le rovine alla storia dimenticata del regno.",
+  secrecy:"Un corridoio silenzioso si apre dietro la parete: nessuna traccia indica che sia mai esistito.",
+  unity:"Un'eco alleata risponde al Marchio e illumina una seconda uscita.",
+  mercy:"Una presenza inquieta trova pace e lascia ad Andrea una reliquia gentile.",
+  resolve:"Il sigillo cede e rivela una camera che nessuno era riuscito ad aprire."
+ };
+ const reward=rewards[path];if(!state.inventory.includes(reward))state.inventory.push(reward);
  core.gainXP(12);core.logEvent("Passaggio segreto scoperto a "+r.name+": "+r.secret+".");
- core.showDialogue(["Una parete si sposta e rivela "+r.secret+".","Oltre la soglia si trova anche la scala per il livello profondo del dungeon."],"SEGRETO");
+ core.showDialogue(["Una parete si sposta e rivela "+r.secret+".",scenes[path],"Il tuo percorso di "+path+" ha lasciato un segno in questa regione.","Oltre la soglia si trova anche la scala per il livello profondo del dungeon."],"SEGRETO");
  core.saveState(false);
 }
 function interact(){
