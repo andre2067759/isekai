@@ -119,7 +119,7 @@ function enter(id){
  if(branch==="unity")run.allyEcho=true;
  const layout=wallsFor(chapter);
  run.walls=layout;
- core.hero.x=145;core.hero.y=620;core.hero.face=1;
+ core.hero.x=260;core.hero.y=620;core.hero.face=1;
  core.enemies.splice(0,core.enemies.length,makeEnemy(0),makeEnemy(1),makeEnemy(2),...(run.extraTrial?[makeEnemy(3)]:[]));
  core.projectiles.splice(0);core.enemyProjectiles.splice(0);
  state.dungeonState=snapshot();
@@ -165,7 +165,7 @@ function interact(){
    else game.openPanel("dungeon");
   }else if(!run.npcTalked){
    run.npcTalked=true;
-   core.showDialogue([d.npcLine,run.branch==="unity"?"Un'eco di un alleato si unisce alla sua voce: non dovrai affrontare tutto da solo.":run.branch==="mercy"?"Ti chiede di osservare le creature prima di decidere se siano davvero nemiche.":run.branch==="truth"?"Ti mostra un'iscrizione che non compare nelle cronache ufficiali.":run.branch==="secrecy"?"Ti indica un corridoio laterale che può essere aperto soltanto in silenzio.":"Ti propone una prova supplementare per dimostrare la tua determinazione."]," "+d.npc,()=>{recordQuest(3);save();});
+   core.showDialogue([d.npcLine,run.branch==="unity"?"Un'eco di un alleato si unisce alla sua voce: non dovrai affrontare tutto da solo.":run.branch==="mercy"?"Ti chiede di osservare le creature prima di decidere se siano davvero nemiche.":run.branch==="truth"?"Ti mostra un'iscrizione che non compare nelle cronache ufficiali.":run.branch==="secrecy"?"Ti indica un corridoio laterale che può essere aperto soltanto in silenzio.":"Ti propone una prova supplementare per dimostrare la tua determinazione."],d.npc,()=>{recordQuest(3);save();});
   }else core.showDialogue([d.npc+" indica le tre prove. «Non confondere il custode con il luogo che protegge»."],d.npc);
   return true;
  }
