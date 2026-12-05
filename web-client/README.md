@@ -7,7 +7,7 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 - 24 capitoli attraverso i sette regni di Eldoria, con quattro capitoli di epilogo giocabile.
 - 24 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
 - 24 decisioni narrative permanenti, tre alternative ciascuna (72 alternative scritte), con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
-- 144 missioni secondarie, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 360 incarichi facoltativi oltre alle 24 missioni principali.
+- 144 missioni secondarie, 120 commissioni rapide, 24 missioni di percorso e 72 incarichi nei dungeon: 372 incarichi facoltativi oltre alle 24 missioni principali.
 - Le 100 commissioni rapide hanno titoli e descrizioni regionali distinti; le missioni di percorso cambiano in base al tratto dominante, con fino a 100 combinazioni tra regioni e percorsi.
 - Obiettivo di durata di progetto: circa 148 ore per trama principale, secondarie, commissioni rapide e missioni di percorso; i dungeon restano fuori da questa stima. Le scelte rendono inoltre le partite successive differenti.
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe overworld dedicate, quest narrative ancora più approfondite, bilanciamento e playtest restano necessari. I nuovi dungeon ampliano il contenuto, ma il loro tempo non è ancora incluso nella stima di 123 ore.
@@ -86,4 +86,4 @@ La campagna passa da 20 a 24 capitoli. I capitoli XXI–XXIV sono un arco succes
 
 Ogni nuovo capitolo contiene dialoghi dedicati, una missione principale, un boss nominato, tre dispositivi narrativi, sei missioni secondarie di base (cinque commissioni rapide e una missione di percorso) e un bivio permanente con tre alternative. Le decisioni dei capitoli precedenti modificano introduzioni e obiettivi dei nuovi capitoli. Le nuove scelte portano il totale a 24 decisioni principali e 72 alternative scritte.
 
-I salvataggi che avevano già completato il capitolo XX sbloccano il nuovo capitolo XXI. La stima di durata della campagna è da ricalcolare con playtest: il precedente obiettivo di 123 ore non è una durata misurata e non va considerato una garanzia.
+I salvataggi che avevano già completato il capitolo XX sbloccano il nuovo capitolo XXI. La stima di durata della campagna è da ricalcolare con playtest: il nuovo obiettivo di circa 148 ore non è una durata misurata e non va considerato una garanzia.
