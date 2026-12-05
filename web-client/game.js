@@ -327,7 +327,8 @@ function collision(x,y){
   if(x<18||y<40||x>MAP_W*TILE-18||y>MAP_H*TILE-20)return true;
   const blocks=state.map==="village"?blockedVillage:blockedForest;
   const inDungeon=!!window.EclissiCampaign?.dungeonActive;
-  const blockedByTrees=!inDungeon&&blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
+  const inWorld=!!window.EclissiCampaign?.worldMapActive;
+  const blockedByTrees=!inDungeon&&!inWorld&&blocks.some(b=>x+10>b.x&&x-10<b.x+b.w&&y>b.y&&y-9<b.y+b.h);
   return blockedByTrees||(window.EclissiCampaign?.isBlocked?.(x,y)||false);
 }
 function moveHero(dt){
@@ -550,6 +551,7 @@ function drawMiniMap(){
   m.fillStyle=state.map==="forest"?"#857353":"#a88a60";
   if(state.map==="forest"){m.fillRect(0,52,160,17);m.fillRect(144,26,10,45);}
   else{m.fillRect(24,18,14,24);m.fillRect(80,18,18,24);m.fillRect(112,60,8,9);}
+  if(window.EclissiCampaign?.worldMapActive)window.EclissiCampaign.drawWorldMiniMap(m);
   m.strokeStyle="#c1b18b";m.strokeRect(1,1,158,98);
   const sx=x=>Math.max(3,Math.min(157,x/ (MAP_W*TILE)*160));
   const sy=y=>Math.max(3,Math.min(97,y/ (MAP_H*TILE)*100));
@@ -588,7 +590,7 @@ function loop(time){
     moveHero(dt);
     attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);ultimateCooldown=Math.max(0,ultimateCooldown-dt);
     hero.attack=Math.max(0,hero.attack-dt);hero.dash=Math.max(0,hero.dash-dt);hero.hurt=Math.max(0,hero.hurt-dt);hero.invuln=Math.max(0,hero.invuln-dt);
-    if(state.map==="forest")updateEnemies(dt);
+    if(state.map==="forest"||window.EclissiCampaign?.worldMapCombat)updateEnemies(dt);
     if(window.EclissiCampaign) window.EclissiCampaign.tick(dt);
     if(state.map==="village" && dummy.active){/* training dummy waits for the player's strikes */}
     uiClock+=dt;if(uiClock>.18){uiClock=0;updateUI();}
