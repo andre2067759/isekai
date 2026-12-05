@@ -217,6 +217,13 @@ function completeSide(q){
 function acceptSide(id){
  const q=quests(current).find(x=>x.id===id);
  if(!q||state.sideCompleted.includes(id)||active(id))return;
+ if(q.type==="explore")visited=new Set();
+ if(q.type==="gather")nodes.forEach(n=>{n.active=true;});
+ if(q.type==="hunt"&&!core.enemies.some(e=>e.alive)){
+  const bonus=makeEnemies(2);
+  bonus.forEach((e,i)=>{e.x=500+i*110;e.y=430;e.hp=28+current*2;e.max=e.hp;e.isSideQuest=true;e.name="Cercatore errante";});
+  core.enemies.push(...bonus);
+ }
  state.activeSideQuests.push(Object.assign({progress:0,done:false},q));save();render("missions");
  core.toast("Missione accettata: "+q.name);
 }
@@ -232,7 +239,7 @@ function onContinueGame(){
   const restored=Array.isArray(state.campaignEnemies)?state.campaignEnemies.map(e=>Object.assign({},e,e.isBoss?{pattern:e.pattern??(current%3),specialTimer:e.specialTimer??2.2,speed:e.speed??(16+(current%4)*2),touchDamage:e.touchDamage??(10+Math.floor(current/3)),attackInterval:e.attackInterval??1.2}:{})):[];
   core.enemies.splice(0,core.enemies.length,...(restored.length?restored:makeEnemies(normalCleared?0:waveSize)));
   if(normalCleared&&!bossSpawned&&mainDevices.length&&mainDevices.every(d=>!d.active))spawnBoss();
-  $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
+  $("questText").textContent=getCurrentMission();$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();
   $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
   refresh();
   if(narrative)narrative.onResume(current,mainReady);
@@ -252,6 +259,10 @@ function spawnBoss(){
  bossSpawned=true;mainReady=false;core.toast("Custode apparso: "+ch().boss+".");
  core.showDialogue([ch().bossIntro,"Osserva i suoi movimenti, alterna spada e magia e attendi il momento giusto per colpire."],"NARRATORE");
 }
+function getCurrentMission(){
+ const v=narrative&&narrative.chapterVariant?narrative.chapterVariant(current):null;
+ return v&&v.mission?v.mission:ch().mission;
+}
 function startChapter(id){
  const n=Number(id);
  if(!Number.isInteger(n)||n<1||n>20||n>Number(state.unlockedChapter||1)||(n===1&&!state.chaptersCompleted.includes(1)))return;
@@ -262,9 +273,12 @@ function startChapter(id){
  core.enemies.splice(0,core.enemies.length,...makeEnemies(waveSize));
  core.projectiles.splice(0);core.setMode("game");$("endScreen").hidden=true;$("startScreen").hidden=true;
  $("location").textContent=ch().region.toUpperCase();$("areaLabel").textContent=ch().region.toUpperCase();
- $("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(n).padStart(2,"0")+" · "+ch().title.toUpperCase();
+ const variant=narrative&&narrative.chapterVariant?narrative.chapterVariant(n):null;
+ const mission=variant&&variant.mission?variant.mission:ch().mission;
+ const intro=variant&&variant.intro?variant.intro:ch().intro;
+ $("questText").textContent=mission;$("questShort").textContent="CAPITOLO "+String(n).padStart(2,"0")+" · "+ch().title.toUpperCase();
  const echo=narrative?narrative.chapterEcho(n):[];
- core.showDialogue([ch().intro,...echo,"Il tuo obiettivo: "+ch().mission],ch().guide,()=>{if(narrative)narrative.onChapterStart(n);});
+ core.showDialogue([intro,...echo,"Il tuo obiettivo: "+mission],ch().guide,()=>{if(narrative)narrative.onChapterStart(n);});
  core.updateUI();save();render("missions");
 }
 function onChapterOneComplete(){
@@ -306,6 +320,7 @@ function finishChapter(){
 }
 function onEnemyDefeated(enemy){
  if(current<=1&&!state.chaptersCompleted.includes(1))return;
+ if(enemy&&enemy.isSideQuest){progress("hunt",1);save();return;}
  if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
  else{
   mainKills++;progress("hunt",1);
@@ -372,7 +387,8 @@ function handleInteract(){
   core.toast("Raccolto: "+node.kind+". Torna al campo artigianale.");save();return true;
  }
  if(dist(284,445)<90){
-  if(!guideTalked){guideTalked=true;progress("talk",1);core.gainXP(12);core.showDialogue(ch().guideDialogue,ch().guide);}
+  progress("talk",1);
+  if(!guideTalked){guideTalked=true;core.gainXP(12);core.showDialogue(ch().guideDialogue,ch().guide);}
   else core.showDialogue(["«Il cammino è ancora lungo. Il sigillo è il tuo prossimo obiettivo», ricorda "+ch().guide+"."],ch().guide);
   save();return true;
  }
@@ -421,7 +437,10 @@ function render(type){
  panel=type;const target=$("campaignPanelContent");if(!target)return;
  if(type==="missions"){
   const c=ch(),all=quests(current),completed=state.sideCompleted||[],active=(state.activeSideQuests||[]).filter(q=>q.chapter===current);
-  const main='<article class="main-mission-card"><div class="mission-top"><span class="mission-kind">MISSIONE PRINCIPALE</span><span class="mission-hours">~2,4 ORE</span></div><h3>'+esc(c.title)+': '+esc(c.mission)+'</h3><p>'+esc(c.intro)+'</p><div class="mission-progress"><i style="width:'+(state.chaptersCompleted.includes(current)?100:mainReady?95:0)+'%"></i></div><small>'+(state.chaptersCompleted.includes(current)?"Completata":mainReady?"Sigillo pronto: raggiungi l'altare":"Esplora la regione, segui la guida e sconfiggi il custode")+'</small></article>';
+  const variant=narrative&&narrative.chapterVariant?narrative.chapterVariant(current):null;
+  const mainMission=variant&&variant.mission?variant.mission:c.mission;
+  const mainIntro=variant&&variant.intro?variant.intro:c.intro;
+  const main='<article class="main-mission-card"><div class="mission-top"><span class="mission-kind">MISSIONE PRINCIPALE</span><span class="mission-hours">~2,4 ORE</span></div><h3>'+esc(c.title)+': '+esc(mainMission)+'</h3><p>'+esc(mainIntro)+'</p><div class="mission-progress"><i style="width:'+(state.chaptersCompleted.includes(current)?100:mainReady?95:0)+'%"></i></div><small>'+(state.chaptersCompleted.includes(current)?"Completata":mainReady?"Sigillo pronto: raggiungi l'altare":"Esplora la regione, segui la guida e sconfiggi il custode")+'</small></article>';
   const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
   const card=q=>{
    const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id),duration=q.duration||(q.kind==="quick"?"~7 MIN":q.kind==="route"?"~10 MIN":"~30 MIN");
@@ -533,6 +552,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,getCurrentMission,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
 boot();
 })();
