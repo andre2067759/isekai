@@ -29,8 +29,8 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
 - Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
 - Motore di storia ramificata con 20 decisioni permanenti e tre esiti possibili per capitolo (60 esiti scritti).
-- Mission board con 120 secondarie, 100 commissioni rapide, 20 missioni di percorso per run e sei categorie di obiettivi.
-- Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, i dialoghi dei capitoli 10, 13 e 18, il tipo di missione di percorso e il finale del capitolo 20.
+- Mission board con 120 secondarie, 100 commissioni rapide con descrizioni regionali uniche, 20 missioni di percorso per run e sei categorie di obiettivi.
+- Le decisioni modificano i tratti del protagonista, i rapporti con gli alleati, le scene e gli obiettivi principali dei capitoli successivi (2–20), il tipo di missione di percorso e l'epilogo del capitolo 20. Le scelte di un regno possono riemergere in un altro: ad esempio le mappe di Sahr influenzano Orthea, il patto di Auralis riemerge al confine, e la scelta su Ashkar ha conseguenze al Trono delle Due Lune.
 - Nelle regioni dei capitoli 1–20: tre ondate, tre dispositivi del sigillo e un custode finale.
 - Materiali e creazione di equipaggiamento da spedizione.
 - Diario, inventario, abilità, pannello capitoli e impostazioni.
