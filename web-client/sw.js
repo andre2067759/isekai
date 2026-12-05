@@ -10,7 +10,9 @@ const APP_FILES = [
   "./story.js",
   "./pwa.js",
   "./manifest.webmanifest",
-  "./assets/eclissi-icon.svg"
+  "./assets/eclissi-icon.svg",
+  "./assets/eclissi-icon-192.png",
+  "./assets/eclissi-icon-512.png"
 ];
 
 self.addEventListener("install", event => {
