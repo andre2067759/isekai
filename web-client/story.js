@@ -128,11 +128,11 @@ const microTypes=[
 {type:"technique",label:"RAPIDA · PRATICA",target:3,reward:15,duration:"~7 MIN"}
 ];
 const routeNames={
-mercy:["La mano tesa a Lyth","Il viandante da ritrovare","La voce dei discendenti","Un tetto per i quartieri","La sorgente per tutti"],
-truth:["Il diario mai aperto","La traccia fuori mappa","La firma cancellata","Il registro delle campane","Il nome sotto la sabbia"],
-unity:["Un messaggio per ogni casa","La ronda condivisa","Le copie del Codice","Il patto tra vicoli","La rotta comune"],
-secrecy:["La porta senza insegna","Il sentiero coperto","La stanza che nessuno visita","La consegna notturna","Il sigillo nascosto"],
-resolve:["La prova del sentiero","Il custode secondario","La sfida dell'archivio","La difesa del quartiere","Il duello d'addestramento"]
+mercy:"Un rifugio per chi resta",
+truth:"La traccia dimenticata",
+unity:"Il patto degli abitanti",
+secrecy:"Il passaggio invisibile",
+resolve:"La prova del custode"
 };
 const routeDescriptions={
 mercy:"Aiuta una persona della regione e scopri quale scelta può cambiare il suo destino.",
@@ -160,7 +160,7 @@ function extraQuests(chapter){
  const quick=names.map((name,i)=>Object.assign({id:"c"+chapter+"-m"+(i+1),chapter,name,desc:descriptions[i],kind:"quick"},microTypes[i]));
  const route=dominant(),idx=({mercy:0,truth:1,unity:2,secrecy:3,resolve:4,power:4,freedom:2,memory:1,nature:0,wisdom:1,sacrifice:0})[route]??2;
  const type=["talk","explore","talk","explore","hunt"][idx];
- return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[route][(chapter-1)%5],type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[route],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
+ return quick.concat([{id:"c"+chapter+"-route",chapter,name:routeNames[route]+" · "+region.region,type,label:"PERCORSO · "+route.toUpperCase(),desc:routeDescriptions[route],target:idx===4?2:1,reward:30+chapter*2,duration:"~10 MIN",kind:"route",route}]);
 }
 function prompt(chapter,after){
  if(state.storyChoices[key(chapter)]){if(after)after();return;}
