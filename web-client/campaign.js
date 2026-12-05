@@ -1,7 +1,8 @@
 (() => {
 "use strict";
 const core=window.EclissiCore;if(!core)return;
-const $=id=>document.getElementById(id),state=core.state;
+const $=id=>document.getElementById(id);
+const state=new Proxy({}, {get:(_,key)=>core.state[key],set:(_,key,value)=>(core.state[key]=value,true)});
 state.settings=Object.assign({volume:.65,particles:true,screenShake:true,autosave:true,uiScale:1,difficulty:"normal"},state.settings||{});
 state.materials=state.materials||{legno:0,minerale:0,erbe:0,cristalli:0};
 state.chaptersCompleted=Array.isArray(state.chaptersCompleted)?state.chaptersCompleted:[];
@@ -39,9 +40,35 @@ const types=[
  {type:"technique",label:"ALLENAMENTO",desc:"Usa una tecnica in combattimento {n} volte.",target:6}
 ];
 const colors=["rgba(87,130,159,.14)","rgba(107,121,165,.16)","rgba(146,116,91,.16)","rgba(128,93,136,.17)","rgba(48,126,150,.16)","rgba(66,125,94,.16)","rgba(160,115,73,.18)","rgba(90,143,169,.16)","rgba(182,143,80,.15)","rgba(91,91,144,.17)","rgba(157,157,191,.16)","rgba(51,131,144,.17)","rgba(151,87,83,.16)","rgba(53,61,103,.2)","rgba(160,87,57,.16)","rgba(109,120,165,.17)","rgba(116,93,154,.18)","rgba(152,92,122,.18)","rgba(102,96,164,.19)","rgba(207,179,128,.18)"];
+
+const palettes=[
+{ground1:"#284b46",ground2:"#315b4b",grass:"#426c56",path:"#897455",treeDark:"#244a45",tree:"#376c59",treeLight:"#59846b",enemy:"#5c9db1",enemyLight:"#a9e9ea"},
+{ground1:"#293e57",ground2:"#38536b",grass:"#54748a",path:"#9c8468",treeDark:"#263b50",tree:"#385e70",treeLight:"#6f91a0",enemy:"#8d9fc6",enemyLight:"#c9d8ef"},
+{ground1:"#4b463d",ground2:"#5b5345",grass:"#756a55",path:"#ad9671",treeDark:"#3d3c3a",tree:"#6a5947",treeLight:"#9d8865",enemy:"#8d8a9e",enemyLight:"#d6d1df"},
+{ground1:"#44384e",ground2:"#57425e",grass:"#715a76",path:"#9d816b",treeDark:"#352c41",tree:"#5a4567",treeLight:"#91739b",enemy:"#ae7dba",enemyLight:"#e1b5e7"},
+{ground1:"#244b60",ground2:"#32627a",grass:"#4b8596",path:"#ad9a79",treeDark:"#203f52",tree:"#32677a",treeLight:"#6ba2af",enemy:"#4aa8bc",enemyLight:"#b0edf0"},
+{ground1:"#26483c",ground2:"#35634c",grass:"#578365",path:"#a28b62",treeDark:"#203b30",tree:"#34634a",treeLight:"#78a77d",enemy:"#6d9876",enemyLight:"#c5e1a9"},
+{ground1:"#55483d",ground2:"#6d5845",grass:"#8b6a4d",path:"#b09a77",treeDark:"#42372f",tree:"#70533b",treeLight:"#aa8052",enemy:"#a87d59",enemyLight:"#e7c394"},
+{ground1:"#345469",ground2:"#456c82",grass:"#638da0",path:"#a79a77",treeDark:"#2d475b",tree:"#456b7a",treeLight:"#7da7ae",enemy:"#82bfd0",enemyLight:"#d8f6f0"},
+{ground1:"#65503b",ground2:"#806546",grass:"#a08456",path:"#c6a678",treeDark:"#473b32",tree:"#72563b",treeLight:"#b69a66",enemy:"#d09d5b",enemyLight:"#f6d79a"},
+{ground1:"#3f3d62",ground2:"#52517a",grass:"#73709a",path:"#a09281",treeDark:"#32314f",tree:"#514e77",treeLight:"#8783ae",enemy:"#8580c7",enemyLight:"#d0cafa"},
+{ground1:"#56576d",ground2:"#6c6d83",grass:"#9696a7",path:"#b2a48e",treeDark:"#414459",tree:"#666b84",treeLight:"#a5abc0",enemy:"#9b9db9",enemyLight:"#e1e2f4"},
+{ground1:"#255166",ground2:"#347186",grass:"#5596a2",path:"#b3a17a",treeDark:"#1f4257",tree:"#2f6d7f",treeLight:"#77b5bb",enemy:"#55b9c9",enemyLight:"#cff9ed"},
+{ground1:"#593d42",ground2:"#734b4b",grass:"#91625a",path:"#b69a78",treeDark:"#452f39",tree:"#74454a",treeLight:"#a56b65",enemy:"#b66b71",enemyLight:"#f2c0a5"},
+{ground1:"#282e4c",ground2:"#353d61",grass:"#545b82",path:"#8e806f",treeDark:"#20253c",tree:"#3f456a",treeLight:"#777da3",enemy:"#676caa",enemyLight:"#bfc8ee"},
+{ground1:"#5d382e",ground2:"#784a35",grass:"#9a6340",path:"#b28a5c",treeDark:"#472b2a",tree:"#74412f",treeLight:"#b46c42",enemy:"#c66c4e",enemyLight:"#f6c184"},
+{ground1:"#46506c",ground2:"#5d6682",grass:"#7c86a3",path:"#9d927d",treeDark:"#333c55",tree:"#5c6585",treeLight:"#929cb7",enemy:"#929bd0",enemyLight:"#d8e2ff"},
+{ground1:"#40334f",ground2:"#584369",grass:"#785c8e",path:"#a18b79",treeDark:"#30283f",tree:"#59436d",treeLight:"#9677a9",enemy:"#a487d5",enemyLight:"#e0cafa"},
+{ground1:"#52374d",ground2:"#6a4962",grass:"#8e6682",path:"#b09a85",treeDark:"#3d2c40",tree:"#6d4669",treeLight:"#a5759c",enemy:"#bf7eaa",enemyLight:"#f4c5dc"},
+{ground1:"#37365e",ground2:"#4a4778",grass:"#6d68a2",path:"#9890a5",treeDark:"#292847",tree:"#494771",treeLight:"#8984bb",enemy:"#8d7bd1",enemyLight:"#ded0ff"},
+{ground1:"#67553d",ground2:"#89734d",grass:"#b39b67",path:"#c7b28b",treeDark:"#4b4234",tree:"#837047",treeLight:"#c1a875",enemy:"#c59b5e",enemyLight:"#fff0c1"}
+];
+
 let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],visited=new Set(),guideTalked=false,saveClock=0,panel="missions";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
+function getPalette(){return palettes[current-1]||palettes[0];}
+function onNewGame(){current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];visited=new Set();guideTalked=false;}
 function sideId(c,i){return "c"+c+"-s"+(i+1);}
 function quests(c){return chapters[c-1].side.map((name,i)=>({id:sideId(c,i),chapter:c,name,type:types[i].type,label:types[i].label,desc:types[i].desc,target:types[i].target,reward:40+c*3+i*5}));}
 function save(){state.settings=state.settings||defaults;core.saveState(false);}
@@ -89,6 +116,7 @@ function startChapter(id){
  core.updateUI();save();render("missions");
 }
 function onChapterOneComplete(){
+ current=1;
  if(!state.chaptersCompleted.includes(1))state.chaptersCompleted.push(1);
  state.unlockedChapter=Math.max(2,Number(state.unlockedChapter)||1);state.campaignChapter=1;save();refresh();
  $("questText").textContent="Capitolo I completato · scegli il prossimo viaggio";
@@ -181,7 +209,7 @@ function render(type){
   const activeHtml=active.length?'<h3 class="subheading">INCARICHI ATTIVI ('+active.length+')</h3>'+active.map(q=>'<div class="side-card active"><div><span class="mission-kind">'+esc(q.label)+'</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small><div class="mini-progress"><i style="width:'+Math.min(100,q.progress/q.target*100)+'%"></i></div><small>'+q.progress+'/'+q.target+'</small></div><span class="quest-reward">+'+q.reward+' EXP</span></div>').join(""):'<p class="empty-note">Non hai ancora incarichi secondari attivi.</p>';
   const list='<h3 class="subheading">INCARICHI SECONDARI · 6 PER CAPITOLO</h3><div class="side-list">'+all.map(q=>{
    const done=completed.includes(q.id),ongoing=active.some(a=>a.id===q.id);
-   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
+   return '<article class="side-card '+(done?"done":ongoing?"active":"")+'"><div><span class="mission-kind">'+esc(q.label)+' · ~30 MIN</span><b>'+esc(q.name)+'</b><small>'+esc(q.desc.replace("{n}",q.target))+'</small></div>'+(done?'<span class="status-complete">COMPLETATA ✓</span>':ongoing?'<span class="status-active">ATTIVA</span>':current===1?'<span class="status-active">DAL CAPITOLO II</span>':'<button class="pixel-btn tiny" data-accept-side="'+q.id+'">ACCETTA</button>')+'</article>';
   }).join("")+'</div>';
   header(type,"Missioni · Capitolo "+current,c.region.toUpperCase());
   target.innerHTML=main+activeHtml+list+'<p class="hours-note">Obiettivo di completamento del capitolo: circa 5 ore tra trama, incarichi, esplorazione e attività facoltative. Le stime sono di progettazione, non misurazioni di test.</p>';
@@ -238,6 +266,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,startChapter,openPanel:open,renderPanel:render,acceptSide};
+window.EclissiCampaign={chapters,get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,startChapter,openPanel:open,renderPanel:render,acceptSide};
 boot();
 })();
