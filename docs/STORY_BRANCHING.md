@@ -70,9 +70,9 @@ In una partita sono quindi disponibili 12 incarichi facoltativi per capitolo: 24
 | Commissioni rapide | 100 | 11 h 40 min |
 | Missioni di percorso | 20 | 3 h 20 min |
 | Incarichi facoltativi nei dungeon | 60 | non ancora stimato |
-| **Totale contenuti** | **320 incarichi** | **123 ore per il piano originario + dungeon non stimati** |
+| **Totale contenuti** | **384 incarichi** | **circa 148 ore di obiettivo + dungeon non stimati** |
 
-Le 123 ore sono una stima di progettazione, non un tempo dimostrato da un playtest completo. Il sistema di bivi, gli obiettivi alternativi e le missioni di percorso aumentano anche la rigiocabilità, che non è inclusa nel totale.
+Le circa 148 ore sono una stima di progettazione, non un tempo dimostrato da un playtest completo. Il sistema di bivi, gli obiettivi alternativi e le missioni di percorso aumentano anche la rigiocabilità, che non è inclusa nel totale.
 
 ## Test da completare
 
