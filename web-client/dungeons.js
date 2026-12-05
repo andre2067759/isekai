@@ -112,8 +112,15 @@ function enter(id){
  const chapter=Number(id||game.currentChapter);
  if(chapter<1||chapter>20||chapter!==game.currentChapter){core.toast("Apri il dungeon del capitolo attivo.");return;}
  if(run&&run.active){core.toast("Sei già nel dungeon.");return;}
+ if(run&&run.paused&&run.chapter===chapter){
+  run.active=true;run.paused=false;run.walls=wallsFor(chapter);
+  core.hero.x=260;core.hero.y=620;core.hero.face=1;
+  core.enemies.splice(0,core.enemies.length,...(run.savedDungeonEnemies||[]).map(e=>({...e})));
+  core.projectiles.splice(0);core.enemyProjectiles.splice(0);core.setMode("game");setLocation();game.closePanel();
+  core.showDialogue(["Riprendi l'esplorazione di "+cfg(chapter).name+".","I sigilli riallineati e le prove già superate sono stati conservati."],"NARRATORE");save();return;
+ }
  const d=cfg(chapter),branch=branchFor(chapter),saved=core.enemies.map(e=>({...e}));
- run={active:true,chapter,branch,puzzles:[false,false,false],caches:[false,false,false],cacheCount:0,npcTalked:false,mobsDefeated:0,bossSpawned:false,bossDefeated:false,outcome:null,returnPosition:{x:core.hero.x,y:core.hero.y},savedWorldEnemies:saved,enteredAtChapter:chapter,sceneSeen:false};
+ run={active:true,paused:false,chapter,branch,puzzles:[false,false,false],caches:[false,false,false],cacheCount:0,npcTalked:false,mobsDefeated:0,bossSpawned:false,bossDefeated:false,outcome:null,returnPosition:{x:core.hero.x,y:core.hero.y},savedWorldEnemies:saved,enteredAtChapter:chapter,sceneSeen:false};
  if(branch==="resolve")run.extraTrial=true;
  if(branch==="truth")run.hiddenCache=true;
  if(branch==="unity")run.allyEcho=true;
@@ -128,23 +135,24 @@ function enter(id){
  game.closePanel();save();
 }
 function restore(saved){
- if(!saved||!saved.active){run=null;return;}
+ if(!saved){run=null;return;}
  run=saved;run.walls=wallsFor(run.chapter);
  if(!Array.isArray(run.puzzles))run.puzzles=[false,false,false];
  if(!Array.isArray(run.caches))run.caches=[false,false,false];
- core.setMode("game");setLocation();
+ if(run.active){core.setMode("game");setLocation();}
 }
 function reset(){run=null;state.dungeonState=null;}
 function exit(force){
  if(!run||!run.active)return;
  const d=cfg(run.chapter);
  const leave=()=>{
+  run.savedDungeonEnemies=core.enemies.map(e=>({...e}));
   const back=run.savedWorldEnemies||[];
   core.enemies.splice(0,core.enemies.length,...back.map(e=>({...e})));
   core.projectiles.splice(0);core.enemyProjectiles.splice(0);
   core.hero.x=90;core.hero.y=465;core.hero.face=1;
   state.x=90;state.y=465;state.map="forest";
-  run.active=false;state.dungeonState=null;
+  run.active=false;run.paused=true;state.dungeonState=snapshot();
   const loc=document.getElementById("location"),area=document.getElementById("areaLabel");
   if(loc)loc.textContent=game.chapters[game.currentChapter-1].region.toUpperCase();
   if(area)area.textContent=game.chapters[game.currentChapter-1].region.toUpperCase();
