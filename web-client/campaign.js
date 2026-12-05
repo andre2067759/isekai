@@ -146,6 +146,8 @@ function startChapter(id){
 }
 function onChapterOneComplete(){
  current=1;mainKills=0;mainReady=false;bossSpawned=false;nodes=[];visited=new Set();guideTalked=false;
+ state.companions=state.companions||[];
+ ["Leon","Elena","Sera"].forEach(name=>{if(!state.companions.includes(name))state.companions.push(name);});
  if(!state.chaptersCompleted.includes(1))state.chaptersCompleted.push(1);
  state.unlockedChapter=Math.max(2,Number(state.unlockedChapter)||1);state.campaignChapter=1;save();refresh();
  $("questText").textContent="Capitolo I completato · scegli il prossimo viaggio";
@@ -155,6 +157,8 @@ function finishChapter(){
  if(!state.chaptersCompleted.includes(finished.id))state.chaptersCompleted.push(finished.id);
  state.unlockedChapter=Math.max(Number(state.unlockedChapter)||1,Math.min(20,finished.id+1));
  state.coins=(state.coins||0)+100+finished.id*10;state.inventory.push("Reliquia · "+finished.region);
+ state.companions=state.companions||[];
+ if(finished.guide!=="Tutti gli alleati"&&!state.companions.includes(finished.guide))state.companions.push(finished.guide);
  core.logEvent("Capitolo "+finished.id+" completato: "+finished.title+".");
  core.gainXP(90+finished.id*4);core.updateUI();save();
  const last=finished.id===20;
@@ -241,7 +245,10 @@ function handleInteract(){
   if(total<3)core.showDialogue(["Il campo artigianale è pronto. Per creare un oggetto servono tre materiali qualsiasi.","Cerca i frammenti luminosi nella regione e torna qui."],"CAMPO ARTIGIANALE");
   else{
    let left=3;["legno","minerale","erbe","cristalli"].forEach(k=>{const take=Math.min(left,m[k]||0);m[k]-=take;left-=take;});
-   const item="Equipaggiamento da spedizione · "+ch().region;state.inventory.push(item);progress("craft",1);core.gainXP(20);
+   const item="Equipaggiamento da spedizione · "+ch().region;state.inventory.push(item);
+   state.equipment=state.equipment||{weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"};
+   state.equipment.accessory=item;state.maxHp+=8;state.hp=Math.min(state.maxHp,state.hp+8);
+   progress("craft",1);core.gainXP(20);
    core.showDialogue(["Hai creato: "+item+".","Ogni regione offre materiali diversi; completa gli incarichi per trovare reliquie migliori."],"ARTIGIANATO");save();
   }
   return true;
@@ -297,6 +304,10 @@ function render(type){
  }else if(type==="inventory"){
   header(type,"Inventario e materiali","BORSA DI ANDREA");
   target.innerHTML='<div class="inventory-stats"><span>MONETE <b>'+(state.coins||0)+'</b></span><span>OGGETTI <b>'+state.inventory.length+'</b></span></div><h3 class="subheading">MATERIALI</h3><div class="material-grid">'+Object.entries(state.materials).map(x=>'<div class="material-card"><b>'+esc(x[0].toUpperCase())+'</b><strong>'+x[1]+'</strong></div>').join("")+'</div><h3 class="subheading">EQUIPAGGIAMENTO E OGGETTI</h3><div class="inventory-list">'+state.inventory.map((x,i)=>'<div class="inventory-item"><span>◆</span><b>'+esc(x)+'</b><small>#'+(i+1)+'</small></div>').join("")+'</div><p class="hours-note">Raccogli materiali luminosi e visita il campo artigianale per creare oggetti da spedizione.</p>';
+ }else if(type==="companions"){
+  header(type,"Compagni di viaggio","ALLEATI E LEGAMI");
+  const people=state.companions||[];
+  target.innerHTML='<div class="campaign-summary"><b>'+people.length+'</b><span>alleati incontrati</span><p>I compagni aiutano Andrea a comprendere i regni e la storia dei sigilli. Ogni incontro aggiunge un nuovo legame al diario.</p></div><div class="companion-grid">'+(people.length?people.map((name,i)=>'<article class="companion-card"><div class="companion-avatar">'+esc(name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(name)+'</b><small>Alleato · Legame registrato</small></div><span>✦ '+(i+1)+'</span></article>').join(""):'<p class="empty-note">Non hai ancora compagni. Completa il prologo per incontrare i primi alleati.</p>')+'</div><h3 class="subheading">EQUIPAGGIAMENTO ATTUALE</h3><div class="equipment-grid">'+Object.entries(state.equipment||{}).map(([k,v])=>'<div class="equipment-slot"><small>'+esc(k.toUpperCase())+'</small><b>'+esc(v||"Vuoto")+'</b></div>').join("")+'</div>';
  }else if(type==="skills"){
   header(type,"Tecniche e attributi","CRESCITA DELLO SPADACCINO DIVINO");
   const attr=[["Vitalità",state.maxHp],["Mana",state.maxMp],["Livello",state.level],["Esperienza",state.xp],["Avversari sconfitti",state.kills||0]];
