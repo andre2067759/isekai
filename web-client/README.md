@@ -35,6 +35,7 @@ Apri `web-client/index.html` in un browser moderno. Non è richiesta una conness
 | Spada | Spazio / J | SPADA |
 | Magia | Q / K | MAGIA |
 | Scatto | Shift / L | SCATTO |
+| Fendente Invisibile (dal capitolo 19) | X | FENDENTE |
 
 ## Documentazione
 
