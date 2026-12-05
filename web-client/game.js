@@ -709,7 +709,6 @@ function loop(time){
   if(mode==="game"){
     state.mp=Math.min(state.maxMp,(Number(state.mp)||0)+4*dt);
     state.playSeconds=(Number(state.playSeconds)||0)+dt;
-    if(window.EclissiItems)window.EclissiItems.tick(dt);
   }
   if(mode==="game" && $("dialogueBox").hidden){
     moveHero(dt);
