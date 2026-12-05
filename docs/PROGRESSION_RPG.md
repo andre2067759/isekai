@@ -9,7 +9,7 @@ Andrea parte da **livello 1**, con **100 HP** e **60 MP**.
 - Ogni livello guadagnato aumenta i massimi di **8 HP** e **5 MP** e ripristina le due risorse.
 - Ogni capitolo principale completato aggiunge **8 HP massimi** e **5 MP massimi**.
 - La scelta di condividere una reliquia in un dungeon aggiunge **5 HP massimi**.
-- La creazione di un talismano può aggiungere **8 HP massimi**.
+- La creazione dell'equipaggiamento da spedizione aggiunge **8 HP massimi**, una sola volta per capitolo.
 - Il mana si rigenera a **4 MP al secondo** durante il gioco, anche nelle aree senza nemici.
 - Gli HP non hanno ancora una rigenerazione passiva né un sistema completo di pozioni curative. Alla sconfitta Andrea viene riportato a HP massimi e riprende la partita dall'area di gioco.
 
