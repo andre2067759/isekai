@@ -713,7 +713,7 @@ function loop(time){
     moveHero(dt);
     attackCooldown=Math.max(0,attackCooldown-dt);magicCooldown=Math.max(0,magicCooldown-dt);dashCooldown=Math.max(0,dashCooldown-dt);ultimateCooldown=Math.max(0,ultimateCooldown-dt);
     hero.attack=Math.max(0,hero.attack-dt);hero.dash=Math.max(0,hero.dash-dt);hero.hurt=Math.max(0,hero.hurt-dt);hero.invuln=Math.max(0,hero.invuln-dt);
-    if(state.map==="forest"||window.EclissiCampaign?.worldMapCombat)updateEnemies(dt);
+    if(state.map==="forest"||window.EclissiCampaign?.worldMapCombat||window.EclissiCampaign?.dungeonActive)updateEnemies(dt);
     if(window.EclissiCampaign) window.EclissiCampaign.tick(dt);
     if(state.map==="village" && dummy.active){/* training dummy waits for the player's strikes */}
     uiClock+=dt;if(uiClock>.18){uiClock=0;updateUI();}
