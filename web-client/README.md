@@ -8,7 +8,7 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 - 20 missioni principali con guide, minacce, custodi, introduzioni e conclusioni.
 - 20 decisioni narrative permanenti, tre alternative ciascuna, con conseguenze su tratti, legami, dialoghi successivi, missioni di percorso e finali.
 - 120 missioni secondarie, 100 commissioni rapide e 20 missioni di percorso disponibili in una singola partita: 240 incarichi facoltativi oltre alle 20 missioni principali.
-- Le missioni di percorso cambiano in base al tratto dominante: fino a 100 varianti possibili esplorando più partite.
+- Le 100 commissioni rapide hanno titoli e descrizioni regionali distinti; le missioni di percorso cambiano in base al tratto dominante, con fino a 100 combinazioni tra regioni e percorsi.
 - Obiettivo di durata di progetto: circa 123 ore (48 ore principali + 75 ore facoltative). Le scelte rendono inoltre le partite successive differenti.
 - Questa durata è una stima, non un risultato validato da 100 ore di playtest. Mappe uniche, quest narrative approfondite, bilanciamento e playtest restano necessari.
 
@@ -17,7 +17,7 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 - Esplorazione 2D pixel art con palette, landmark, props regionali con collisioni e minimappa.
 - Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e attacchi a distanza.
 - Mission board, commissioni rapide, missioni di percorso ramificate, Diario delle Scelte, inventario, abilità, compagni, atlante dei sette regni e pannello capitoli.
-- 20 bivi narrativi salvati in modo permanente, con 60 possibili esiti, legami con i personaggi e conseguenze nei capitoli 10, 13, 18 e 20.
+- 20 bivi narrativi salvati in modo permanente, con 60 possibili esiti, legami con i personaggi e conseguenze a distanza negli obiettivi e nei dialoghi dei capitoli 2–20, nei legami e nell'epilogo.
 - Incarichi secondari e commissioni rapide con progressione, XP e ricompense.
 - Raccolta di materiali e creazione di equipaggiamento.
 - Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
