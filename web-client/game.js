@@ -10,7 +10,7 @@ const defaults = {
   age: 6, level: 1, xp: 0, hp: 100, maxHp: 100, mp: 60, maxMp: 60,
   quest: 0, talkedElena: false, talkedLeon: false, trained: false, manaAwake: false,
   map: "village", x: 310, y: 465, kills: 0, sound: true, inventory: ["Coperta di lino"],
-  skill: ["Percezione del mana (latente)"], companions: [], equipment: {weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"}, log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
+  skill: ["Percezione del mana (latente)"], companions: [], equipment: {weapon:"Spada da allenamento",armor:"Abiti da viaggio",accessory:"Marchio del Primo"}, equipmentStats:{attack:0,defense:0,magic:0}, log: ["Andrea è nato a Lyth.", "Il Marchio del Primo Spadaccino è ricomparso."],
   campaignChapter: 1, unlockedChapter: 1, chaptersCompleted: [], sideCompleted: [], activeSideQuests: [],
   playSeconds: 0, coins: 25, materials: {legno: 0, minerale: 0, erbe: 0, cristalli: 0}, difficulty: "normal",
   settings: {volume: 0.65, particles: true, screenShake: true, autosave: true, uiScale: 1}
@@ -275,7 +275,7 @@ function startAttack(){
     } else toast("Sei troppo lontano o stai guardando dalla parte sbagliata.");
   } else if(state.map==="forest"){
     const enemy=enemies.find(e=>e.alive && Math.hypot(e.x-hero.x,e.y-hero.y)<88 && Math.sign(e.x-hero.x||1)===hero.face);
-    if(enemy){damageEnemy(enemy,26+state.skill.length*2);}
+    if(enemy){damageEnemy(enemy,26+state.skill.length*2+(state.equipmentStats?.attack||0));}
     else toast("Il colpo non raggiunge nessun bersaglio.");
   } else toast("La spada da allenamento è pronta. Cerca il bersaglio nel cortile.");
 }
@@ -302,7 +302,7 @@ function startUltimate(){
   state.mp-=40;ultimateCooldown=9;sfx("magic");
   const targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-hero.x,e.y-hero.y)<290);
   if(!targets.length){toast("Nessun bersaglio nel raggio del Fendente.");updateUI();return;}
-  targets.forEach(e=>damageEnemy(e,150+state.level*8));
+  targets.forEach(e=>damageEnemy(e,150+state.level*8+(state.equipmentStats?.attack||0)*2));
   hero.attack=.55;toast("FENDENTE INVISIBILE · "+targets.length+" bersagli colpiti");
   updateUI();
 }
@@ -356,7 +356,7 @@ function updateEnemies(dt){
       if(window.EclissiCore)window.EclissiCore.toast("Il custode entra nella seconda fase!");
     }
     if(d<(e.contactRange||34) && e.cool<=0 && hero.invuln<=0){
-      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
+      const incoming=(e.touchDamage||8)*(window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1)*(1-(state.equipmentStats?.defense||0));state.hp=Math.max(0,state.hp-incoming);hero.hurt=.2;hero.invuln=.7;e.cool=e.attackInterval||1.05;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
       if(state.hp===0){
@@ -383,7 +383,7 @@ function updateEnemies(dt){
   for(let i=enemyProjectiles.length-1;i>=0;i--){
     const p=enemyProjectiles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
     if(Math.hypot(hero.x-p.x,hero.y-25-p.y)<17&&hero.invuln<=0){
-      const incoming=p.damage* (window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);
+      const incoming=p.damage* (window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1)*(1-(state.equipmentStats?.defense||0));
       state.hp=Math.max(0,state.hp-incoming);hero.hurt=.18;hero.invuln=.55;sfx("hit");
       if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
       updateUI();
@@ -395,7 +395,7 @@ function updateEnemies(dt){
   for(let i=projectiles.length-1;i>=0;i--){
     const p=projectiles[i];p.x+=p.vx*dt;p.life-=dt;
     const target=enemies.find(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<22);
-    if(target){damageEnemy(target,40+state.skill.length*2);p.life=0;}
+    if(target){damageEnemy(target,40+state.skill.length*2+(state.equipmentStats?.magic||0));p.life=0;}
     if(p.life<=0||p.x<0||p.x>MAP_W*TILE)projectiles.splice(i,1);
   }
   state.mp=Math.min(state.maxMp,state.mp+4*dt);
