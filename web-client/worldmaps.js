@@ -60,7 +60,7 @@ function spawnMap(id,fromPortal=false){
  core.enemies.splice(0,core.enemies.length);core.projectiles.splice(0);core.enemyProjectiles.splice(0);
  if(type==="depth1"||type==="depth2"||type==="secret"){
   const count=type==="depth2"?4:type==="secret"?2:3;
-  for(let i=0;i<count;i++)core.enemies.push({x:390+(i%2)*360,y:260+Math.floor(i/2)*170,hp:36+r.chapter*2,max:36+r.chapter*2,alive:true,cool:0,phase:i,worldMonster:true,speed:22+r.chapter, touchDamage:6+r.chapter*.35,alertRange:260});
+  for(let i=0;i<count;i++)core.enemies.push({x:390+(i%2)*360,y:260+Math.floor(i/2)*170,hp:60+r.chapter*4,max:60+r.chapter*4,alive:true,cool:0,phase:i,worldMonster:true,name:r.mob,bodyColor:r.accent,lightColor:r.accent,speed:22+r.chapter,touchDamage:6+r.chapter*.35,attackInterval:1.05,contactRange:34,alertRange:260});
  }
  const label=r.name.toUpperCase()+" · "+mapsFor(r).find(m=>m.type===type).title.toUpperCase();
  const loc=document.getElementById("location"),area=document.getElementById("areaLabel"),quest=document.getElementById("questText");
@@ -188,6 +188,21 @@ function draw(cameraX,cameraY){
  // Region signature landmark.
  ctx.fillStyle=r.accent;ctx.fillRect(900,600,4,70);ctx.fillRect(880,620,44,5);ctx.fillRect(888,605,28,5);
  ctx.fillStyle="#fff0cc";ctx.font="11px Courier New";ctx.textAlign="left";ctx.fillText(r.name.toUpperCase()+" · "+type.toUpperCase(),cameraX+28,cameraY+34);
+ // Regional enemies and projectiles must remain visible in non-forest combat maps.
+ core.enemies.forEach(e=>{
+  if(!e.alive)return;
+  const bob=Math.sin(e.phase||0)*2,ex=e.x,ey=e.y+bob;
+  ctx.fillStyle="#10151c99";ctx.fillRect(ex-13,ey-2,26,5);
+  ctx.fillStyle=e.flash>0?"#fff4d8":(e.bodyColor||r.accent);
+  ctx.fillRect(ex-10,ey-29,20,20);ctx.fillRect(ex-14,ey-22,28,12);
+  ctx.fillStyle=e.lightColor||"#dff4e8";ctx.fillRect(ex-5,ey-22,4,4);ctx.fillRect(ex+2,ey-22,4,4);
+  ctx.fillStyle="#f1e7d2";ctx.fillRect(ex-23,ey-43,46,3);
+  ctx.fillStyle="#e58e8e";ctx.fillRect(ex-22,ey-42,44*Math.max(0,e.hp/e.max),2);
+  ctx.font="8px Courier New";ctx.textAlign="center";ctx.fillStyle="#fff0d0";
+  ctx.fillText((e.name||r.mob)+" · HP "+Math.ceil(e.hp)+"/"+e.max,ex,ey-48);
+ });
+ core.projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
+ core.enemyProjectiles.forEach(p=>{ctx.fillStyle=p.color||r.accent;ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
 }
 function drawMiniMap(m){
  if(!active())return;
