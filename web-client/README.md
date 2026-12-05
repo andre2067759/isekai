@@ -12,13 +12,13 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 ## Sistemi presenti
 
-- Esplorazione 2D pixel art con palette e landmark regionali.
-- Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e proiettili arcani/ostili.
-- Mission board, diario, inventario, abilità, compagni e pannello capitoli.
+- Esplorazione 2D pixel art con palette, landmark, props regionali con collisioni e minimappa.
+- Combattimento in tempo reale con spada, magia, scatto, custodi a due fasi e attacchi a distanza.
+- Mission board, diario, inventario, abilità, compagni, atlante dei sette regni e pannello capitoli.
 - Incarichi secondari con progressione, XP e ricompense.
 - Raccolta di materiali e creazione di equipaggiamento.
 - Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
-- Musica chiptune ed effetti sintetizzati via Web Audio.
+- Temi chiptune regionali ed effetti sintetizzati via Web Audio.
 - Salvataggio locale esportabile/importabile in JSON.
 - Controlli touch e tastiera.
 
