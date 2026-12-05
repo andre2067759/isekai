@@ -516,3 +516,19 @@ Le sei missioni secondarie del primo capitolo si sbloccano al completamento del 
 1. **Struttura narrativa:** 20 capitoli e 120 nomi di incarichi secondari definiti (sei per capitolo).
 2. **Implementazione di gioco:** registro, accesso ai capitoli, incarichi, ondate, dispositivi, boss, materiali, crafting, impostazioni e backup del salvataggio.
 3. **Da completare prima di dichiarare la campagna pronta per la pubblicazione:** mappe/dungeon unici per tutti i regni, missioni secondarie con scene e dialoghi dedicati, boss con pattern e fasi distinti, bilanciamento della progressione, test su desktop/mobile e playtest del tempo totale.
+
+
+## Nuovo livello di avventura: 20 dungeon regionali
+
+Il modulo `web-client/dungeons.js` aggiunge un dungeon narrativo per ogni capitolo della campagna. Ogni dungeon ha identità locale (nome, palette, architettura, tre prove e tre scene), un PNG con ruolo e dialogo dedicati, una creatura regionale, un boss nominativo, una reliquia e tre incarichi facoltativi. I boss usano silhouette, colori, statistiche e pattern selezionati per capitolo.
+
+Le decisioni di storia determinano il tratto dominante (misericordia, verità, unità, segretezza o risolutezza). Questo può aprire una camera segreta, aggiungere una prova o attivare un'eco alleata. Dopo il boss, il giocatore decide se condividere, studiare o sigillare la reliquia. La decisione modifica tratti, legami, inventario e flag persistenti, così i dungeon successivi possono riconoscere le scelte precedenti.
+
+Ogni dungeon propone:
+- 3 sigilli/enigmi con scene locali;
+- 3 incarichi opzionali: tre frammenti, tre creature e un incontro con il personaggio;
+- 1 boss e 1 reliquia regionale;
+- uscita con conservazione del progresso e ripresa successiva;
+- ricompense e decisioni permanenti per quel salvataggio.
+
+**Stato QA:** sintassi JavaScript controllata per `game.js`, `campaign.js`, `dungeons.js` e `story.js`. Non è ancora stato eseguito un playtest umano nel browser; collisioni, percorsi, bilanciamento, mobile e durata effettiva restano da verificare. La stima di 123 ore è un obiettivo di progetto, non una misurazione.
