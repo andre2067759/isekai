@@ -23,6 +23,7 @@ let dialogueIndex = 0;
 let dialogueAfter = null;
 let enemies = [];
 let projectiles = [];
+let enemyProjectiles = [];
 let dummy = {x: 760, y: 462, hp: 70, max: 70, active: false, defeated: false};
 let hero = {x: state.x, y: state.y, face: 1, attack: 0, dash: 0, hurt: 0, invuln: 0, walk: 0};
 let attackCooldown = 0, magicCooldown = 0, dashCooldown = 0, ultimateCooldown = 0, enemyHitClock = 0;
@@ -130,7 +131,7 @@ function newGame(){
   initAudio(); sfx("confirm");
   state=structuredClone(defaults); hero={x:310,y:465,face:1,attack:0,dash:0,hurt:0,invuln:0,walk:0};
   if(window.EclissiCampaign)window.EclissiCampaign.onNewGame();
-  enemies=[];projectiles=[];dummy={x:760,y:462,hp:70,max:70,active:false,defeated:false};
+  enemies=[];projectiles=[];enemyProjectiles=[];dummy={x:760,y:462,hp:70,max:70,active:false,defeated:false};
   $("startScreen").hidden=true; mode="game"; changeMap("village",false);
   showDialogue([
     "Il primo respiro nel nuovo mondo è leggero, quasi un sussurro. La luce di due lune lascia lentamente spazio al mattino.",
@@ -163,8 +164,8 @@ function changeMap(name,save){
       {x:690,y:500,hp:42,max:42,alive:true,cool:0,phase:1},
       {x:930,y:420,hp:42,max:42,alive:true,cool:0,phase:2}
     ];
-    projectiles=[];
-  } else { enemies=[]; projectiles=[]; }
+    projectiles=[];enemyProjectiles=[];
+  } else { enemies=[]; projectiles=[];enemyProjectiles=[]; }
   $("location").textContent=notes[name];
   $("areaLabel").textContent=notes[name];
   if(save) saveState(false);
@@ -364,6 +365,33 @@ function updateEnemies(dt){
       }
     }
   });
+  for(const e of enemies){
+    if(!e.alive||!e.isBoss)continue;
+    e.specialTimer=(e.specialTimer??2.3)-dt;
+    if(e.specialTimer<=0){
+      const dx=hero.x-e.x,dy=hero.y-(e.y-28),len=Math.hypot(dx,dy)||1;
+      const speed=(e.phaseTwo?320:230)+(e.pattern*18);
+      const baseAngle=Math.atan2(dy,dx);
+      const offsets=e.pattern===1?[-.28,0,.28]:e.pattern===2?[-.55,.55]:[0];
+      offsets.forEach(offset=>{
+        const angle=baseAngle+offset;
+        enemyProjectiles.push({x:e.x,y:e.y-28,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:2.4,damage:(e.touchDamage||10)*.65});
+      });
+      e.specialTimer=e.phaseTwo?1.55:2.65;
+    }
+  }
+  for(let i=enemyProjectiles.length-1;i>=0;i--){
+    const p=enemyProjectiles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+    if(Math.hypot(hero.x-p.x,hero.y-25-p.y)<17&&hero.invuln<=0){
+      const incoming=p.damage* (window.EclissiCampaign?window.EclissiCampaign.getDamageMultiplier():1);
+      state.hp=Math.max(0,state.hp-incoming);hero.hurt=.18;hero.invuln=.55;sfx("hit");
+      if(state.settings?.screenShake){canvas.classList.remove("impact-shake");void canvas.offsetWidth;canvas.classList.add("impact-shake");}
+      updateUI();
+      if(state.hp<=0){state.hp=state.maxHp;hero.x=90;hero.y=465;showDialogue(["Un'onda di energia ti costringe a riprendere fiato. Il custode resta nella radura.","Osserva il ritmo dei suoi colpi e scegli quando avvicinarti."],"NARRATORE",()=>updateUI());}
+      p.life=0;
+    }
+    if(p.life<=0||p.x<0||p.x>MAP_W*TILE||p.y<0||p.y>MAP_H*TILE)enemyProjectiles.splice(i,1);
+  }
   for(let i=projectiles.length-1;i>=0;i--){
     const p=projectiles[i];p.x+=p.vx*dt;p.life-=dt;
     const target=enemies.find(e=>e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<22);
@@ -487,6 +515,7 @@ function drawWorld(){
     drawAltar();
     ctx.fillStyle="#d8c690";ctx.fillRect(1195,444,8,65);ctx.fillRect(1174,455,49,6);
     enemies.forEach(e=>{if(e.alive)drawWisp(e);});
+    enemyProjectiles.forEach(p=>{ctx.fillStyle="#f1ba79";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#fff3d4";ctx.fillRect(p.x-2,p.y-2,4,4);});
     projectiles.forEach(p=>{ctx.fillStyle="#a7eaff";ctx.fillRect(p.x-5,p.y-5,10,10);ctx.fillStyle="#efffff";ctx.fillRect(p.x-2,p.y-2,4,4);});
   }else{
     villageTrees.forEach(([x,y])=>drawTree(x,y,false));
