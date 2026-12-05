@@ -14,7 +14,7 @@ RPG fantasy single-player in pixel art, pensato per browser desktop e smartphone
 
 - Esplorazione 2D pixel art con palette e landmark regionali.
 - Combattimento in tempo reale con spada, magia, scatto e nemici a ondate.
-- Mission board, diario, inventario, abilità e pannello capitoli.
+- Mission board, diario, inventario, abilità, compagni e pannello capitoli.
 - Incarichi secondari con progressione, XP e ricompense.
 - Raccolta di materiali e creazione di equipaggiamento.
 - Impostazioni: difficoltà, volume, scala UI, effetti ambientali, scosse schermo e salvataggio automatico.
