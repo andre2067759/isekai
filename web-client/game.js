@@ -182,9 +182,9 @@ function updateUI(){
   $("xpText").textContent=state.xp+"/100";
   $("levelLabel").textContent="LV "+state.level+" · "+state.age+" ANNI";
   const activeCampaign=window.EclissiCampaign;
-  if(activeCampaign && activeCampaign.currentChapter>1){
+  if(activeCampaign && (activeCampaign.currentChapter>1 || state.chaptersCompleted?.includes(1))){
     const c=activeCampaign.chapters[activeCampaign.currentChapter-1];
-    $("questText").textContent=c.mission;
+    $("questText").textContent=activeCampaign.getCurrentMission?.()||c.mission;
     $("questShort").textContent="CAPITOLO "+String(c.id).padStart(2,"0")+" · "+c.title.toUpperCase();
   }else{
     $("questText").textContent=questNames[state.quest]||"Continua il viaggio";
