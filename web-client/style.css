@@ -274,3 +274,23 @@ footer b{color:var(--gold)}
  .choice-history-list{grid-template-columns:1fr}
  .story-status-grid{grid-template-columns:1fr}
 }
+
+/* Regional story dungeons */
+.dungeon-panel{margin:18px 0;padding:16px;background:linear-gradient(145deg,#202a3d,#191f2e);border:2px solid #85759e;box-shadow:4px 4px 0 #0b0d13}
+.dungeon-kicker{font-size:8px;letter-spacing:1.5px;color:#d9bd8c;margin-bottom:8px}
+.dungeon-panel h3{margin:5px 0 9px;color:#f2dfbd;font-size:16px}
+.dungeon-panel p{font-size:10px;line-height:1.7;color:#c3cada}
+.dungeon-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.dungeon-meta span{padding:9px;background:#151d2b;border:1px solid #46536b;color:#d2d7e1;font-size:9px;line-height:1.5}
+.dungeon-meta b,.dungeon-rooms>b,.dungeon-sidequests>b{display:block;color:#d7bd8c;font-size:8px;letter-spacing:1px;margin-bottom:5px}
+.dungeon-rooms,.dungeon-sidequests{padding:10px;margin:9px 0;background:#171e2c;border:1px solid #414e65}
+.dungeon-rooms ol{margin:5px 0 0;padding-left:22px;color:#cbd2df;font-size:9px;line-height:1.9}
+.dungeon-sidequests p{margin:5px 0;color:#aebbd0}
+.dungeon-sidequests p.done{color:#9ed6a8}
+.dungeon-progress{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;color:#e3d5b9;font-size:8px}
+.dungeon-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.dungeon-outcomes button{min-height:75px;text-align:left;white-space:normal}
+.dungeon-outcomes b,.dungeon-outcomes small{display:block}
+.dungeon-outcomes b{font-size:9px;color:#f0d7a4;margin-bottom:6px}
+.dungeon-outcomes small{font-size:8px;line-height:1.5;color:#c3cada}
+@media(max-width:700px){.dungeon-meta{grid-template-columns:1fr}.dungeon-outcomes{grid-template-columns:1fr}.dungeon-progress{display:grid}}
