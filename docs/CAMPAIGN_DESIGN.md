@@ -25,7 +25,7 @@ Le sei missioni secondarie del primo capitolo sono mostrate nel registro come co
 - Esplorazione in Canvas con grafica pixel art, palette regionali e punti di interesse.
 - Movimento da tastiera e comandi touch.
 - Attacco con spada, magia a proiettile, scatto e combattimenti.
-- Progressione esperienza/livelli, HP, MP e abilità.
+- Progressione esperienza/livelli, HP, MP, compagni, equipaggiamento e abilità; il Fendente Invisibile si sblocca nel capitolo 19.
 - Mission board con missione principale e incarichi secondari accettabili.
 - Sei categorie secondarie: caccia, raccolta, legami, esplorazione, artigianato e allenamento.
 - Nelle regioni dei capitoli 2–20: tre ondate, tre dispositivi del sigillo e un custode finale.
