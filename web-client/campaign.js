@@ -152,7 +152,7 @@ const palettes=[
 ];
 palettes.forEach((p,i)=>{p.bossScale=1.65+(i%3)*.18;p.accent=p.enemyLight;});
 
-let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null;
+let current=Math.max(1,Math.min(20,Number(state.campaignChapter)||1)),mainKills=0,mainReady=false,bossSpawned=false,nodes=[],mainDevices=[],normalCleared=false,waveNo=1,waveSize=0,visited=new Set(),guideTalked=false,saveClock=0,panel="missions",narrative=null,dungeonSystem=null,worldMaps=null;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ch(){return chapters[current-1];}
 function getPalette(){return palettes[current-1]||palettes[0];}
@@ -328,6 +328,7 @@ function finishChapter(){
 }
 function onEnemyDefeated(enemy){
  if(dungeonSystem&&dungeonSystem.active&&dungeonSystem.onEnemyDefeated(enemy))return;
+ if(worldMaps&&worldMaps.active&&worldMaps.onEnemyDefeated(enemy))return;
  if(current<=1&&!state.chaptersCompleted.includes(1))return;
  if(enemy&&enemy.isSideQuest){progress("hunt",1);save();return;}
  if(enemy&&enemy.isBoss){mainReady=true;core.toast("Sigillo scoperto. Raggiungi l'altare e premi E.");}
@@ -347,6 +348,7 @@ function onEnemyDefeated(enemy){
  save();
 }
 function drawWorldOverlay(cameraX,cameraY){
+ if(worldMaps&&worldMaps.active){worldMaps.draw(cameraX,cameraY);return;}
  if(dungeonSystem&&dungeonSystem.active){dungeonSystem.draw(cameraX,cameraY);return;}
  if((current<=1&&!state.chaptersCompleted.includes(1))||state.map!=="forest")return;
  const ctx=$("gameCanvas").getContext("2d");
@@ -388,6 +390,7 @@ function drawWorldOverlay(cameraX,cameraY){
  if(state.settings.particles){for(let i=0;i<8;i++){const x=cameraX+((i*137+Math.floor(performance.now()/90))%900),y=cameraY+65+((i*71)%410);rect(x,y,2,2,"#e8d8a8aa");}}
 }
 function handleInteract(){
+ if(worldMaps&&worldMaps.active&&worldMaps.interact())return true;
  if(dungeonSystem&&dungeonSystem.active&&dungeonSystem.handleInteract())return true;
  if(current<=1&&!state.chaptersCompleted.includes(1))return false;
  const h=core.hero,dist=(x,y)=>Math.hypot(h.x-x,h.y-y);
@@ -436,6 +439,7 @@ function onAction(action){if((current>1||state.chaptersCompleted.includes(1))&&[
 function tick(dt){
  state.playSeconds=(state.playSeconds||0)+dt;
  if(dungeonSystem&&dungeonSystem.active)dungeonSystem.tick(dt);
+ if(worldMaps&&worldMaps.active)worldMaps.tick();
  if(current>1||state.chaptersCompleted.includes(1)){
   const h=core.hero,points=[[145,520],[640,245],[1000,610]];
   points.forEach((p,i)=>{if(Math.hypot(h.x-p[0],h.y-p[1])<70&&!visited.has(i)){visited.add(i);progress("explore",1);core.toast("Nuova zona esplorata.");}});
@@ -473,6 +477,7 @@ function render(type){
    return '<article class="chapter-card '+(done?"done":currentHere?"current":unlocked?"unlocked":"locked")+'"><div class="chapter-number">CAPITOLO '+String(c.id).padStart(2,"0")+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.region)+' · '+esc(c.kingdom)+'</p><small>'+esc(c.mission)+'</small>'+(c.id===1?(done?'<button class="pixel-btn tiny" data-start-chapter="1">RIGIOCA · INCARICHI</button>':'<span class="chapter-status">'+button+'</span>'):'<button class="pixel-btn tiny" data-start-chapter="'+c.id+'" '+(unlocked?"":"disabled")+'>'+button+'</button>')+'</article>';
   }).join("")+'</div>';
  }else if(type==="map"){
+  if(worldMaps){header(type,"Atlante di Eldoria","CITTÀ · VILLAGGI · DUNGEON A PIÙ LIVELLI");target.innerHTML=worldMaps.panelHTML();return;}
   const realms=[
    {name:"Lyth",tag:"La culla del Marchio",chapters:[1,2,3],desc:"Boschi, villaggi e le prime rovine del Primo."},
    {name:"Auralis",tag:"La città delle campane",chapters:[4],desc:"Ponti sospesi, quartieri e antiche risonanze."},
@@ -523,6 +528,7 @@ function applySettings(){
 }
 function resetSettings(){state.settings=Object.assign({},defaults);core.setVolume(state.settings.volume);save();render("settings");core.toast("Impostazioni ripristinate.");}
 function clickPanel(e){
+ if(worldMaps&&worldMaps.handleClick(e))return;
  if(dungeonSystem&&dungeonSystem.clickPanel(e))return;
  if(narrative&&narrative.handleClick(e))return;
  const equip=e.target.closest("[data-equip-item]");if(equip){equipItem(equip.dataset.equipItem);return;}
@@ -568,6 +574,6 @@ function boot(){
  if(current>1){$("questText").textContent=ch().mission;$("questShort").textContent="CAPITOLO "+String(current).padStart(2,"0")+" · "+ch().title.toUpperCase();}
  bind();refreshBadge();document.documentElement.style.setProperty("--ui-scale",state.settings.uiScale);core.setVolume(state.settings.volume);
 }
-window.EclissiCampaign={chapters,get dungeonActive(){return !!(dungeonSystem&&dungeonSystem.active);},saveState:save,registerDungeons(api){dungeonSystem=api;if(state.dungeonState&&state.dungeonState.active)dungeonSystem.restore(state.dungeonState);},isBlocked(x,y){return dungeonSystem?dungeonSystem.isBlocked(x,y):false},get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,getCurrentMission,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
+window.EclissiCampaign={chapters,get dungeonActive(){return !!(dungeonSystem&&dungeonSystem.active);},get worldMapActive(){return !!(worldMaps&&worldMaps.active);},get worldMapCombat(){return !!(worldMaps&&worldMaps.combatEnabled);},saveState:save,registerWorldMaps(api){worldMaps=api;worldMaps.restore();},saveState:save,registerDungeons(api){dungeonSystem=api;registerDungeons(api){dungeonSystem=api;if(state.dungeonState&&state.dungeonState.active)dungeonSystem.restore(state.dungeonState);},isBlocked(x,y){return dungeonSystem?dungeonSystem.isBlocked(x,y):false},get currentChapter(){return current;},get mainReady(){return mainReady;},getPalette,getMusicTheme:()=>regionalThemes[Math.floor((current-1)/3)%regionalThemes.length],handleInteract,onEnemyDefeated,onAction,tick,drawWorldOverlay,getDamageMultiplier:damageMultiplier,onChapterOneComplete,onNewGame,onContinueGame,startChapter,openPanel:open,closePanel(){$("campaignPanel").hidden=true;},renderPanel:render,acceptSide,getCurrentMission,registerNarrative(api){narrative=api;if(narrative&&narrative.initialize)narrative.initialize();}};
 boot();
 })();
