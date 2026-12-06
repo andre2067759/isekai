@@ -30,6 +30,14 @@ Il capitolo XXXII contiene la decisione conclusiva. I salvataggi che avevano gi�
 - Entrate dei boss con overlay cinematico pixel-art, anelli luminosi, particelle e titolo del custode.
 - Gli archetipi vengono riutilizzati tra i boss: non sono 32 intelligenze artificiali completamente indipendenti.
 
+## Revisione visiva e audio
+
+- Interfaccia ridisegnata con gerarchia più chiara, pannelli leggibili, contrasti migliori e pulsanti coerenti.
+- Layout touch riorganizzato: D-pad più ampio, sei azioni in griglia a tre colonne, aree di pressione più grandi e feedback al tocco.
+- Layout dedicato all'orientamento orizzontale su schermi piccoli.
+- Nuova musica ambientale originale generata con Web Audio, con armonie differenti per villaggio e foresta; effetti sonori meno aggressivi.
+- La musica parte dopo l'attivazione audio da parte del giocatore, in rispetto alle regole dei browser mobili.
+
 ## Sistemi presenti
 
 - Esplorazione 2D pixel art con palette, landmark, props regionali, collisioni e minimappa.
