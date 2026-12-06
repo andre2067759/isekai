@@ -3,11 +3,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const saveManager = require("../save.js");
 
 const root = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(root, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const jsFiles = ["game.js", "campaign.js", "dungeons.js", "worldmaps.js", "story.js", "items.js", "pwa.js", "sw.js"];
+const jsFiles = ["save.js", "game.js", "campaign.js", "dungeons.js", "worldmaps.js", "story.js", "items.js", "pwa.js", "sw.js"]
 
 for (const file of jsFiles) {
   new vm.Script(read(file), { filename: file });
@@ -23,7 +24,7 @@ assert.ok(html.includes('rel="manifest"'), "PWA manifest is not linked");
 assert.ok(html.includes('id="installBtn"'), "Install button is missing");
 assert.ok((css.match(/{/g) || []).length === (css.match(/}/g) || []).length, "CSS braces are unbalanced");
 
-const expectedScripts = ["game.js", "campaign.js", "dungeons.js", "worldmaps.js", "story.js", "items.js", "pwa.js"];
+const expectedScripts = ["save.js", "game.js", "campaign.js", "dungeons.js", "worldmaps.js", "story.js", "items.js", "pwa.js"]
 const loadedScripts = [...html.matchAll(/<script src="\.\/([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(loadedScripts, expectedScripts, "Script load order has changed");
 for (const asset of [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map(match => match[1])) {
@@ -97,11 +98,41 @@ assert.ok(css.includes("@media(orientation:landscape)"), "Landscape phone layout
 assert.ok(game.includes("Original ambient score"), "Original ambient soundtrack is missing");
 assert.ok(game.includes("function initAudio()"), "Audio initialization is missing");
 assert.ok(game.includes('if(mode!=="game" || !$("dialogueBox").hidden) return;'), "Actions must be blocked outside active gameplay");
+assert.ok(game.includes("function pauseGame()") && game.includes("function resumeGame()"), "Pause and resume controls are missing");
+assert.ok(html.includes('id="pauseScreen"') && html.includes('id="pauseBtn"'), "Accessible pause UI is missing");
+assert.ok(game.includes("window.EclissiSave.load") && game.includes("window.EclissiSave.write"), "Versioned save manager is not connected");
+assert.ok(sw.includes('"./save.js"') && sw.includes("eclissi-shell-v3"), "Updated save manager is not precached");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
 assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");
 
-console.log("OK HTML, CSS, PWA manifest and cached assets");
+const saveDefaults = {
+  age:6,level:1,xp:0,hp:100,maxHp:100,mp:60,maxMp:60,inventory:[],
+  settings:{volume:.65,uiScale:1,difficulty:"normal",particles:true,screenShake:true,autosave:true},
+  equipment:{weapon:"Spada",armor:"Abiti",accessory:"Marchio"},
+  equipmentStats:{attack:0,magic:0,defense:0},
+  materials:{legno:0,minerale:0,erbe:0,cristalli:0},map:"village",chaptersCompleted:[]
+};
+const memory=new Map();
+const storage={getItem:key=>memory.has(key)?memory.get(key):null,setItem:(key,value)=>memory.set(key,String(value))};
+assert.equal(saveManager.write(storage,"save",{...saveDefaults,level:2,inventory:["Pozione curativa"]}),true);
+assert.equal(saveManager.write(storage,"save",{...saveDefaults,level:3,inventory:["Tonico lunare"]}),true);
+assert.equal(JSON.parse(storage.getItem("save-backup")).level,2,"Previous save should be preserved as backup");
+storage.setItem("save","{file corrotto");
+const restored=saveManager.load(storage,"save",saveDefaults,{maxLevel:100});
+assert.equal(restored.recovered,true,"Corrupt primary save should recover from backup");
+assert.equal(restored.state.level,2,"Backup level should be restored");
+assert.ok(Array.isArray(saveManager.normalize({...saveDefaults,worldMapVisited:["world:lyth:city"]},saveDefaults).worldMapVisited),"Dynamic exploration arrays should survive save loading");
+assert.equal(saveManager.hasSave(storage,"save"),true,"A valid backup should keep Continue available");
+const normalized=saveManager.normalize({...saveDefaults,level:999,hp:500000,settings:{volume:8,uiScale:9}},saveDefaults,{maxLevel:100});
+assert.equal(normalized.level,100,"Save normalization should clamp player level");
+assert.equal(normalized.hp,normalized.maxHp,"Save normalization should clamp health");
+assert.equal(normalized.settings.volume,1,"Save normalization should clamp volume");
+assert.equal(normalized.settings.uiScale,1.3,"Save normalization should clamp UI scale");
+assert.throws(()=>saveManager.validateImport("{not json"),"Invalid imports should be rejected");
+assert.equal(saveManager.validateImport(JSON.stringify({...saveDefaults,level:4})).level,4,"Valid save import should be accepted");
+
+console.log("OK HTML, CSS, PWA manifest, cached assets, pause and save recovery");
 console.log("OK campaign data: 32 chapters, 32 decisions, 32 dungeons, 26 regional profiles");
 console.log("OK combat, regional map rendering, stat display, PWA, alchemy, recovery and Windows launcher");
 console.log("OK repository scan: no excluded-game references.");

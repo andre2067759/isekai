@@ -60,48 +60,19 @@ const blockedVillage = [
 ];
 const blockedForest = forestTrees.map(([x,y])=>({x:x*TILE+2,y:y*TILE+4,w:28,h:28}));
 function loadState(){
-  try {
-    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if(!saved || typeof saved !== "object" || Array.isArray(saved)) return structuredClone(defaults);
-    const loaded = {...structuredClone(defaults), ...saved};
-    const safeArray = (value, fallback) => Array.isArray(value) ? value.filter(x => typeof x === "string") : [...fallback];
-    loaded.inventory = safeArray(saved.inventory, defaults.inventory);
-    loaded.skill = [...new Set(safeArray(saved.skill, defaults.skill))];
-    loaded.log = safeArray(saved.log, defaults.log).slice(0, 40);
-    loaded.companions = safeArray(saved.companions, defaults.companions);
-    loaded.chaptersCompleted = Array.isArray(saved.chaptersCompleted) ? saved.chaptersCompleted.filter(Number.isInteger) : [];
-    loaded.sideCompleted = safeArray(saved.sideCompleted, []);
-    loaded.activeSideQuests = Array.isArray(saved.activeSideQuests) ? saved.activeSideQuests.filter(q => q && typeof q === "object") : [];
-    loaded.storyFlags = safeArray(saved.storyFlags, []);
-    loaded.level = Math.max(1, Math.min(MAX_LEVEL, Math.floor(Number(saved.level) || 1)));
-    loaded.xp = Math.max(0, Number(saved.xp) || 0);
-    loaded.maxHp = Math.max(1, Number(saved.maxHp) || defaults.maxHp);
-    loaded.maxMp = Math.max(1, Number(saved.maxMp) || defaults.maxMp);
-    loaded.hp = Math.max(0, Math.min(loaded.maxHp, Number(saved.hp ?? loaded.maxHp) || 0));
-    loaded.mp = Math.max(0, Math.min(loaded.maxMp, Number(saved.mp ?? loaded.maxMp) || 0));
-    loaded.x = Number.isFinite(Number(saved.x)) ? Number(saved.x) : defaults.x;
-    loaded.y = Number.isFinite(Number(saved.y)) ? Number(saved.y) : defaults.y;
-    loaded.settings = {...defaults.settings, ...(saved.settings && typeof saved.settings === "object" ? saved.settings : {})};
-    loaded.settings.volume = Math.max(0, Math.min(1, Number(loaded.settings.volume) || 0));
-    loaded.settings.uiScale = Math.max(.8, Math.min(1.3, Number(loaded.settings.uiScale) || 1));
-    loaded.settings.difficulty = ["story","normal","hard"].includes(loaded.settings.difficulty) ? loaded.settings.difficulty : "normal";
-    loaded.equipment = {...defaults.equipment, ...(saved.equipment && typeof saved.equipment === "object" ? saved.equipment : {})};
-    loaded.equipmentStats = {...defaults.equipmentStats, ...(saved.equipmentStats && typeof saved.equipmentStats === "object" ? saved.equipmentStats : {})};
-    loaded.equipmentStats.attack = Math.max(0, Math.min(68, Number(loaded.equipmentStats.attack) || 0));
-    loaded.equipmentStats.magic = Math.max(0, Math.min(68, Number(loaded.equipmentStats.magic) || 0));
-    loaded.equipmentStats.defense = Math.max(0, Math.min(.5, Number(loaded.equipmentStats.defense) || 0));
-    loaded.materials = {...defaults.materials, ...(saved.materials && typeof saved.materials === "object" ? saved.materials : {})};
-    if(loaded.level >= MAX_LEVEL) loaded.xp = 0;
-    else loaded.xp = Math.min(loaded.xp, xpForNextLevel(loaded.level) - 1);
-    return loaded;
-  } catch {
-    return structuredClone(defaults);
-  }
+  const result=window.EclissiSave.load(localStorage,SAVE_KEY,defaults,{maxLevel:MAX_LEVEL,xpForNextLevel});
+  if(result.recovered)setTimeout(()=>toast("Salvataggio principale danneggiato: recuperata la copia di sicurezza."),350);
+  return result.state;
 }
 function saveState(showToast){
-  state.x = hero.x; state.y = hero.y; state.sound = soundEnabled;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); $("saveBtn").textContent = "SALVATO"; if(showToast) toast("Partita salvata su questo dispositivo."); setTimeout(()=>{$("saveBtn").textContent="SALVA";},900); }
-  catch { toast("Impossibile salvare: memoria del browser non disponibile."); }
+  state.x=hero.x;state.y=hero.y;state.sound=soundEnabled;
+  const ok=window.EclissiSave.write(localStorage,SAVE_KEY,state);
+  const button=$("saveBtn");
+  if(ok){
+    if(button)button.textContent="SALVATO";
+    if(showToast)toast("Partita salvata su questo dispositivo.");
+    setTimeout(()=>{if(button)button.textContent="SALVA";},900);
+  }else toast("Impossibile salvare: memoria del browser piena o non disponibile.");
 }
 function logEvent(text){ state.log.unshift(text); state.log=state.log.slice(0,8); }
 function toast(text){
@@ -192,8 +163,8 @@ function nextDialogue(){
   }
 }
 function setPlaying(){
-  $("startScreen").hidden=true; $("endScreen").hidden=true;
-  mode="game"; hero.x=state.x; hero.y=state.y; changeMap(state.map,false);
+  $("startScreen").hidden=true; $("endScreen").hidden=true; $("pauseScreen").hidden=true;
+  mode="game"; $("pauseBtn").hidden=false; hero.x=state.x; hero.y=state.y; changeMap(state.map,false);
   $("location").textContent=notes[state.map]||notes.village;
   updateUI(); saveState(false);
 }
@@ -202,7 +173,7 @@ function newGame(){
   state=structuredClone(defaults); hero={x:310,y:465,face:1,attack:0,dash:0,hurt:0,invuln:0,walk:0};
   if(window.EclissiCampaign)window.EclissiCampaign.onNewGame();
   enemies=[];projectiles=[];enemyProjectiles=[];dummy={x:760,y:462,hp:70,max:70,active:false,defeated:false};
-  $("startScreen").hidden=true; mode="game"; changeMap("village",false);
+  $("startScreen").hidden=true; $("pauseScreen").hidden=true; $("pauseBtn").hidden=false; mode="game"; changeMap("village",false);
   showDialogue([
     "Il primo respiro nel nuovo mondo è leggero, quasi un sussurro. La luce di due lune lascia lentamente spazio al mattino.",
     "Nella piccola casa di pietra del Villaggio di Lyth, Elena stringe al petto il suo bambino. Accanto a lei, Leon, il fabbro, non riesce a distogliere lo sguardo.",
@@ -743,7 +714,7 @@ function drawTitleBackdrop(time){
 function draw(time){
   ctx.imageSmoothingEnabled=false;
   if(mode==="title"){drawTitleBackdrop(time);}
-  else if(mode==="game"||mode==="ending"){drawWorld();drawCinematic(time);}
+  else if(mode==="game"||mode==="ending"||mode==="paused"){drawWorld();drawCinematic(time);}
   else {drawTitleBackdrop(time);}
 }
 function loop(time){
@@ -765,6 +736,25 @@ function loop(time){
   draw(time);
   requestAnimationFrame(loop);
 }
+function pauseGame(){
+  if(mode!=="game" || !$("dialogueBox").hidden)return false;
+  keys.clear();saveState(false);mode="paused";
+  $("pauseBtn").hidden=true;$("pauseScreen").hidden=false;
+  if(soundEnabled&&audioContext)audioContext.suspend();
+  return true;
+}
+function resumeGame(){
+  if(mode!=="paused")return false;
+  $("pauseScreen").hidden=true;mode="game";$("pauseBtn").hidden=false;
+  if(soundEnabled)initAudio();
+  return true;
+}
+function returnToTitle(){
+  if(mode!=="paused")return false;
+  saveState(false);$("pauseScreen").hidden=true;$("startScreen").hidden=false;
+  $("pauseBtn").hidden=true;$("continueBtn").hidden=false;$("location").textContent="Schermata del titolo";mode="title";
+  return true;
+}
 function startAction(action){
   if(mode!=="game" || !$("dialogueBox").hidden) return;
   if(action==="attack")startAttack();
@@ -779,7 +769,8 @@ window.addEventListener("keydown",e=>{
   const k=e.key.toLowerCase();
   if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();
   if(k==="enter" && !$("dialogueBox").hidden){nextDialogue();return;}
-  if(k==="escape" && mode==="game") {showDialogue(["La partita viene salvata automaticamente. Puoi continuare quando vuoi."],"PAUSA");return;}
+  if(k==="escape" && mode==="paused"){e.preventDefault();resumeGame();return;}
+  if(k==="escape" && mode==="game" && $("dialogueBox").hidden){e.preventDefault();pauseGame();return;}
   if(mode!=="game"||!$("dialogueBox").hidden)return;
   keys.add(k);
   if(k===" "||k==="j")startAction("attack");
@@ -796,6 +787,10 @@ $("continueBtn").addEventListener("click",continueGame);
 $("nextDialogue").addEventListener("click",nextDialogue);
 $("soundBtn").addEventListener("click",toggleSound);
 $("saveBtn").addEventListener("click",()=>saveState(true));
+$("pauseBtn").addEventListener("click",pauseGame);
+$("pauseResumeBtn").addEventListener("click",resumeGame);
+$("pauseSaveBtn").addEventListener("click",()=>saveState(true));
+$("pauseTitleBtn").addEventListener("click",returnToTitle);
 $("helpBtn").addEventListener("click",()=>showDialogue([
   "MOVIMENTO: WASD oppure FRECCE DIREZIONALI.",
   "INTERAZIONE: E. SPADA: SPAZIO oppure J. MAGIA: Q. SCATTO: SHIFT. FENDENTE (dopo averlo appreso): X. OGGETTO RAPIDO: R.",
@@ -803,8 +798,8 @@ $("helpBtn").addEventListener("click",()=>showDialogue([
   "ATLANTE: apri il menu ATLANTE per raggiungere città e villaggi già sbloccati. Nei dungeon sconfiggi tutte le creature del primo livello per aprire la discesa; cerca i passaggi segreti premendo E vicino ai simboli nascosti.",
   "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
 ],"COMANDI"));
-$("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;mode="title";$("location").textContent="Schermata del titolo";});
-$("keepPlayingBtn").addEventListener("click",()=>{$("endScreen").hidden=true;mode="game";});
+$("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;$("pauseBtn").hidden=true;$("continueBtn").hidden=!window.EclissiSave.hasSave(localStorage,SAVE_KEY);mode="title";$("location").textContent="Schermata del titolo";});
+$("keepPlayingBtn").addEventListener("click",()=>{$("endScreen").hidden=true;mode="game";$("pauseBtn").hidden=false;});
 document.querySelectorAll("[data-hold]").forEach(btn=>{
   const k=btn.dataset.hold;
   btn.addEventListener("pointerdown",e=>{e.preventDefault();btn.setPointerCapture?.(e.pointerId);keys.add(k);});
@@ -813,7 +808,7 @@ document.querySelectorAll("[data-hold]").forEach(btn=>{
 document.querySelectorAll("[data-tap]").forEach(btn=>btn.addEventListener("pointerdown",e=>{e.preventDefault();startAction(btn.dataset.tap);}));
 $("dialogueBox").hidden=true;
 $("endScreen").hidden=true;
-$("continueBtn").hidden=!localStorage.getItem(SAVE_KEY);
+$("continueBtn").hidden=!window.EclissiSave.hasSave(localStorage,SAVE_KEY);
 $("soundBtn").textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";
 updateUI();
 window.EclissiCore = {
@@ -822,6 +817,7 @@ window.EclissiCore = {
   showDialogue, logEvent, gainXP, updateUI, saveState, changeMap, toast, sfx, playCinematic, getBattleStats, xpForNextLevel,
   setSound(value){soundEnabled=!!value;state.sound=soundEnabled;if(soundEnabled)initAudio();else if(audioContext)audioContext.suspend();const b=$("soundBtn");if(b)b.textContent=soundEnabled?"♫ AUDIO ON":"♫ AUDIO OFF";},
   setVolume(value){masterVolume=Math.max(0,Math.min(1,Number(value)));state.settings=state.settings||{};state.settings.volume=masterVolume;},
+  pauseGame, resumeGame,
   get notes(){return notes;}, get questNames(){return questNames;}
 };
 requestAnimationFrame(loop);

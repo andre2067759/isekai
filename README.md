@@ -16,7 +16,7 @@ Apri [web-client](web-client/) per la versione browser e consulta il suo [README
 - **32 dungeon**, **26 profili regionali** e boss con archetipi e seconda fase.
 - Missioni principali, secondarie, commissioni, missioni di percorso e missioni personali dei compagni.
 - Esplorazione in tempo reale, combattimento con spada, magia, scatto e Fendente Invisibile.
-- Diario delle scelte, legami, inventario, abilità, equipaggiamento, atlante e salvataggi locali.
+- Diario delle scelte, legami, inventario, abilità, equipaggiamento, atlante, pausa e salvataggi locali con copia di sicurezza.
 - PWA installabile, con cache offline dei file principali dopo il primo caricamento online.
 
 I conteggi descrivono i contenuti registrati nei dati di gioco. La durata, il bilanciamento e tutti i percorsi narrativi richiedono ancora playtest completi.
@@ -35,4 +35,4 @@ L'APK Android viene costruito automaticamente da GitHub Actions a ogni aggiornam
 
 ## Stato
 
-Progetto in sviluppo. I controlli statici e la compilazione degli script non sostituiscono il collaudo nel browser su dispositivi reali. Non è ancora una release definitiva.
+**ECLISSI 1.0.0 — edizione completa.** La release consolida la campagna, il combattimento, la progressione, l'interfaccia touch, la pausa, i salvataggi con copia di sicurezza e il pacchetto Android offline. I controlli automatici e la compilazione Android verificano il progetto, ma non sostituiscono il collaudo manuale su browser e dispositivi reali.
