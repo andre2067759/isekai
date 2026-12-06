@@ -63,6 +63,7 @@ assert.equal(sectionCount(worldmaps, "const R=[", "];", /\{id:"/g), 26, "Regiona
 
 const game = read("game.js");
 assert.ok(game.includes("const MAX_LEVEL = 100"), "Level cap missing");
+assert.ok(/const clamp\s*=/.test(game), "World renderer and dash movement need a defined clamp helper");
 assert.ok(game.includes("function getBattleStats()"), "Battle stat calculator missing");
 assert.ok(game.includes("window.EclissiCampaign?.worldMapCombat"), "Regional melee path missing");
 assert.ok(game.includes("window.EclissiCampaign?.dungeonActive)updateEnemies(dt)"), "Dungeon enemy update loop is missing");
@@ -101,7 +102,7 @@ assert.ok(game.includes('if(mode!=="game" || !$("dialogueBox").hidden) return;')
 assert.ok(game.includes("function pauseGame()") && game.includes("function resumeGame()"), "Pause and resume controls are missing");
 assert.ok(html.includes('id="pauseScreen"') && html.includes('id="pauseBtn"'), "Accessible pause UI is missing");
 assert.ok(game.includes("window.EclissiSave.load") && game.includes("window.EclissiSave.write"), "Versioned save manager is not connected");
-assert.ok(sw.includes('"./save.js"') && sw.includes("eclissi-shell-v3"), "Updated save manager is not precached");
+assert.ok(sw.includes('"./save.js"') && sw.includes("eclissi-shell-v4"), "Updated save manager is not precached");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
 assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");

@@ -2,6 +2,10 @@
 
 RPG fantasy single-player in pixel art per browser desktop e smartphone. Il protagonista è Andrea, rinato nel Villaggio di Lyth con il Marchio del Primo Spadaccino.
 
+## ECLISSI 1.0.1 · Correzione di avvio
+
+La versione 1.0.1 risolve il problema che poteva lasciare visibile lo sfondo del titolo al posto del villaggio. Dopo aver scaricato il pacchetto aggiornato e riavviato il server locale, Andrea e i personaggi del villaggio vengono disegnati correttamente. La cache PWA è stata aggiornata.
+
 ## Campagna aggiornata
 
 - **32 capitoli principali**, dal risveglio del Marchio fino al Cuore Senza Confini.
