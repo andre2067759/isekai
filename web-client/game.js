@@ -535,14 +535,31 @@ function drawPixelPerson(x,y,palette,frame,face){
 }
 function drawHero(){
   const palette={coat:"#49396b",coatDark:"#26233e",skin:"#e9bd9c",hair:"#10111d",eye:"#66d5f3",trim:"#bda0e8"};
-  drawPixelPerson(hero.x,hero.y,palette,Math.floor(hero.walk)%2,hero.face);
+  const moving=Math.floor(hero.walk)%2;
+  ctx.save();
+  const aura=ctx.createRadialGradient(hero.x,hero.y-18,3,hero.x,hero.y-18,39);
+  aura.addColorStop(0,"#a98be52b");aura.addColorStop(1,"#a98be500");
+  ctx.fillStyle=aura;ctx.beginPath();ctx.ellipse(hero.x,hero.y-17,39,43,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  drawPixelPerson(hero.x,hero.y,palette,moving,hero.face);
+  ctx.fillStyle="#6e5797";ctx.fillRect(hero.x-10,hero.y-29,2,12);ctx.fillRect(hero.x+8,hero.y-29,2,12);
+  ctx.fillStyle="#d0b4f4";ctx.fillRect(hero.x-8,hero.y-32,4,2);ctx.fillRect(hero.x+4,hero.y-32,4,2);
+  ctx.fillStyle="#11101d";ctx.fillRect(hero.x+hero.face*8,hero.y-15,3,4);
+  ctx.fillStyle="#9de9ff";ctx.fillRect(hero.x+hero.face*8,hero.y-15,2,2);
+  ctx.fillStyle="#d8d2e8";ctx.fillRect(hero.x-13,hero.y-25,3,10);
+  ctx.fillStyle="#765f9e";ctx.fillRect(hero.x-14,hero.y-27,5,3);
   ctx.fillStyle="#b49ae8";ctx.fillRect(hero.x-2,hero.y-23,4,4);
   if(hero.attack>0){
+    ctx.save();ctx.shadowColor="#8bdfff";ctx.shadowBlur=12;
     ctx.strokeStyle="#d8efff";ctx.lineWidth=4;ctx.beginPath();
     ctx.arc(hero.x+hero.face*19,hero.y-29,29,hero.face>0?-1.35:-1.8,hero.face>0?.55:2.1,hero.face<0);ctx.stroke();
     ctx.fillStyle="#f1e9d4";ctx.fillRect(hero.x+hero.face*22-2,hero.y-54,4,26);
+    ctx.restore();
   }
-  if(hero.dash>0){ctx.fillStyle="#bba0e6aa";ctx.fillRect(hero.x-24,hero.y-24,12,22);ctx.fillRect(hero.x-43,hero.y-18,10,16);}
+  if(hero.dash>0){
+    ctx.save();ctx.globalAlpha=.72;ctx.fillStyle="#bba0e6";ctx.fillRect(hero.x-24,hero.y-24,12,22);
+    ctx.globalAlpha=.42;ctx.fillRect(hero.x-43,hero.y-18,10,16);ctx.restore();
+  }
 }
 function drawNpc(npc){
   const palettes={
@@ -672,6 +689,21 @@ function drawWorld(){
   ctx.restore();
   const grad=ctx.createLinearGradient(0,0,0,VIEW_H);grad.addColorStop(0,"#101a2800");grad.addColorStop(1,"#070b1580");
   ctx.fillStyle=grad;ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  // Slow drifting motes and a restrained vignette add depth to both regions.
+  const ambience=performance.now()/1000,forestMood=state.map==="forest";
+  ctx.save();
+  for(let i=0;i<22;i++){
+    const px=((i*97+Math.sin(ambience*.23+i*2.1)*25+ambience*(forestMood?5:2))%VIEW_W+VIEW_W)%VIEW_W;
+    const py=((i*53+Math.cos(ambience*.19+i*1.7)*19-ambience*(forestMood?3:1))%VIEW_H+VIEW_H)%VIEW_H;
+    const alpha=.18+.22*(.5+.5*Math.sin(ambience*1.4+i));
+    ctx.globalAlpha=alpha;ctx.fillStyle=forestMood?"#a8e7d2":"#f4d7a2";
+    ctx.fillRect(Math.floor(px),Math.floor(py),2,2);
+  }
+  ctx.globalAlpha=1;
+  const vignette=ctx.createRadialGradient(VIEW_W/2,VIEW_H/2,VIEW_H*.2,VIEW_W/2,VIEW_H/2,VIEW_W*.72);
+  vignette.addColorStop(0,"#05091700");vignette.addColorStop(1,"#05091755");
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  ctx.restore();
   drawMiniMap();
 }
 function drawMiniMap(){
