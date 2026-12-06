@@ -7,6 +7,7 @@ const miniCanvas = $("miniMap");
 const miniCtx = miniCanvas ? miniCanvas.getContext("2d") : null;
 ctx.imageSmoothingEnabled = false;
 const VIEW_W = 960, VIEW_H = 540, TILE = 32, MAP_W = 40, MAP_H = 24;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const SAVE_KEY = "eclissi-pixel-save-v1";
 const MAX_LEVEL = 100;
 const defaults = {
