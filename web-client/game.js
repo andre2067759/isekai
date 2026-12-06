@@ -766,6 +766,7 @@ function loop(time){
   requestAnimationFrame(loop);
 }
 function startAction(action){
+  if(mode!=="game" || !$("dialogueBox").hidden) return;
   if(action==="attack")startAttack();
   else if(action==="magic")castMagic();
   else if(action==="dash")dash();
