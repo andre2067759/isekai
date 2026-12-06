@@ -92,6 +92,11 @@ assert.ok(androidMain.includes("WebViewAssetLoader"), "Android app does not serv
 assert.ok(androidMain.includes("appassets.androidplatform.net/assets/index.html"), "Android app entry point is missing");
 assert.ok(read("pwa.js").includes("window.EclissiAndroid"), "Native Android app detection is missing");
 assert.ok(read("index.html").includes('data-tap="item"'), "Touch quick-item control is missing");
+assert.ok(css.includes(".touch-actions button{min-height:44px"), "Small-screen touch targets must be at least 44px tall");
+assert.ok(css.includes("@media(orientation:landscape)"), "Landscape phone layout is missing");
+assert.ok(game.includes("Original ambient score"), "Original ambient soundtrack is missing");
+assert.ok(game.includes("function initAudio()"), "Audio initialization is missing");
+assert.ok(game.includes('if(mode!=="game" || !$("dialogueBox").hidden) return;'), "Actions must be blocked outside active gameplay");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
 assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");
