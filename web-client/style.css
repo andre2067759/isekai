@@ -421,3 +421,15 @@ footer{font-family:inherit;letter-spacing:.7px}
  .touch-actions button{min-height:44px}footer{padding-top:7px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Release 1.0.0: pause overlay and save-recovery feedback */
+.title-version{display:block;margin-top:12px;color:#aab8cf;font-size:9px;letter-spacing:1.6px}
+.pause-overlay{z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,9,18,.78);backdrop-filter:blur(8px)}
+.pause-card{width:min(410px,92%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:27px 24px;border:1px solid #b8a4d5;border-radius:18px;background:linear-gradient(155deg,#26334e,#101827);box-shadow:0 24px 70px #000c,inset 0 0 0 1px #ffffff12;text-align:center}
+.pause-card .overline{margin:0;color:#d9c49b;font-size:9px;letter-spacing:2px}
+.pause-card h2{margin:0;color:#fff0d4;font:700 36px Georgia,serif;letter-spacing:5px}
+.pause-card p:not(.overline){margin:0 0 5px;color:#c5cfdf;font:14px/1.65 Georgia,serif}
+.pause-card button{width:100%;min-height:44px}
+.pause-card small{margin-top:3px;color:#9eabc0;font-size:9px}
+@media(max-width:700px){.pause-card{padding:21px 16px}.pause-card h2{font-size:30px}.pause-card p:not(.overline){font-size:12px}}

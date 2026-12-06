@@ -1,7 +1,8 @@
-const CACHE_NAME = "eclissi-shell-v2";
+const CACHE_NAME = "eclissi-shell-v3";
 const APP_FILES = [
   "./",
   "./index.html",
+  "./save.js",
   "./style.css",
   "./game.js",
   "./campaign.js",

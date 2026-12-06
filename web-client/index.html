@@ -22,6 +22,7 @@
       <div class="header-actions">
         <button id="soundBtn" class="pixel-btn small" type="button" aria-label="Attiva o disattiva audio">♫ AUDIO ON</button>
         <button id="saveBtn" class="pixel-btn small" type="button">SALVA</button>
+        <button id="pauseBtn" class="pixel-btn small" type="button" aria-label="Metti in pausa la partita" hidden>PAUSA</button>
         <button id="installBtn" class="pixel-btn small install-btn" type="button" aria-label="Installa ECLISSI su questo dispositivo">INSTALLA APP</button>
       </div>
     </header>
@@ -52,6 +53,7 @@
           <button id="continueBtn" class="pixel-btn" type="button" hidden>CONTINUA</button>
           <button id="titleSettingsBtn" class="pixel-btn" type="button">IMPOSTAZIONI</button>
           <p class="title-foot">UNA STORIA DI CORAGGIO, MAGIA E DESTINO</p>
+          <small class="title-version">VERSIONE 1.0.0 · EDIZIONE STABILE</small>
         </div>
       </section>
 
@@ -59,6 +61,18 @@
         <div class="dialogue-name"><span id="speaker">NARRATORE</span><span class="dialogue-mark">✦</span></div>
         <p id="dialogueText"></p>
         <button id="nextDialogue" class="pixel-btn dialogue-next" type="button">CONTINUA ▶</button>
+      </section>
+
+      <section id="pauseScreen" class="overlay pause-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="pause-card">
+          <p class="overline">ECLISSI · PARTITA SOSPESA</p>
+          <h2 id="pauseTitle">PAUSA</h2>
+          <p>La tua avventura è stata salvata automaticamente. Riprendi da dove hai lasciato.</p>
+          <button id="pauseResumeBtn" class="pixel-btn primary" type="button">RIPRENDI L'AVVENTURA</button>
+          <button id="pauseSaveBtn" class="pixel-btn" type="button">SALVA ORA</button>
+          <button id="pauseTitleBtn" class="pixel-btn" type="button">TORNA AL TITOLO</button>
+          <small>Premi ESC per riprendere la partita.</small>
+        </div>
       </section>
 
       <section id="endScreen" class="overlay end-overlay" hidden>
@@ -112,10 +126,11 @@
       </div>
     </section>
 
-    <footer><span>ECLISSI <b>✦</b> REBIRTH OF THE SWORD</span><span>PROGRESSI SALVATI SU QUESTO DISPOSITIVO</span></footer>
+    <footer><span>ECLISSI <b>✦</b> REBIRTH OF THE SWORD · V1.0.0</span><span>PROGRESSI SALVATI SU QUESTO DISPOSITIVO</span></footer>
   </main>
 
   <div id="toast" class="toast" role="status"></div>
+  <script src="./save.js"></script>
   <script src="./game.js"></script>
   <script src="./campaign.js"></script>
   <script src="./dungeons.js"></script>

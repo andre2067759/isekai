@@ -601,12 +601,12 @@ function bind(){
   const reader=new FileReader();
   reader.onload=()=>{
    try{
-    const parsed=JSON.parse(String(reader.result));
-    if(!parsed||typeof parsed!=="object"||!Number.isFinite(parsed.level)||!Array.isArray(parsed.inventory))throw new Error("Formato non riconosciuto");
+    const parsed=window.EclissiSave.validateImport(String(reader.result));
     if(confirm("Importare questo salvataggio? I progressi attuali in questo browser verranno sostituiti.")){
-     localStorage.setItem(core.saveKey,JSON.stringify(parsed));location.reload();
+     if(!window.EclissiSave.write(localStorage,core.saveKey,parsed))throw new Error("Scrittura non riuscita");
+     location.reload();
     }
-   }catch(err){core.toast("File di salvataggio non valido.");}
+   }catch(err){core.toast("File di salvataggio non valido o troppo grande.");}
   };
   reader.readAsText(e.target.files[0]);e.target.value="";
  });
