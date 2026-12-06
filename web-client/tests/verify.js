@@ -122,6 +122,7 @@ storage.setItem("save","{file corrotto");
 const restored=saveManager.load(storage,"save",saveDefaults,{maxLevel:100});
 assert.equal(restored.recovered,true,"Corrupt primary save should recover from backup");
 assert.equal(restored.state.level,2,"Backup level should be restored");
+assert.ok(Array.isArray(saveManager.normalize({...saveDefaults,worldMapVisited:["world:lyth:city"]},saveDefaults).worldMapVisited),"Dynamic exploration arrays should survive save loading");
 assert.equal(saveManager.hasSave(storage,"save"),true,"A valid backup should keep Continue available");
 const normalized=saveManager.normalize({...saveDefaults,level:999,hp:500000,settings:{volume:8,uiScale:9}},saveDefaults,{maxLevel:100});
 assert.equal(normalized.level,100,"Save normalization should clamp player level");

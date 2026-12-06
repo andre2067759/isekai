@@ -752,7 +752,7 @@ function resumeGame(){
 function returnToTitle(){
   if(mode!=="paused")return false;
   saveState(false);$("pauseScreen").hidden=true;$("startScreen").hidden=false;
-  $("pauseBtn").hidden=true;$("location").textContent="Schermata del titolo";mode="title";
+  $("pauseBtn").hidden=true;$("continueBtn").hidden=false;$("location").textContent="Schermata del titolo";mode="title";
   return true;
 }
 function startAction(action){
@@ -798,8 +798,8 @@ $("helpBtn").addEventListener("click",()=>showDialogue([
   "ATLANTE: apri il menu ATLANTE per raggiungere città e villaggi già sbloccati. Nei dungeon sconfiggi tutte le creature del primo livello per aprire la discesa; cerca i passaggi segreti premendo E vicino ai simboli nascosti.",
   "Suggerimento: avvicinati ai personaggi e guarda verso i bersagli prima di attaccare."
 ],"COMANDI"));
-$("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;mode="title";$("location").textContent="Schermata del titolo";});
-$("keepPlayingBtn").addEventListener("click",()=>{$("endScreen").hidden=true;mode="game";});
+$("returnTitleBtn").addEventListener("click",()=>{$("endScreen").hidden=true;$("startScreen").hidden=false;$("pauseBtn").hidden=true;$("continueBtn").hidden=!window.EclissiSave.hasSave(localStorage,SAVE_KEY);mode="title";$("location").textContent="Schermata del titolo";});
+$("keepPlayingBtn").addEventListener("click",()=>{$("endScreen").hidden=true;mode="game";$("pauseBtn").hidden=false;});
 document.querySelectorAll("[data-hold]").forEach(btn=>{
   const k=btn.dataset.hold;
   btn.addEventListener("pointerdown",e=>{e.preventDefault();btn.setPointerCapture?.(e.pointerId);keys.add(k);});

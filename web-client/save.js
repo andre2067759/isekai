@@ -78,6 +78,7 @@
     for(const key of ["storyChoices","storyTraits","relationships","worldSecrets","worldDungeonFloors","worldDungeonFloorRewards","worldMapVisited"]){
       if(Array.isArray(base[key]))out[key]=Array.isArray(input[key])?input[key].slice(0,1000):clone(base[key]);
       else if(isRecord(base[key]))out[key]=isRecord(input[key])?input[key]:clone(base[key]);
+      else if(Array.isArray(input[key]))out[key]=input[key].slice(0,1000);
       else if(isRecord(input[key]))out[key]=input[key];
     }
     const nextXp=typeof opts.xpForNextLevel==="function"?opts.xpForNextLevel(out.level):100+(out.level-1)*15;
