@@ -63,6 +63,7 @@ assert.equal(sectionCount(worldmaps, "const R=[", "];", /\{id:"/g), 26, "Regiona
 
 const game = read("game.js");
 assert.ok(game.includes("const MAX_LEVEL = 100"), "Level cap missing");
+assert.ok(/const clamp\\s*=/.test(game), "World renderer and dash movement need a defined clamp helper");
 assert.ok(game.includes("function getBattleStats()"), "Battle stat calculator missing");
 assert.ok(game.includes("window.EclissiCampaign?.worldMapCombat"), "Regional melee path missing");
 assert.ok(game.includes("window.EclissiCampaign?.dungeonActive)updateEnemies(dt)"), "Dungeon enemy update loop is missing");
