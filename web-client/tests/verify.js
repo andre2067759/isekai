@@ -102,7 +102,7 @@ assert.ok(game.includes('if(mode!=="game" || !$("dialogueBox").hidden) return;')
 assert.ok(game.includes("function pauseGame()") && game.includes("function resumeGame()"), "Pause and resume controls are missing");
 assert.ok(html.includes('id="pauseScreen"') && html.includes('id="pauseBtn"'), "Accessible pause UI is missing");
 assert.ok(game.includes("window.EclissiSave.load") && game.includes("window.EclissiSave.write"), "Versioned save manager is not connected");
-assert.ok(sw.includes('"./save.js"') && sw.includes("eclissi-shell-v3"), "Updated save manager is not precached");
+assert.ok(sw.includes('"./save.js"') && sw.includes("eclissi-shell-v4"), "Updated save manager is not precached");
 assert.ok(read("worldmaps.js").includes("EclissiItems.setCheckpoint"), "Regional safe checkpoints are missing");
 assert.ok(![...function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}(repoRoot)].some(file=>/\.(?:js|html|css|md|json|yml|ps1|bat|webmanifest|xml|java|gradle)$/i.test(file)&&fs.readFileSync(file,"utf8").toLowerCase().includes(["mine","craft"].join(""))), "A forbidden game reference remains in the repository");
 assert.ok(campaign.includes("core.getBattleStats()"), "Player combat stats are not shown in inventory");

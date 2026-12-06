@@ -35,4 +35,4 @@ L'APK Android viene costruito automaticamente da GitHub Actions a ogni aggiornam
 
 ## Stato
 
-**ECLISSI 1.0.0 — edizione completa.** La release consolida la campagna, il combattimento, la progressione, l'interfaccia touch, la pausa, i salvataggi con copia di sicurezza e il pacchetto Android offline. I controlli automatici e la compilazione Android verificano il progetto, ma non sostituiscono il collaudo manuale su browser e dispositivi reali.
+**ECLISSI 1.0.1 — edizione completa con correzione di avvio.** La release consolida la campagna, il combattimento, la progressione, l'interfaccia touch, la pausa, i salvataggi con copia di sicurezza e il pacchetto Android offline. I controlli automatici e la compilazione Android verificano il progetto, ma non sostituiscono il collaudo manuale su browser e dispositivi reali.
