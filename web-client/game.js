@@ -114,13 +114,23 @@ function initAudio(){
     if(!audioContext) audioContext = new (window.AudioContext||window.webkitAudioContext)();
     if(audioContext.state==="suspended") audioContext.resume();
     if(!musicTimer){
+      // Original ambient score: soft minor-key arpeggios, warm pads and a slow bass pulse.
+      const scales={
+        village:[196,233.08,261.63,293.66,349.23,392,349.23,293.66],
+        forest:[174.61,207.65,233.08,261.63,311.13,349.23,311.13,261.63],
+        default:[164.81,196,220,246.94,293.66,329.63,293.66,246.94]
+      };
       musicTimer=setInterval(()=>{
-        if(!soundEnabled || !audioContext) return;
-        const theme=window.EclissiCampaign?.getMusicTheme?.()||melody;
-        const freq=theme[musicIndex%theme.length]; musicIndex++;
-        tone(freq,0.22,"square",0.018);
-        if(musicIndex%4===0) tone(freq/2,0.32,"triangle",0.012);
-      },330);
+        if(!soundEnabled || !audioContext || audioContext.state!=="running") return;
+        const map=window.EclissiCore?.state?.map||"default";
+        const scale=scales[map]||scales.default;
+        const step=musicIndex%scale.length, root=scale[step];
+        if(step===0||step===4||step===6) tone(root*2,.72,"sine",.018);
+        tone(root,.58,"triangle",.014);
+        if(step%2===0) tone(root/2,.95,"sine",.022);
+        if(step%4===0){tone(root*1.25,1.05,"sine",.008);tone(root*1.5,1.15,"triangle",.006);}
+        musicIndex++;
+      },620);
     }
   }catch(e){ soundEnabled=false; $("soundBtn").textContent="♫ AUDIO OFF"; }
 }
@@ -135,8 +145,8 @@ function tone(freq,duration,wave,gain){
 }
 function sfx(kind){
   if(!soundEnabled) return;
-  const patterns={confirm:[[660,.08],[880,.12]],sword:[[240,.07],[520,.1],[350,.08]],magic:[[520,.1],[780,.12],[1040,.2]],hit:[[160,.1],[110,.13]],level:[[523,.12],[659,.12],[784,.2]],step:[[330,.035]]};
-  (patterns[kind]||patterns.confirm).forEach((n,i)=>setTimeout(()=>tone(n[0],n[1],"square",kind==="step"?.009:.04),i*65));
+  const patterns={confirm:[[587,.09],[784,.16]],sword:[[180,.08],[330,.1],[520,.13]],magic:[[440,.12],[660,.16],[880,.24]],hit:[[130,.12],[98,.16]],level:[[392,.16],[494,.16],[587,.2],[784,.35]],step:[[220,.04]],dash:[[260,.06],[520,.12]],ultimate:[[110,.18],[220,.2],[440,.3]]};
+  (patterns[kind]||patterns.confirm).forEach((n,i)=>setTimeout(()=>tone(n[0],n[1],"square",kind==="step"?.006:.026),i*65));
 }
 function toggleSound(){
   soundEnabled=!soundEnabled; state.sound=soundEnabled;
